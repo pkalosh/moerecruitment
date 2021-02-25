@@ -1,0 +1,73 @@
+<div class="mobile-menu-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="mobile-menu">
+                    <nav id="dropdown">
+                        <ul class="mobile-menu-nav">
+                            <li class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %} ">
+                                <a href="{% url 'profile' %}">Personal Details</a>
+                            </li>
+                            <li
+                                class="{% if request.resolver_match.url_name == 'academic_details' %}active{% endif %} ">
+                                <a href="{% url 'academic_details' %}">Academic Qualifications</a>
+                            </li>
+                            <li
+                                class="{% if request.resolver_match.url_name == 'employment_history' %}active{% endif %} ">
+                                <a href="{% url 'employment_history' %}">Work Experience</a>
+                            </li>
+                            <li
+                                class="{% if request.resolver_match.url_name == 'professional_membership' %}active{% endif %} ">
+                                <a href="{% url 'professional_membership' %}">Registration/Membership</a>
+                            </li>
+                            <li
+                                class="{% if request.resolver_match.url_name == 'professional_qualifications' %}active{% endif %} ">
+                                <a href="{% url 'professional_qualifications' %}">Professional Qualifications</a>
+                            </li>
+                            <li class="{% if request.resolver_match.url_name == 'referees' %}active{% endif %} "><a
+                                    href="{% url 'referees' %}">Referees</a>
+                            </li>
+                            <li class="{% if request.resolver_match.url_name == 'documents' %}active{% endif %} "><a
+                                    href="{% url 'documents' %}">Statutory Documents</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Mobile Menu end -->
+<!-- Main Menu area start-->
+<div class="main-menu-area mg-tb-40" style="margin-top: -30px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <ul class="nav nav-tabs notika-menu-wrap menu-it-icon-pro">
+                    <li class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %} "><a
+                            href="{% url 'profile' %}">Personal Details</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'academic_details' %}active{% endif %} "><a
+                            href="{% url 'academic_details' %}">Academic Qualifications</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'employment_history' %}active{% endif %} "><a
+                            href="{% url 'employment_history' %}">Work Experience</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'professional_membership' %}active{% endif %} ">
+                        <a href="{% url 'professional_membership' %}">Registration/Membership</a>
+                    </li>
+                    <li
+                        class="{% if request.resolver_match.url_name == 'professional_qualifications' %}active{% endif %} ">
+                        <a href="{% url 'professional_qualifications' %}">Professional Qualifications</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'referees' %}active{% endif %} "><a
+                            href="{% url 'referees' %}">Referees</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'documents' %}active{% endif %} "><a
+                            href="{% url 'documents' %}">Statutory Documents</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

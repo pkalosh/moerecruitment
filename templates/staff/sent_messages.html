@@ -1,0 +1,118 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% load bootstrap4 %}
+{% block title %} |Broadcast Messages{% endblock %}
+
+
+
+
+{% block content %}
+
+<div class="row">
+    <div class="col-md-2">
+        Broadcast Messages
+
+    </div>
+    <div class="col-md-10" style="text-align: right; float: right;">
+        <a href="{% url 'send_broadcast_message'  %}" class="button btn btn-primary btn-sm"> Broadcast a
+            group message
+        </a>
+
+
+        <input action="action" onclick="window.history.go(-1); return false;" class="button btn btn-primary btn-sm"
+            type="button" value="Back" />
+    </div>
+</div>
+<table id="example" class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Date Sent</th>
+            <th>Vacancy</th>
+            <th>Group</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Sent By</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for message in broadcasts %}
+        <tr>
+            <td>{{message.timestamp}}</td>
+            <td>{{message.cohort}}</td>
+            <td>{{message.recipient}}</td>
+            <td>{{message.subject}}</td>
+            <td>{{message.message|safe}}</td>
+            <td>{{message.sent_by}}</td>
+            <!-- <td>{{leave.number_of_days}}</td>
+                  <td>{{leave.leave_details}}</td> -->
+
+
+
+        </tr>
+        {% endfor %}
+
+
+    </tbody>
+</table>
+
+
+
+
+
+
+
+<!-- /.content -->{% endblock %}
+
+{% block js_script %}
+
+<script>
+
+    $(document).ready(function () {
+        $('#example1').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+
+                {
+
+                    extend: 'colvis',
+                    postfixButtons: ['colvisRestore']
+                },
+                {
+                    extend: 'copyHtml5',
+                    exportOptions: {
+                        columns: [0, ':visible']
+                    }
+                },
+                {
+                    extend: 'excelHtml5',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+                {
+                    extend: 'pdfHtml5',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+                {
+                    extend: 'print',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+
+            ],
+            columnDefs: [
+                // { "visible": false, "targets": [1,2] }
+            ]
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+</script>
+
+{% endblock %}

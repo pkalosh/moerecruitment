@@ -1,0 +1,128 @@
+{% extends 'applicants/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    @import url('//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css');
+
+    .panel-heading {
+        cursor: pointer;
+    }
+</style>
+{% if vacancies %}
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-top: 50px;">
+        <div style="padding-left: 40px; background-color: #f4fbfd" class="well card-body">
+            <h3>How to submit an application</h3>
+            <ol>
+                <li>Create an account</li>
+                <li>Complete your profile by filling in your details in all the relevant sections</li>
+                <li>Click on vacancies tab</li>
+                <li>On the jobs list, click on view details to access the details of a particular job</li>
+                <li>At the bottom section of the job's detail, click on Apply to submit your application</li>
+
+            </ol>
+        </div>
+        {% for vacancy in vacancies %}
+        <div class="panel-group" id="accordion">
+            <div class="panel panel-default">
+                <div class="panel-heading" data-toggle="collapse" data-parent="#accordion"
+                    data-target="#collapseOne{{vacancy.id}}" style="background-color: #f4fbfd">
+                    <h4 class="panel-title">
+                        <a class="accordion-toggle">
+                            <p style="font-weight: bold;">{{vacancy.position}} | {{vacancy.job_reference}}
+                                <a href="#" class="btn btn-sm button btn-primary waves-effect"
+                                    style="float: right;background-color: #00adeb">View Details</a>
+                            </p>
+                            <p style="font-size: 14px;"><strong style="color: orange;">Term</strong>
+                                {{vacancy.job_terms}} |
+                                <strong style="color: orange;">Positions</strong>:
+                                {{vacancy.number_of_positions}}
+                                | <strong style="color: orange;">Deadline:</strong> {{vacancy.deadline}}</p>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapseOne{{vacancy.id}}" class="panel-collapse collapse">
+                    <div class="panel-body" style="padding-left: 20px;">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <strong>Minimum Qualifications:</strong>
+                            </div>
+                            <div class="col-md-9">
+                                {{vacancy.minimum_qualification}}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <strong>Job Term:</strong>
+                            </div>
+                            <div class="col-md-8">
+                                {{vacancy.job_terms}}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <strong>Position Level:</strong>
+                            </div>
+                            <div class="col-md-9">
+                                {{vacancy.expected_level}}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <strong>Remuneration:</strong>
+                            </div>
+                            <div class="col-md-9">
+                                {{vacancy.remuneration}}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <strong>Number of positions:</strong>
+                            </div>
+                            <div class="col-md-9">
+                                {{vacancy.number_of_positions}}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <strong>Qualifications, Skills and Experience Required:</strong>
+                            </div>
+                            <div class="col-md-9">
+                                {{vacancy.job_description|safe}}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                <strong>
+                                    <h4>Responsibilities:</h4>
+                                </strong>
+                            </div>
+                            <div class="col-md-9">
+                                {{vacancy.job_responsibility|safe}}
+                            </div>
+                        </div>
+
+                        <a href="{% url 'complete' vacancy.id vacancy.slug %}"
+                            class="btn btn-lg button btn-primary waves-effect" style="float: right;background-color: #00adeb">Apply</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        {% endfor %}
+    </div>
+</div>
+{% else %}
+<div class="row" style="padding-top: 100px;">
+    <div class="col-md-12 text-center">
+
+        <button type="button" class="buuton btn btn-lg btn-danger" aria-label="Close"> No open vacancies currently, you
+            can
+            however create your profile for future job openings.
+        </button>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

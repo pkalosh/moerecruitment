@@ -1,0 +1,24 @@
+{% for applicant in applicants %}
+
+<tr>
+  <td>{{applicant.reference}}</td>
+  <td>{{applicant.applicant.first_name|title}} {{applicant.applicant.last_name|title}}</td>
+  <td>{{applicant.applicant.personaldetail.id_number}}</td>
+  <!-- <td></td>
+                  <td></td>
+                  <td></td> -->
+  <td>{{applicant.applicant.email}}</td>
+  <td>{{applicant.applicant.personaldetail.gender}}</td>
+
+  <td>{{applicant.applicant.personaldetail.county}}</td>
+  <td>{{applicant.applicant.personaldetail.constituency}}</td>
+
+
+  <td>
+    <a href="{% url 'shortlist_applicant' vacancy.slug vacancy.id applicant.applicant.id %}" class="label  label-primary"
+      data-url="">Full Details</a>
+
+  </td>
+
+</tr>
+{% endfor %}

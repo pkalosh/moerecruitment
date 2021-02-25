@@ -1,0 +1,914 @@
+<div class="modal-header">
+    <h5 class="modal-title redcolor" id="exampleModalLabel">{{applicant.applicant.first_name|title}} {{applicant.applicant.last_name|title}}'s Profile</h5>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+
+  <div class="panel-group" id="accordion">
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4 class="panel-title">
+        <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
+         Personal Information
+        </a>
+      </h4>
+    </div>
+    <div id="collapseOne" class="panel-collapse collapse">
+      <div class="panel-body">
+        
+
+        <div class="row">
+          <div class="col-sm-4 col-sm-4">
+            Name:
+          </div>
+          <div class="col-sm-8 col-sm-8">
+            {{applicant.applicant.first_name}}
+            {{applicant.applicant.last_name}}
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-sm-4 col-sm-4">
+            Email:
+          </div>
+          <div class="col-md-8">
+            {{applicant.applicant.email}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            Phone Number:
+          </div>
+          <div class="col-sm-8">
+            {{applicant.applicant.personaldetail.mobile}}
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-sm-4">
+            Address:
+          </div>
+          <div class="col-sm-8">
+            {{applicant.applicant.personaldetail.postal_address}} - {{applicant.applicant.personaldetail.postal_code}},
+            {{applicant.applicant.personaldetail.town}}
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-sm-4 col-sm-4">
+            Date of Birth:
+          </div>
+          <div class="col-sm-8 col-sm-8">
+            {{applicant.applicant.personaldetail.birth_date}}
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-4">
+            Gender:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.gender}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Marital Status:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.marital_status}}
+          </div>
+        </div>
+        
+        
+        <div class="row">
+          <div class="col-sm-4">
+            Citizenship:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.country.name}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            County of Bith:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.county}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Constituency:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.constituency}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Ward:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.ward}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Tribe:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.tribe}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            KRA PIN:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.kra_pin}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Current Salary:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.current_salary}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Expected Salary:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.expected_salary}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Ever been arrested:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.arrested}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Reason for arrest:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.arrested_reason}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Living with disability:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.disability}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Living with disability:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.disability_reason}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-4">
+            Serving public servant:
+          </div>
+          <div class="col-sm-4">
+            {{applicant.applicant.personaldetail.serving}}
+          </div>
+        </div>
+        
+        </div>
+      </div>
+    </div>
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4 class="panel-title">
+        <a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+          Academic Qualifications
+        </a>
+      </h4>
+    </div>
+    <div id="collapseTwo" class="panel-collapse collapse">
+      <div class="panel-body">
+                <h4>Academic Qualification</h4>
+                <div class="table-responsive">
+                    <table class="table">
+                      <thead>
+                        <th>Academic_level</th>
+                        <th>Course</th>
+                        <th>Institution</th>
+                        <th>Grade</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Cert Number</th>
+                      </thead>
+                      <tbody>
+                        {% for app in applicant.applicant.academicqualification_set.all %}
+                        <tr>
+                          <td>{{app.academic_level}}</td>
+                          <td>{{app.course}}</td>
+                          <td>{{app.institution}}</td>
+                          <td>{{app.grade}}</td>
+                          <td>{{app.start_date}}</td>
+                          <td>{{app.end_date}}</td>
+                          <td>{{app.certificate_number}}</td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                    </div>
+                     
+      </div>
+    </div>
+  </div>
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4 class="panel-title">
+        <a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+         Employment History
+        </a>
+      </h4>
+    </div>
+    <div id="collapseThree" class="panel-collapse collapse">
+      <div class="panel-body">
+       <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Duties</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Exit Reason</th>
+          </thead>
+          <tbody>
+            {% for app in applicant.applicant.employemnt_set.all %}
+            <tr>
+              <td>{{app.company}}</td>
+              <td>{{app.job_title}}</td>
+              <td>{{app.duties|safe}}</td>
+              <td>{{app.start_date}}</td>
+              <td>{{app.end_date}}</td>
+              <td>{{app.exit_reason}}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+       </div>
+      </div>
+    </div>
+  </div>
+  
+   <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4 class="panel-title">
+        <a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseFour">
+        Professional bodies subscriptions
+        </a>
+      </h4>
+    </div>
+    <div id="collapseFour" class="panel-collapse collapse">
+      <div class="panel-body">    
+       <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <th>Professional body</th>
+            <th>Member Number</th>
+        
+          </thead>
+          <tbody>
+            {% for app in applicant.applicant.professionalmembership_set.all %}
+            <tr>
+              <td>{{app.body}}</td>
+              <td>{{app.member_number}}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+       </div>
+     
+      </div>
+    </div>
+  </div>
+   <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4 class="panel-title">
+        <a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseFive">
+         Professional qualifications certifications
+        </a>
+      </h4>
+    </div>
+    <div id="collapseFive" class="panel-collapse collapse">
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <th>Course</th>
+              <th>Institution</th>
+              <th>Grade</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Certificate</th>
+            </thead>
+            <tbody>
+              {% for app in applicant.applicant.professionalqualification_set.all %}
+              <tr>
+                <td>{{app.course}}</td>
+                <td>{{app.institution}}</td>
+                <td>{{app.grade}}</td>
+                <td>{{app.start_date}}</td>
+                <td>{{app.end_date}}</td>
+                <td>{% if app.certificate %}<a href="{{app.certificate.url}}" target="_blank" class="button btn btn-sm btn-primary">Certificate</a>{% else %} None {% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4 class="panel-title">
+        <a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseten">
+          Statutory Documents(Attachments)
+        </a>
+      </h4>
+    </div>
+    <div id="collapseten" class="panel-collapse collapse">
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <th>Document Name</th>
+              <th>Document</th>
+            </thead>
+            <tbody>
+              {% for app in applicant.applicant.statutoryattachment_set.all %}
+              <tr>
+                <td>{{app.document_name}}</td>
+                <td>{% if app.document %}<a href="{{app.document.url}}" class="button btn btn-sm btn-primary"
+                    target="_blank">Certificate</a>{% else %} None {% endif %}</td>
+          
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+  
+  
+      </div>
+    </div>
+  </div>
+   <div class="panel panel-default">
+    <div class="panel-heading">
+      <h4 class="panel-title">
+        <a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseSeven">
+         Referees
+        </a>
+      </h4>
+    </div>
+    <div id="collapseSeven" class="panel-collapse collapse">
+      <div class="panel-body">
+         <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <th>Name</th>
+              <th>Title</th>
+              <th>Profession</th>
+              <th>Mobile No.</th>
+              <th>Email</th>
+          
+            </thead>
+            <tbody>
+              {% for app in applicant.applicant.referee_set.all %}
+              <tr>
+                <td>{{app.name}}</td>
+                <td>{{app.title}}</td>
+                <td>{{app.profession}}</td>
+                <td>{{app.mobile}}</td>
+                <td>{{app.email}}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+         </div>              
+                     
+                     
+      </div>
+    </div>
+  </div>
+</div>
+     
+<div class="modal-footer">
+   <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+    <!-- <button type="button" class="btn btn-warning ">Shortlist</button> -->
+     <!-- <a href="#" class="label  btn btn-warning organization-searc-google"
+              data-url="{% url 'applicant_profile' applicant.id %}">Shortlist</a> -->
+
+</div>
+
+
+<!-- <div id="full{{applicant.id}}" class="modal fade">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content bg-teal-300">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal">&times;</button>
+                  <h5 class="modal-title">{{ applicant.applicant.first_name|upper}} {{applicant.applicant.last_name|upper}}'S FULL APPLICATION DETAILS</h5>
+                </div>
+
+                <div class="modal-body">
+              <div class="panel-group panel-group-control panel-group-control-right content-group-lg" id="accordion-control-right">
+                <div class="panel panel-white">
+                  <div class="panel-heading">
+                    <h6 class="panel-title">
+                      <a data-toggle="collapse" data-parent="#accordion-control-right" href="#personal{{applicant.id}}">Personal Information</a>
+                    </h6>
+                  </div>
+                  <div id="personal{{applicant.id}}" class="panel-collapse collapse">
+                    <div class="panel-body">
+                      
+                          <p>
+                            <span style="width: 150px;">
+                            <strong >Name:</strong>
+                            </span>
+                            <span class="pull-right">
+                            {{applicant.applicant.first_name}} {{applicant.applicant.last_name}}
+                          </span></p>
+                            <p>
+                              <strong>Email:</strong>
+                              <span class="pull-right">
+                           {{applicant.applicant.email}}
+                         </span>
+                         </p>
+                         <p>
+                              <strong>Phone Number:</strong>
+                              <span class="pull-right">
+                           {{applicant.mobile}}
+                         </span>
+                           
+                         </p>
+                         <p>
+                              <strong>Address:</strong>
+                              <span class="pull-right">
+                            {{applicant.postal_address}} - {{applicant.postal_code}}, {{applicant.town}}
+                          </span>
+                         </p>
+                         <p>
+                            <strong>Date of Birth:</strong>
+                            <span class="pull-right">
+                            {{applicant.birth_date}}
+                          </span>
+                          </p>
+                          <p>
+                          <strong>Gender:</strong>
+                          <span class="pull-right">
+                              {{applicant.gender}}
+                            </span>
+                           </p>
+                           <p>
+                            <strong>Marital Status:</strong>
+                            <span class="pull-right">
+                          {{applicant.marital_status}}
+                        </span>
+                            </p>
+                            <p>
+                            <strong>Number of Children:</strong>
+                            <span class="pull-right">
+                           {{applicant.number_of_children}}
+                         </span>
+                           </p>
+                         <p>
+                           <strong>Citizenship:</strong>
+                         <span class="pull-right">
+                           {{applicant.citizenship}}
+                         </span>
+                          </p>
+                          <p>
+                           <strong>County of Bith:</strong>
+                         <span class="pull-right">
+                            {{applicant.county_birth}}
+                          </span>
+                          </p>
+                          <p>
+                          <strong>Constituency:</strong>
+                          <span class="pull-right">
+                          {{applicant.constituency}}
+                        </span>
+                        </p>
+
+                       
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel panel-white">
+                  <div class="panel-heading">
+                    <h6 class="panel-title">
+                      <a class="collapsed" data-toggle="collapse" data-parent="#accordion-control-right" href="#academic{{applicant.id}}">Academic Qualifications</a>
+                    </h6>
+                  </div>
+                  <div id="academic{{applicant.id}}" class="panel-collapse collapse">
+                    <div class="panel-body">
+
+                {% for academic in applicant.applicant.academicqualification_set.all %}
+                <h4>Academic Qualification</h4>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Degree:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          {{academic.degree}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>University:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          {{academic.university_name}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Honors:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          {{academic.honors}}
+                        </div>
+                      </div>
+                      {% endfor %}
+                       <h4>Certifications Done</h4>
+                  {% for academic in applicant.applicant.professionalcertificate_set.all %}
+               
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Certificate:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          {{academic.certification}}
+                        </div>
+                      </div>
+                     
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel panel-white">
+                  <div class="panel-heading">
+                    <h6 class="panel-title">
+                      <a class="collapsed" data-toggle="collapse" data-parent="#accordion-control-right" href="#employment{{applicant.id}}">Employment History</a>
+                    </h6>
+                  </div>
+                  <div id="employment{{applicant.id}}" class="panel-collapse collapse">
+                    <div class="panel-body">
+                      {% for emp in applicant.applicant.employemnt_set.all %}
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Employment Period:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          {{emp.Period_of_Employment}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Job Title:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          {{emp.job_title}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Employer:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          {{emp.name_of_employer}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Bsiness Type:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          {{emp.type_of_business}}
+                        </div>
+                      </div>
+                     <hr />
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+                <div class="panel panel-white">
+                  <div class="panel-heading">
+                    <h6 class="panel-title">
+                      <a class="collapsed" data-toggle="collapse" data-parent="#accordion-control-right" href="#attachment{{applicant.id}}">Personal Attachment</a>
+                    </h6>
+                  </div>
+                  <div id="attachment{{applicant.id}}" class="panel-collapse collapse">
+                    <div class="panel-body">
+                       {% for emp in applicant.applicant.personalattachment_set.all %}
+
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Photo:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.passport}}</a>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>CV:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.cv}}</a>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>CV:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          <a href="">{{emp.ID_copy}}</a>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>KCSE CERTIFICATE:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.Kcse}}</a>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>KCPE CERTIFICATE:</strong>
+                        </div>
+                        <div class="col-md-8">
+                          <a href="">{{emp.kcpe}}</a>
+                        </div>
+                      </div>
+                        <div class="row">
+                        <div class="col-md-4">
+                         <strong>Good Conduct:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.good_conduct}}</a>
+                        </div>
+                      </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+                 <div class="panel panel-white">
+                  <div class="panel-heading">
+                    <h6 class="panel-title">
+                      <a class="collapsed" data-toggle="collapse" data-parent="#accordion-control-right" href="#referee{{applicant.id}}">Referees</a>
+                    </h6>
+                  </div>
+                  <div id="referee{{applicant.id}}" class="panel-collapse collapse">
+                    <div class="panel-body">
+                      {% for emp in applicant.applicant.referee_set.all %}
+                       {{forloop.counter}}
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Name:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.name}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Title:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.title}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Mobile Number:</strong>
+                        </div>
+                        <div class="col-md-8">
+                   {{emp.mobile}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Email:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.email}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Profession:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.profession}}
+                        </div>
+                      </div>
+                        <div class="row">
+                        <div class="col-md-4">
+                         <strong>Location:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.location}}</a>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Alternative Contact:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.alternative_location}}</a>
+                        </div>
+                      </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+
+                 <div class="panel panel-white">
+                  <div class="panel-heading">
+                    <h6 class="panel-title">
+                      <a class="collapsed" data-toggle="collapse" data-parent="#accordion-control-right" href="#university{{applicant.id}}">University Referee</a>
+                    </h6>
+                  </div>
+                  <div id="university{{applicant.id}}" class="panel-collapse collapse">
+                    <div class="panel-body">
+                        {% for emp in applicant.applicant.universityreferee_set.all %}
+                       {{forloop.counter}}
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Name:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.name}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Title:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.title}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>University:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.university}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Mobile Number:</strong>
+                        </div>
+                        <div class="col-md-8">
+                   {{emp.mobile}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Email:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.email}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Profession:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.profession}}
+                        </div>
+                      </div>
+                        <div class="row">
+                        <div class="col-md-4">
+                         <strong>Location:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.location}}</a>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Alternative Contact:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.alternative_location}}</a>
+                        </div>
+                      </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                   <div class="panel panel-white">
+                  <div class="panel-heading">
+                    <h6 class="panel-title">
+                      <a class="collapsed" data-toggle="collapse" data-parent="#accordion-control-right" href="#kin{{applicant.id}}">Next of Kin</a>
+                    </h6>
+                  </div>
+                  <div id="kin{{applicant.id}}" class="panel-collapse collapse">
+                    <div class="panel-body">
+                      {% for emp in applicant.applicant.nextofkin_set.all %}
+                       {{forloop.counter}}
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Name:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.name}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Title:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.title}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Relationship:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.relationship}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Mobile Number:</strong>
+                        </div>
+                        <div class="col-md-8">
+                   {{emp.mobile}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Email:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.email}}
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Profession:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         {{emp.profession}}
+                        </div>
+                      </div>
+                        <div class="row">
+                        <div class="col-md-4">
+                         <strong>Location:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.location}}</a>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                         <strong>Alternative Contact:</strong>
+                        </div>
+                        <div class="col-md-8">
+                         <a href=""> {{emp.alternative_location}}</a>
+                        </div>
+                      </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              /accordion with right control button 
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-warning ">Shortlist</button>
+                </div>
+              </div>
+            </div>
+          </div> -->

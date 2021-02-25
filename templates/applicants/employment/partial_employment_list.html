@@ -1,0 +1,14 @@
+{% for employment  in employments %}
+<tr>
+  <td>{{employment.company}}</td>
+  <td>{{employment.job_title}}</td>
+  <td>{{employment.start_date}}</td>
+  <td>{{employment.end_date}}</td>
+  <td>{{employment.duties|safe}}</td>
+  <td style="text-align: right"><a href="#" class="btn btn-sm btn-primary js-update-employment"
+      data-url="{% url 'update_employment' employment.id %}"><span class="glyphicon glyphicon-edit"></span></a> <a
+      href="#" class="btn btn-sm btn-danger js-delete-employment"
+      data-url="{% url 'delete_employment' employment.id %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+
+</tr>
+{% endfor %}

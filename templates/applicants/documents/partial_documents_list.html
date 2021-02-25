@@ -1,0 +1,17 @@
+{% for document  in documents %}
+<tr>
+  <td>{{document.document_name}}</td>
+  <td>{% if document.document %}<a href="{{document.document.url }}">Document {% else %} None {% endif %}</td>
+  <td>{{document.mobile}}</td>
+  <td>{{document.email}}</td>
+  <td>{{document.profession}}</td>
+
+
+
+
+  <td style="text-align: right"> <a href="#" class="btn btn-sm btn-danger js-delete-document"
+      data-url="{% url 'delete_document' document.id %}"><span class="glyphicon glyphicon-trash"></span></a>
+  </td>
+
+</tr>
+{% endfor %}

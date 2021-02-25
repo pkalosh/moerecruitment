@@ -1,0 +1,454 @@
+{% extends 'staff/base.html' %}
+{% load static  %}
+{% load bootstrap3 %}
+{% block javascript %}
+{% load bootstrap_dynamic_formsets %}
+
+
+{% endblock %}
+{% block title %} {{vacancy|upper}} APPLICANTS {% endblock %}
+{% block content %}
+
+<div class="row">
+  <div class="col-md-3">
+    <a class="button btn btn-sm btn-primary" href="#" onclick="history.go(-1)">Go Back</a>
+
+
+  </div>
+  <div class="col-md-9">
+
+    <ul class="nav nav-tabs">
+      <li class="active"><a data-toggle="tab" href="#home">Profile</a></li>
+      <li><a data-toggle="tab" href="#menu1">Academic </a></li>
+      <li><a data-toggle="tab" href="#menu2">Work History</a></li>
+      <li><a data-toggle="tab" href="#menu5">Professional Bodies</a></li>
+      <li><a data-toggle="tab" href="#menu4">Professional Qualifications</a></li>
+      <li><a data-toggle="tab" href="#menu6">Referees</a></li>
+      <li><a data-toggle="tab" href="#menu7">Documents</a></li>
+    </ul>
+
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-3 col-lg-3 ">
+    {%  if user.is_shortlisting_officer %}
+    <h3>Shortlisting Evaluation </h3>
+    <form accept="" method="POST">
+      {% csrf_token %}
+      <label for="qualification">Relevant Qualifications(Max 30)</label>
+      <input type="number" name="qualification" class="form-control" max="30" /><br />
+      <label for="experience">Relevant Experience(Max 30)</label>
+      <input type="number" name="experience" class="form-control" max="30" /><br />
+      <label for="professional">Professional Qualifications, Licenses & Membership(Max 10)</label>
+      <input type="number" name="professional" class="form-control" max="10" /><br />
+      <label for="ict">ICT Skills(Max 10)</label>
+      <input type="number" name="ict" class="form-control" max="10" /><br />
+      <label for="communication">Communication Skills(Max 10)</label>
+      <input type="number" name="communication" class="form-control" max="10" /><br />
+      <label for="statutory">Statutory Requirements(Max 10)</label>
+      <input type="number" name="statutory" class="form-control" max="10" /><br />
+      <label>Comment</label>
+      <textarea required name="general_comment" class="form-control">
+
+      </textarea>
+      <input type="submit" class="btn btn-block btn-primary" />
+
+    </form>
+    {% endif %}
+
+  </div>
+  <div class="col-md-9">
+    <div class="tab-content">
+      <div id="home" class="tab-pane fade in active">
+        <div class="well">
+
+          <h3 class="panel-title" style="color: red">
+
+            Personal Details
+
+          </h3>
+
+          <div class="row">
+            <div class="col-md-4 col-sm-4">
+              Name:
+            </div>
+            <div class="col-md-8 col-sm-8">
+              {{applicant.first_name}}
+              {{applicant.last_name}}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 col-sm-4">
+              Email:
+            </div>
+            <div class="col-md-8">
+              {{applicant.email}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Phone Number:
+            </div>
+            <div class="col-md-8">
+              {{applicant.personaldetail.mobile}}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              Address:
+            </div>
+            <div class="col-md-8">
+              {{applicant.personaldetail.postal_address}} - {{applicant.personaldetail.postal_code}},
+              {{applicant.personaldetail.town}}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 col-sm-4">
+              Date of Birth:
+            </div>
+            <div class="col-md-8 col-sm-8">
+              {{applicant.personaldetail.birth_date}}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              Gender:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.gender}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Marital Status:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.marital_status}}
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-4">
+              Citizenship:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.country.name}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              County of Bith:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.county}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Constituency:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.constituency}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Ward:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.ward}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Tribe:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.tribe}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              KRA PIN:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.kra_pin}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Current Salary:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.current_salary}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Expected Salary:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.expected_salary}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Ever been arrested:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.arrested}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Reason for arrest:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.arrested_reason}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Living with disability:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.disability}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Living with disability:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.disability_reason}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              Serving public servant:
+            </div>
+            <div class="col-md-4">
+              {{applicant.personaldetail.serving}}
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div id="menu1" class="tab-pane fade">
+
+        <div class="well">
+          <h3 class="panel-title" style="color: red">
+            Academic Qualifications
+          </h3>
+          <div class="row">
+            <div class="col-md-12">
+              <table class="table">
+                <thead>
+                  <th>Academic_level</th>
+                  <th>Course</th>
+                  <th>Institution</th>
+                  <th>Grade</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Cert Number</th>
+                </thead>
+                <tbody>
+                  {% for app in applicant.academicqualification_set.all %}
+                  <tr>
+                    <td>{{app.academic_level}}</td>
+                    <td>{{app.course}}</td>
+                    <td>{{app.institution}}</td>
+                    <td>{{app.grade}}</td>
+                    <td>{{app.start_date}}</td>
+                    <td>{{app.end_date}}</td>
+                    <td>{{app.certificate_number}}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      <div id="menu2" class="tab-pane fade">
+        <div class="well">
+          <h3 class="panel-title" style="color: red">
+            Employment History
+          </h3>
+          <div class="row">
+            <div class="col-md-12">
+              <table class="table">
+                <thead>
+                  <th>Company</th>
+                  <th>Job Title</th>
+                  <th>Duties</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Exit Reason</th>
+                </thead>
+                <tbody>
+                  {% for app in applicant.employemnt_set.all %}
+                  <tr>
+                    <td>{{app.company}}</td>
+                    <td>{{app.job_title}}</td>
+                    <td>{{app.duties|safe}}</td>
+                    <td>{{app.start_date}}</td>
+                    <td>{{app.end_date}}</td>
+                    <td>{{app.exit_reason}}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div id="menu5" class="tab-pane fade">
+        <div class="well">
+          <h3 class="panel-title" style="color: red">
+            Professional bodies memberships
+          </h3>
+          <div class="row">
+            <div class="col-md-12">
+              <table class="table">
+                <thead>
+                  <th>Professional body</th>
+                  <th>Member Number</th>
+
+                </thead>
+                <tbody>
+                  {% for app in applicant.professionalmembership_set.all %}
+                  <tr>
+                    <td>{{app.body}}</td>
+                    <td>{{app.member_number}}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div id="menu4" class="tab-pane fade">
+        <div class="well">
+          <h3 class="panel-title" style="color: red">
+            Professional Qualifications
+          </h3>
+          <div class="row">
+            <div class="col-md-12">
+              <table class="table">
+                <thead>
+                  <th>Course</th>
+                  <th>Institution</th>
+                  <th>Grade</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Certificate</th>
+                </thead>
+                <tbody>
+                  {% for app in applicant.professionalqualification_set.all %}
+                  <tr>
+                    <td>{{app.course}}</td>
+                    <td>{{app.institution}}</td>
+                    <td>{{app.grade}}</td>
+                    <td>{{app.start_date}}</td>
+                    <td>{{app.end_date}}</td>
+                    <td>{% if app.certificate %}<a href="{{app.certificate.url}}" target="_blank"
+                        class="button btn btn-sm btn-primary">Certificate</a>{% else %} None {% endif %}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div id="menu6" class="tab-pane fade">
+        <div class="well">
+          <h3 class="panel-title" style="color: red">
+            Referees
+          </h3>
+          <div class="row">
+            <div class="col-md-12">
+              <table class="table">
+                <thead>
+                  <th>Name</th>
+                  <th>Title</th>
+                  <th>Profession</th>
+                  <th>Mobile No.</th>
+                  <th>Email</th>
+
+                </thead>
+                <tbody>
+                  {% for app in applicant.referee_set.all %}
+                  <tr>
+                    <td>{{app.name}}</td>
+                    <td>{{app.title}}</td>
+                    <td>{{app.profession}}</td>
+                    <td>{{app.mobile}}</td>
+                    <td>{{app.email}}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div id="menu7" class="tab-pane fade">
+        <div class="well">
+          <h3 class="panel-title" style="color: red">
+            Statutory Documents
+          </h3>
+          <div class="row">
+            <div class="col-md-12">
+              <table class="table">
+                <thead>
+                  <th>Document Name</th>
+                  <th>Document</th>
+                </thead>
+                <tbody>
+                  {% for app in applicant.statutoryattachment_set.all %}
+                  <tr>
+                    <td>{{app.document_name}}</td>
+                    <td>{% if app.document %}<a href="{{app.document.url}}" class="button btn btn-sm btn-primary"
+                        target="_blank">Certificate</a>{% else %} None {% endif %}</td>
+
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+</div>
+
+
+
+
+
+{% endblock %}
+
+{% block tables_js_script %}
+
+{% endblock %}

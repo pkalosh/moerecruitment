@@ -1,0 +1,18 @@
+{% for referee  in referees %}
+<tr>
+  <td>{{referee.title}}</td>
+  <td>{{referee.name}}</td>
+  <td>{{referee.mobile}}</td>
+  <td>{{referee.email}}</td>
+  <td>{{referee.profession}}</td>
+
+
+
+
+  <td style="text-align: right"><a href="#" class="btn btn-sm btn-primary js-update-referee"
+      data-url="{% url 'update_referee' referee.id %}"><span class="glyphicon glyphicon-edit"></span></a> <a href="#"
+      class="btn btn-sm btn-danger js-delete-referee" data-url="{% url 'delete_referee' referee.id %}"><span
+        class="glyphicon glyphicon-trash"></span></a></td>
+
+</tr>
+{% endfor %}

@@ -1,0 +1,158 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% block content %}
+<div class="row">
+  <div class="col-md-1">
+    <a class="button btn btn-sm btn-primary" href="#" onclick="history.go(-1)">Go Back</a>
+  </div>
+  <div class="col-md-3">
+
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="table-responsive">
+
+      <hr />
+      <h4>{{job.position}} Applicants Per Tribe</h4>
+
+      <table class="table datatable-button-html5-columns" id="example">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tribe</th>
+            <!-- <th>Female Applicants</th>
+                  <th>Male Applicants</th> -->
+            <th>Total Applicants</th>
+
+
+
+
+          </tr>
+        </thead>
+        <tbody>
+          {% for course in data %}
+          <tr>
+
+            <td>{{forloop.counter}}</td>
+            <td>{{course.tribe}}</td>
+
+            <td>{{course.value}}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="modal fade" id="modal-book">
+      <div class="modal-dialog modal-lg" style="background-color: green !important">
+        <div class="modal-content">
+
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4">
+      </div>
+      <div class="col-md-4">
+        <ul class="pagination pagination-sm">
+
+          {% if applicants.has_previous %}
+          <li> <a href="?page={{ applicants.previous_page_number }}">Previous</a></li>
+
+          {% endif %}
+          {% for num in applicants.paginator.page_range %}
+          {% ifequal num applicants.number %}
+          <li><span class="current" style="background-color:#03a9f4; color: white;"><b>{{ num }}</b></span></li>
+          {% else %}
+          <li> <a href="?page={{ num }}"> {{ num }}</a></li>
+          {% endifequal %}
+          {% endfor %}
+          {% if applicants.has_next %}
+          <li> <a href="?page={{ applicants.next_page_number }}">Next </a></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="col-md-4">
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block tables_js_script %}
+<!-- DataTables -->
+<link rel="stylesheet" href="{% static "frontend/plugins/datatables/dataTables.bootstrap.css" %}">
+<link rel="stylesheet" href="{% static 'rescripts/jquery.dataTables.min.css' %}">
+<link rel="stylesheet" href="{% static 'rescripts/buttons.dataTables.min.css' %}">
+
+<script type="text/javascript" src="{% static 'rescripts/jquery.dataTables.min.js' %}"></script>
+
+<script type="text/javascript" src="{% static 'rescripts/dataTables.buttons.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'rescripts/buttons.colVis.min.js' %}"></script>
+<script src="{% static 'rescripts/buttons.flash.min.js' %}"></script>
+<script src="{% static 'rescripts/jszip.min.js' %}"></script>
+<script src="{% static 'rescripts/pdfmake.min.js' %}"></script>
+<script src="{% static 'rescripts/vfs_fonts.js' %}"></script>
+<script src="{% static 'rescripts/buttons.html5.min.js' %}"></script>
+<script src="{% static 'rescripts/buttons.print.min.js' %}"></script>
+<script>
+
+  $(document).ready(function () {
+    $('#example').DataTable({
+      dom: 'Bfrtip',
+      lengthMenu: [
+        [-1],
+        ['Show all']
+      ],
+      buttons: [
+        'pageLength',
+
+        {
+
+          extend: 'colvis',
+          postfixButtons: ['colvisRestore']
+        },
+        {
+          extend: 'copyHtml5',
+          exportOptions: {
+            columns: [0, ':visible']
+          }
+        },
+        {
+          extend: 'excelHtml5',
+          exportOptions: {
+            columns: ':visible'
+          }
+        },
+        {
+          extend: 'pdfHtml5',
+          exportOptions: {
+            columns: ':visible'
+          }
+        },
+        {
+          extend: 'print',
+          exportOptions: {
+            columns: ':visible'
+          }
+        },
+
+      ],
+      // columnDefs: [
+      //     { "visible": false, "targets": [3, 4,6,7,8,9,11,12,13,14] }
+      // ]
+    });
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('[data-toggle="tooltip"]').tooltip();
+  });
+</script>
+<script src="{% static 'books.js' %}"></script>
+
+{% endblock %}

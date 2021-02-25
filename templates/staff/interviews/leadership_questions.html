@@ -1,0 +1,113 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+
+{% block table_title %}
+
+{% endblock %}
+{% block content %}
+<div class="row">
+	<div class="col-md-12">
+		<h4>Leadership Interview Questions<br>
+			<font color="red">{{applicant.first_name}} {{applicant.last_name}} |
+				{{applicant.academicqualification.speciality.speciality}}</font>
+
+		</h4>
+		{% if answers %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			{% for p in answers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="editscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="hidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="editremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+			<div class="row">
+				<div class="col-md-7">
+				</div>
+				<div class="col-md-5">
+					<input type="submit" name="leadedit" value="Submit and Proceed" class="btn btn-primary"
+						style="float: right;">
+					<a href="{% url 'problemsolving_questions' vacancy.slug applicant.id %}"
+						class="button btn-success btn "> Back to Problem Solving Questions</a>
+				</div>
+			</div>
+		</form>
+		{% else %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			<div class="row">
+				<div class="col-md-12">
+					{{question}}
+				</div>
+			</div>
+
+
+			{% for p in questions %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response(Optional):</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="score{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="remarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-7">
+				</div>
+				<div class="col-md-5">
+					<input type="submit" name="leadadd" value="Submit and proceed" class="btn btn-primary"
+						style="float: right;">
+
+					<a href="{% url 'behavioral_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to Problem Solving Questions</a>
+				</div>
+			</div>
+		</form>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

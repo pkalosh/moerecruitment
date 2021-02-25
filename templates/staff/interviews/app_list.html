@@ -1,0 +1,39 @@
+
+     {% for applicant in applicants %}
+    
+                <tr>
+                 
+                  <td>{{applicant.applicant.first_name|title}} {{applicant.applicant.last_name|title}} </td>
+                   <td>{{applicant.ID_number}}</td>
+                  <td>{{applicant.applicant.email}}</td>
+                  <td>{{applicant.mobile}}</td>
+                 <!--  <td>{{applicant.postal_address}} {{applicant.postal_code}} {{applicant.town}}</td> -->
+                  <td>{{applicant.applicant.academicqualification.university}}</td>
+                  <td>{{applicant.applicant.academicqualification.degree}}</td>
+                  <td>{{applicant.gender}}</td>
+                  
+             <!--      <td>{{applicant.citizenship}}</td> -->
+                 
+                  
+                 
+                 
+                 
+                  <td>
+                    <a href="#" class="button  btn btn-sm btn-primary js-media-twitter"
+              data-url="{% url 'applicant_profile' applicant.id %}">Full Details</a>
+               <!-- <a href="#" class="button  btn btn-sm btn-success js-media-twitter"
+              data-url="{% url 'applicant_profile' applicant.id %}">Interview</a> -->
+            </td>
+             <td><a href="{% url 'general_questions' cohort.slug applicant.applicant.id %}" class="button  btn btn-sm btn-primary"
+              >Interview</a></td>
+                    <!-- <a href="#full{{applicant.id}}" class="label  label-primary" data-toggle="modal">Full Details  <i class="icon-play3 position-right"></i></a></td> -->
+
+
+            <!--   <button type="button" class="btn bg-teal-300 btn-sm" data-toggle="modal" data-target="#modal_theme_bg_custom">Launch <i class="icon-play3 position-right"></i></button> -->
+
+               <!-- Custom background color -->
+          
+          <!-- /custom background color -->
+                </tr>
+               {% endfor %}
+     

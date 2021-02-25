@@ -1,0 +1,369 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+
+{% block table_title %}
+
+{% endblock %}
+{% block content %}
+
+{% if user.is_staff and user.is_admin %}
+<div class="row">
+    <div class="col-md-12">
+         <h4>{{job.position|title}} Vacancy Statistics</h4>
+    </div>
+    <div class="col-md-6">
+        <h4>Shortlisting Stat</h4>
+       
+        <a class="button btn btn-sm btn-default" href="{% url 'shortlists_per_county' job.slug job.id %}">shortlisted
+            per
+            County</a>
+
+        <a class="button btn btn-sm btn-default" href="{% url 'rejected_per_county' job.slug  job.id %}">Rejected
+            per
+            County</a>
+
+        <a class="button btn btn-sm btn-default" href="{% url 'shortlisted_per_county' job.slug job.id %}">Shortlisted
+            per
+            Gender</a>
+        <a class="button btn btn-sm btn-default" href="{% url 'shortlists_per_county_gender' job.slug job.id %}">Male
+            shortlisted
+
+            per county </a>
+        <a class="button btn btn-sm btn-default" href="{% url 'shortlists_female_county' job.slug  job.id %}">Female
+            shortlisted
+
+            per county </a>
+        <a class="button btn btn-sm btn-default"
+            href="{% url 'shortlists_with_disability' job.slug job.id %}">shortlisted
+            with
+            disbility</a>
+        </div>
+        <div class="col-md-6">
+
+        <h4>Interview Stat</h4>
+        
+                <a class="button btn btn-sm btn-default" href="{% url 'interviewed_per_county' job.slug job.id %}">Interviewed
+            per
+            County</a>
+
+
+        <a class="button btn btn-sm btn-default" href="{% url 'interviewed_per_gender' job.slug job.id %}">Interviewed
+            per
+            Gender</a>
+ 
+        <a class="button btn btn-sm btn-default"
+            href="{% url 'interviewed_with_disability' job.slug job.id %}">Interviewed
+            with
+            disbility</a>
+    </div>
+</div>
+<hr />
+<div class="row">
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{complete}}</div>
+                        <div>Total Applications</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="{% url 'applicants' job.id job.slug %}">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{female}}</div>
+                        <div>Female Applicants</div>
+                    </div>
+                </div>
+            </div>
+            <a href="{% url 'female' job.id job.slug %}">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{male}}</div>
+                        <div>Male Applicants </div>
+                    </div>
+                </div>
+            </div>
+            <a href="{% url 'male' job.id job.slug %}">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{disabled}}</div>
+                        <div>Applicants with disabilities </div>
+                    </div>
+                </div>
+            </div>
+            <a href="">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+<div class="row">
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{screened}}</div>
+                        <div>Selected for shortlisting</div>
+                    </div>
+                </div>
+            </div>
+            <a href="{% url 'to_shortlist' job.slug job.id %}">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{shortlisted}}</div>
+                        <div>Total Shortlisted</div>
+                    </div>
+                </div>
+            </div>
+            <a href="{% url 'shortlisted' job.slug job.id %}">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{pending}}</div>
+                        <div>Pending Shortlists</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="{% url 'pending' job.slug job.id %}">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{rejected}}</div>
+                        <div>Rejected Applicants</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="{% url 'rejected' job.slug job.id %}">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{interviewed}}</div>
+                        <div>Total Interviewed</div>
+                    </div>
+                </div>
+            </div>
+            <a href="{% url 'interviewed' job.slug job.id %}">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-3">
+        <div class="panel panel-primary">
+            <div class="panel-heading" style="background-color: #00adeb;border-color: #00adeb;">
+                <div class="row">
+
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">{{selected}}</div>
+                        <div>Selected Applicants</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+
+{% endif %}
+{% endblock %}
+
+
+{% block tables_js_script %}
+<!-- <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+<script>
+window.onload = function () {
+
+var chart = new CanvasJS.Chart("chartContainer", {
+	animationEnabled: true,
+	theme: "light2", // "light1", "light2", "dark1", "dark2"
+	title:{
+		text: "Applicants Per County"
+	},
+	axisY: {
+		title: "Total"
+	},
+	data: [{        
+		type: "column",  
+		showInLegend: true, 
+		legendMarkerColor: "grey",
+		legendText: "Counties",
+		dataPoints: [  
+			{% for county in counties %}    
+			{ y: {{county.personaldetail_set.all.count}}, label: "{{county.county}}" },
+			{% endfor %}
+		]
+	}]
+});
+chart.render();
+
+}
+</script> -->
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script type="text/javascript">
+    Highcharts.chart('container', {
+        chart: {
+            type: 'column'
+        },
+        title: {
+            text: ' Complete Applications per County '
+        },
+
+        xAxis: {
+            categories: [
+
+                {% for county in data %}
+
+            '{{county.county}}',
+            
+{% endfor %}
+        ],
+        crosshair: true
+    },
+        yAxis: {
+        min: 0,
+        title: {
+            text: 'Total'
+        }
+    },
+        tooltip: {
+        headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+        pointFormat: '<tr><td style="color:{series.color};padding:0"> </td>' +
+            '<td style="padding:0"><b>{point.y} </b></td></tr>',
+        footerFormat: '</table>',
+        shared: true,
+        useHTML: true
+    },
+        plotOptions: {
+        column: {
+            pointPadding: 0.2,
+            borderWidth: 0
+        }
+    },
+        series: [{
+            name: 'Total',
+            data: [{% for county in data %}{{ county.value }}, {% endfor %}]
+
+    },]
+});
+</script>
+
+{% endblock %}
