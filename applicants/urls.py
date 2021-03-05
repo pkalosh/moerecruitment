@@ -5,7 +5,7 @@ urlpatterns = [
 	path('check/', check, name="check"),
     path('ajax/load-constituencies/', load_constituencies, name='ajax_load_constituencies'),
     path('profile/', personal_detail, name="profile"),
-    # path('personal_detail/', personal_detail, name="personal_detail"),
+    path('ps_serving/', ps_serving, name="ps_serving"),
     path('academic-details/', academic_details, name="academic_details"),
     path('update_academic/<int:pk>', update_academic, name='update_academic'),
     path('delete_academic/<int:pk>', delete_academic, name='delete_academic'),
@@ -14,6 +14,14 @@ urlpatterns = [
     path('add_employment/', add_employment, name='add_employment'),
     path('update_employment/<int:pk>', update_employment, name='update_employment'),
     path('delete_employment/<int:pk>', delete_employment, name='delete_employment'),
+
+
+    path('duties-skills/', duties_abilities, name="duties_abilities"),
+    path('add_duties_abilities/', add_duties_abilities, name='add_duties_abilities'),
+    path('update_duties_abilities/<int:pk>', update_duties_abilities, name='update_duties_abilities'),
+    path('delete_duties_abilities/<int:pk>', delete_duties_abilities, name='delete_duties_abilities'),
+
+
     path('professional-membership/', professional_membership, name="professional_membership"),
     path('add_membership/', add_membership, name='add_membership'),
     path('update_membership/<int:pk>', update_membership, name='update_membership'),

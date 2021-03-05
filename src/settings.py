@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 
-ALLOWED_HOSTS = ['127.0.0.1','41.204.161.196','recruitment.education.go.ke']
+ALLOWED_HOSTS = ['127.0.0.1','41.204.161.196','recruitment.education.go.ke','*']
 
 SITE_ID =1
 # Application definition

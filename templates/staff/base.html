@@ -14,7 +14,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>M.O.E{% block title %} RECRUITMENT{% endblock %} </title>
+  <title>M.O.E{% block title %} | RECRUITMENT{% endblock %} </title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
   <!-- Bootstrap 3.3.6 -->
@@ -37,13 +37,7 @@
   <script type="text/javascript" src="{% static 'backend/notify/notify.js' %}"></script>
   <script type="text/javascript" src="{% static 'backend/custom.js' %}"></script>
 
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!--[if lt IE 9]>
-  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
 
-  <![endif]-->
   <style>
     .panel-heading .accordion-toggle:after {
       /* symbol for "opening" panels */
@@ -98,7 +92,7 @@
     <header class="main-header">
 
       <!-- Logo -->
-      <a href="{% url 'check' %}" class="logo"><img src="{% static 'coart.png' %}" style="width: 20%" />
+      <a href="{% url 'check' %}" class="logo"><img src="{% static 'Coat_of_arms_of_Kenya.png' %}" style="width: 20%" />
         <!-- mini logo for sidebar mini 50x50 pixels -->
                      <font color="white">M.O.E</font>
 
@@ -210,18 +204,7 @@
               </span>
             </a>
             <ul class="treeview-menu">
-              <!-- <li class="treeview">
-                <a href="#">
-                  <i class="fa fa-pie-chart"></i>
-                  <span>VERIFY PENDING LIST</span>
-                  <span class="pull-right-container">
-                    <i class="fa fa-angle-left pull-right"></i>
-                  </span>
-                </a>
-                <ul class="treeview-menu" class="dont-break-out" style="font-size: 6px;">
-                  {% pending_list %}
-                </ul>
-              </li> -->
+
               <li class="treeview">
                 <a href="#">
                   <i class="fa fa-pie-chart"></i>
@@ -252,7 +235,7 @@
 
           {% if user.is_staff %}
           {% if user.is_admin %}
-          <li class="treeview">
+<!--           <li class="treeview">
 
             <a href="{% url 'broadcast_messages'  %}">
               <i class="fa fa-pie-chart"></i>
@@ -260,90 +243,10 @@
 
             </a>
 
-          </li>
-
-          {% endif %}
-          {% endif %}
-          {% if user.is_staff %}
-          {% if user.is_verifying_officer %}
-          <!-- <li class="treeview">
-          <a href="#">
-            <i class="fa fa-pie-chart"></i>
-            <span>VERIFIED APPLICANTS</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            
-          </ul>
           </li> -->
 
-          <!--  <li class="treeview">
-          <a href="#">
-            <i class="fa fa-pie-chart"></i>
-            <span>CONDUCT VERIFICATION</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-          
-          </ul>
-          </li> -->
           {% endif %}
           {% endif %}
-          {% if user.is_staff %}
-          {% if user.is_interviewer %}
-          <li class="treeview">
-          
-          <a href="#">
-            <i class="fa fa-pie-chart"></i>
-            <span>CONDUCT INTERVIEW</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-          
-          </ul>
-          </li>
-          {% endif %}
-          {% if user.is_admin %}
-          <!-- <li class="treeview">
-          
-          <a href="#">
-            <i class="fa fa-pie-chart"></i>
-            <span>INTERVIEW RESULTS</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-           <li class="treeview">
-          <a href="">
-            <i class="fa fa-dashboard"></i> <span>Interviewers Scorings </span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-        </li> -->
-          <!--  <li class="treeview">
-          <a href="">
-            <i class="fa fa-dashboard"></i> <span>Intervie Rankings </span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-        </li>
-          </ul>
-          </li> -->
-          {% endif %}
-          {% endif %}
-
-
-
-
 
 
         </ul>
@@ -366,32 +269,7 @@
 
         <!-- Main row -->
 
-        <div class="row">
-          <div class="col-md-12">
-            <!--  <h4>{{cohort.cohort|title }}</h4> -->
-            <!-- {% if job %}
-            {% if job.shortlisting == True %}
-            <a href="{% url 'shortlist' job.slug job.id %}" class="btn btn-primary btn-sm">Conduct Shorlisting</a>
-            {% endif %}
-            {% if job.verfication == True %}
-            <a href="" class="btn btn-primary btn-sm">Conduct Verification</a>
-            {% endif %}
-            {% if job.interview == True %}
-            <a href="" class="btn btn-primary btn-sm">Conduct Interview</a>
-            {% endif %}
-            <a href="{% url 'shortlisted' job.slug job.id %}" class="btn btn-success btn-sm">Shortlisted</a>
-            <a href="{%  url 'rejected' job.slug job.id %}" class="btn btn-danger btn-sm">Rejected</a>
-            <a href="" class="btn btn-primary btn-sm">Verified</a>
-            <a href="" class="btn btn-primary btn-sm">Interviewed</a>
-            <a href="" class="btn btn-primary btn-sm">Selected</a>
 
-            {% endif %} -->
-
-
-          </div>
-
-        </div>
-        <!-- /.box -->
         <div class="row">
           <div class="box">
             <div class="box-header">
@@ -437,31 +315,27 @@
       <div class="pull-right hidden-xs">
         <b>Version</b> 1.0
       </div>
-      <strong>Copyright &copy; {% now 'Y' %} <a href="">Ministry of Education</a>.</strong> All rights
+      <strong>Copyright &copy; {% now 'Y' %} <a href="https://education.go.ke" target="_blank">Ministry of Education</a>.</strong> All rights
       reserved.
     </footer>
 
-
-    <!-- /.control-sidebar -->
-    <!-- Add the sidebar's background. This div must be placed
-       immediately after the control sidebar -->
 
   </div>
   <!-- ./wrapper -->
 
   <!-- jQuery 2.2.3 -->
-  <script src="{% static "backend/plugins/jQuery/jquery-2.2.3.min.js" %}"></script>
+  <script src="{% static 'backend/plugins/jQuery/jquery-2.2.3.min.js' %}"></script>
   <!-- Bootstrap 3.3.6 -->
-  <script src="{% static "backend/bootstrap/js/bootstrap.min.js" %}"></script>
+  <script src="{% static 'backend/bootstrap/js/bootstrap.min.js' %}"></script>
   <!-- DataTables -->
   <!-- SlimScroll -->
-  <script src="{% static "backend/plugins/slimScroll/jquery.slimscroll.min.js" %}"></script>
+  <script src="{% static 'backend/plugins/slimScroll/jquery.slimscroll.min.js' %}"></script>
   <!-- FastClick -->
-  <script src="{% static "backend/plugins/fastclick/fastclick.js" %}"></script>
+  <script src="{% static 'backend/plugins/fastclick/fastclick.js' %}"></script>
   <!-- AdminLTE App -->
-  <script src="{% static "backend/dist/js/app.min.js" %}"></script>
+  <script src="{% static 'backend/dist/js/app.min.js' %}"></script>
   <!-- AdminLTE for demo purposes -->
-  <script src="{% static "backend/dist/js/demo.js" %}"></script>
+  <script src="{% static 'backend/dist/js/demo.js' %}"></script>
   <link href="{% static 'backend/notify/notify.css' %}" rel="stylesheet" />
 
   <Link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css">

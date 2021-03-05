@@ -68,7 +68,7 @@ MARRITAL_CHOICES=(
 	)
 
 CITIZENSHIP=(
-	('Kenyan', 'KEnyan'),
+	('Kenyan', 'Kenyan'),
 	)
 
 
@@ -80,14 +80,26 @@ QUESTION=(
 	('YES', 'YES'),
 	('NO', 'NO'),
 	)
+
+TERMS=(
+	('Permanent & Pensionable', 'Permanent & Pensionable'),
+	('Contract', 'Contract'),
+	)
+
+class StateDepartment(models.Model):
+	name = models.CharField(max_length=300)
+
+	def __str__(self):
+		return self.name
 
 class Vacancy(models.Model):
 	position = models.CharField(max_length=500)
+	state_department = models.ForeignKey(StateDepartment, on_delete=models.CASCADE,null=True, blank=True)
 	job_reference= models.CharField(max_length=500)
 	minimum_qualification = models.ForeignKey(AcademicLevel, on_delete=models.CASCADE, verbose_name="Minimum Qualification(e.g Bachelors Degree)")
 	expected_level  = models.CharField(max_length=500, verbose_name="Expected Level(e.g Entry Level)")
 	experience_required  = models.CharField(max_length=500, verbose_name="Experience Required(e.g 5 Years)")
-	job_terms  = models.ForeignKey(JobTerm,on_delete=models.CASCADE, verbose_name="Job Terms(e.g Contract)")
+	job_terms  = models.ForeignKey(JobTerm,on_delete=models.CASCADE,null=True,blank=True, verbose_name="Job Terms(e.g Contract)")
 	remuneration  = models.CharField(max_length=500, verbose_name="Remuneration")
 	job_description = models.TextField(verbose_name="Qualifications, Skills & Experience")
 	job_responsibility = models.TextField(verbose_name="Responsibilities")
@@ -143,11 +155,12 @@ class Tribe(models.Model):
 
 class PersonalDetail(models.Model):
 	applicant = models.OneToOneField(User, on_delete=models.CASCADE,blank=True,null=True)
+	title = models.CharField(max_length=200, null=True, blank=True)
 	mobile  = models.CharField(max_length=10, verbose_name="Phone Number",validators=[RegexValidator(r'^\d{1,10}$'),RegexValidator(regex='^.{10}$' ,message='Format: 0718099959', code='nomatch')])
 	postal_address = models.CharField(max_length = 50, verbose_name='Current Postal Address') 
 	postal_code  = models.CharField(max_length = 7, verbose_name='Postal Code')
 	town = models.CharField(max_length = 50, verbose_name='City/Town')
-	#country = CountryField()
+	Nationality = models.CharField(max_length=300,null=True,blank=True)
 	county = models.ForeignKey(County, verbose_name='County of Birth ', on_delete=models.CASCADE)
 	constituency = models.ForeignKey(Constituency, verbose_name='Subcounty', on_delete=models.CASCADE)
 	ward = models.CharField(max_length=200, verbose_name='Ward')
@@ -157,12 +170,19 @@ class PersonalDetail(models.Model):
 	marital_status = models.CharField(max_length=200, verbose_name='Marital Status', choices=MARRITAL_CHOICES)
 	tribe = models.ForeignKey(Tribe,on_delete=models.CASCADE, verbose_name="Tribe")
 	kra_pin = models.CharField(max_length=200, verbose_name="KRA PIN")
-	current_salary = models.CharField(max_length=200,verbose_name="Current Salary")
+	current_salary = models.CharField(max_length=200,verbose_name="Current Salary",null=True,blank=True)
 	expected_salary = models.CharField(max_length=200,  verbose_name="Expected Salary")
-	arrested = models.CharField(max_length=20)
-	arrested_reason =models.CharField(max_length=200, verbose_name="if Yes, give reason",null=True,blank=True)
+	alternative_contact_person = models.CharField(max_length=200, null=True, blank=True,  verbose_name="Alternative contact person Full Name")
+	alternative_contact_mobile = models.CharField(max_length=20,null=True,blank=True,  verbose_name="Alternative contact person Mobile Number")
+	arrested = models.CharField(max_length=20,null=True,blank=True)
+	arrested_reason =models.CharField(max_length=200, verbose_name="If Yes, state nature of offence, the year and duration of conviction ",null=True,blank=True)
+	dismissed_from_position  =models.CharField(max_length=20, verbose_name="if Yes,state",null=True,blank=True)
+	dismissmisal_reason  =models.CharField(max_length=20, verbose_name="If Yes, State reason (s) for dismissal/removal",null=True,blank=True)
+	effective_date = models.DateField(null=True, blank=True)
 	disability = models.CharField(max_length=300)
 	disability_reason =models.CharField(max_length=20, verbose_name="if Yes,state",null=True,blank=True)
+	nc_registration_no = models.CharField(max_length=200,null=True,blank=True, verbose_name="Details of Registration with the National Council for People with Disabilities (Registration No. and date)")
+	
 	serving = models.CharField(max_length=300)
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 
@@ -173,18 +193,19 @@ class PersonalDetail(models.Model):
 class AcademicQualification(models.Model):
 	applicant = models.ForeignKey(User, on_delete=models.CASCADE)
 	academic_level = models.ForeignKey(AcademicLevel, on_delete=models.CASCADE)
-	degree = models.ForeignKey(DegreeQualification, on_delete=models.CASCADE, null=True, blank=True, verbose_name='Select BSC you graduated with')
+	vacancy = models.ForeignKey(Vacancy,null=True,blank=True, on_delete=models.CASCADE)
+	degree = models.ForeignKey(DegreeQualification, on_delete=models.CASCADE, null=True, blank=True, verbose_name='Award/Attainment')
 	university_name = models.CharField(max_length=300,  null=True,blank=True)
 	university = models.ForeignKey(University, null=True,blank=True,on_delete=models.CASCADE,verbose_name="From which university did you graduate?")
 	honors = models.ForeignKey(ClassHonour, on_delete=models.CASCADE,null=True,blank=True, verbose_name="Honors(Optional)")
-	year = models.ForeignKey(GraduationYear, on_delete=models.CASCADE, verbose_name="Year of Graduation")
-	speciality = models.ForeignKey(Specialization, on_delete=models.CASCADE,null=True,blank=True, verbose_name="Area of Specialization(Refer  to the guide above(Optional))")
-	course = models.CharField(max_length=500, verbose_name='Course')
-	institution = models.CharField(max_length=300)
-	grade = models.CharField(max_length=300)
+	year = models.CharField(max_length=200,verbose_name="Graduation Year:From /To",null=True,blank=True)
+	speciality = models.ForeignKey(Specialization, on_delete=models.CASCADE,null=True,blank=True, verbose_name="Area of Specialization (e. g Econ, Maths, Sociology e.t.c)")
+	# course = models.CharField(max_length=500, verbose_name='Course')
+	# institution = models.CharField(max_length=300,null=True,blank=True)
+	# grade = models.CharField(max_length=300,null=True,blank=True)
 
-	start_date = models.DateField(verbose_name="Start Date")
-	end_date = models.DateField(verbose_name="End Date")
+	# start_date = models.DateField(verbose_name="Start Date")
+	# end_date = models.DateField(verbose_name="End Date")
 	certificate_number = models.CharField(max_length=500)
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 
@@ -194,7 +215,8 @@ class AcademicQualification(models.Model):
 class ProfessionalQualification(models.Model):
 	applicant = models.ForeignKey(User, on_delete=models.CASCADE)
 	course = models.CharField(max_length=500, verbose_name='Course')
-	institution = models.CharField(max_length=300)
+	institution = models.CharField(max_length=300,null=True,blank=True)
+	specialization = models.CharField(max_length=300, verbose_name="Specialization/Subject (e. g Counselling, Human Resource e.t.c)",null=True,blank=True)
 	grade = models.CharField(max_length=300)
 	certificate = models.FileField(upload_to="Professional Certificates",verbose_name="Certificate",null=True,blank=True)
 	start_date = models.DateField(verbose_name="Start Date")
@@ -202,22 +224,26 @@ class ProfessionalQualification(models.Model):
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 	def __str__(self):
 		return self.applicant.username
+
 class ProfessionalMembership(models.Model):
     applicant = models.ForeignKey(User, on_delete=models.CASCADE)
     body = models.CharField(max_length=500, verbose_name='Professional Body')
     member_number = models.CharField(max_length=300)
+    membership_type = models.CharField(max_length=300, verbose_name="Membership Type (e.g Associate, Full etc)", null=True, blank=True)
     date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
+    date_of_renewal = models.DateTimeField(null=True,blank=True)
 
     def __str__(self):
         return self.applicant.username
 
 class Employemnt(models.Model):
     applicant = models.ForeignKey(User, on_delete=models.CASCADE)
-    company = models.CharField(max_length=200)
+    company = models.CharField(max_length=200, verbose_name="Institution/ Organization")
     start_date = models.DateField(verbose_name="Start Date")
     end_date = models.DateField(verbose_name="End Date")
     job_title = models.CharField(max_length=200, verbose_name="Job Title")
-    duties = models.TextField(verbose_name="Duties,(Avoid using special characters, use comma separated list instead)")
+    job_group = models.CharField(max_length=200, verbose_name="Job Group")
+    gross_monthly_salary = models.CharField(max_length=200, null=True, blank=True,verbose_name="Gross Monthly Salary (Ksh)")
     exit_reason = models.CharField(max_length=300, verbose_name='Exit Reason')
     date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 
@@ -226,26 +252,55 @@ class Employemnt(models.Model):
 
 class ApplicantQuestion(models.Model):
 	applicant = models.OneToOneField(User, on_delete=models.CASCADE,blank=True,null=True)
-	objection = models.CharField(max_length=20)
+	objection = models.CharField(max_length=200)
 	objection_reason =models.CharField(max_length=200, verbose_name="if Yes, give reason",null=True,blank=True)
-	arrested = models.CharField(max_length=20)
-	arrested_reason =models.CharField(max_length=200, verbose_name="if Yes, give reason",null=True,blank=True)
+	arrested = models.CharField(max_length=200)
+	arrested_reason =models.CharField(max_length=200, verbose_name="If Yes, state nature of offence, the year and duration of conviction",null=True,blank=True)
 	disability = models.CharField(max_length=300)
-	disability_reason =models.CharField(max_length=20, verbose_name="if Yes,state",null=True,blank=True)
+	disability_reason =models.CharField(max_length=200, verbose_name="if Yes, State Nature of disability, Details of Registration with the National Council for People with Disabilities (Registration No. and date)",null=True,blank=True)
+	dismissed_from_position  =models.CharField(max_length=200, verbose_name="Have you ever been dismissed or otherwise removed from employment?, if Yes state and give effective dates",null=True,blank=True)
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
+
 
 	
 	def __str__(self):
 		return self.applicant.username
 
+
+class PublicServant(models.Model):
+	applicant= models.ForeignKey(User, on_delete=models.CASCADE)
+	institution = models.CharField(max_length=300, verbose_name="Ministry/State Department/ County/Other Public Institutions:", null=True, blank=True)
+	current_work_station = models.CharField(max_length=250, verbose_name="Current Work Station (County& Sub County)",null=True, blank=True)
+	employment_number = models.CharField(max_length=200, verbose_name="Personal/Employment No:", null=True, blank=True)
+	current_position = models.CharField(max_length=200, verbose_name="Present Substantive Post:", null=True, blank=True)
+	job_group = models.CharField(max_length=300, verbose_name="Job group/Scale/Grade:", null=True, blank=True)
+	date_of_current_appointment = models.DateField(verbose_name="Date of Current Appointment", null=True, blank=True)
+	upgraded_post = models.CharField(max_length=300, verbose_name="Upgraded post (where applicable):", null=True, blank=True)
+	effective_date_of_previous_appointment = models.DateField(verbose_name="effective date of previous appointment:", null=True, blank=True)
+	#On Secondment (where applicable): 
+	organization = models.CharField(max_length=300,null=True, blank=True)
+	designation = models.CharField(max_length=300,null=True, blank=True)
+	job_group = models.CharField(max_length=300,verbose_name="Job Group/Grade:",null=True, blank=True)
+	terms_of_service = models.CharField(max_length=300, verbose_name="Terms of Service:", choices=TERMS,null=True, blank=True)
+	other = models.CharField(max_length=400, verbose_name="Other, Please specify:", null=True, blank=True)
+
+
+	def __str__(self):
+		return self.applicant.username
+
 class ProfessionalCertificate(models.Model):
 	applicant = models.ForeignKey(User, on_delete=models.CASCADE)
-	certification = models.CharField(max_length=600, verbose_name="Certifications Done e.g Software Development",)
+	certification = models.CharField(max_length=600, verbose_name="Certifications Done e.g Software Development",null=True,blank=True)
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 	def __str__(self):
 		return self.applicant.username
 
-
+class SkillsAndResponsbilities(models.Model):
+	applicant = models.ForeignKey(User, on_delete=models.CASCADE)
+	duties = models.TextField(verbose_name="Briefly State your current duties, responsibilities and assignments (if any),(Avoid using special characters, use comma separated list instead)")
+	abilities = models.TextField(verbose_name="Please give details of your abilities, skills and experience which you consider relevant to the position applied for.  This information may include an outline of your most recent achievements and your reasons for applying for this post")
+	def __str__(self):
+		return self.applicant.username
 
 class Referee(models.Model):
 	applicant = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -253,7 +308,9 @@ class Referee(models.Model):
 	name = models.CharField(max_length=250, verbose_name="Name(First Name and Last Name)")
 	mobile = models.CharField(max_length=250, verbose_name='Phone Number')
 	email = models.EmailField(null=True,blank=True)
-	profession = models.CharField(max_length=250)
+	postal_address = models.CharField(max_length=250,null=True,blank=True, verbose_name="Postal Address")
+	occupation = models.CharField(max_length=250,null=True,blank=True)
+	period = models.CharField(max_length=25, verbose_name="Period for which the referee has known you",null=True,blank=True)
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 	def __str__(self):
 		return self.applicant.username
@@ -269,6 +326,16 @@ class StatutoryAttachment(models.Model):
 	def __str__(self):
 		return self.applicant.username
 
+
+class PositionDuties(models.Model):
+	applicant = models.ForeignKey(User, on_delete=models.CASCADE)
+	current_duties = models.TextField(null=True,blank=True,verbose_name="Briefly State your current duties, responsibilities and assignments (if any)")
+	skills = models.TextField(null=True,blank=True,verbose_name="Please give details of your abilities, skills and experience which you consider relevant to the position applied for.  This information may include an outline of your most recent achievements and your reasons for applying for this post")
+	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
+
+
+	def __str__(self):
+		return self.applicant.username
 
 
 

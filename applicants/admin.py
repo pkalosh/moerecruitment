@@ -34,3 +34,8 @@ class ApplicationTrackRemainingAdmin(admin.ModelAdmin):
     search_fields=['applicant__email',]
     list_filter =['vacancy',]
 admin.site.register(ApplicationTrack,ApplicationTrackRemainingAdmin)
+
+admin.site.register(StateDepartment)
+admin.site.register(PositionDuties)
+admin.site.register(PublicServant)
+admin.site.register(SkillsAndResponsbilities)

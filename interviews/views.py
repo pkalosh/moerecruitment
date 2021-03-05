@@ -241,7 +241,7 @@ def technical_questions(request, slug,pk):
 	context_dict['vacancy']= vacancy
 	applicant = User.objects.get(id=pk)
 	context_dict['applicant']= applicant
-	academic = AcademicQualification.objects.get(applicant=applicant)
+	academic = AcademicQualification.objects.filter(applicant=applicant,vacancy=vacancy).first()
 	
 
 		
@@ -996,7 +996,7 @@ def complete_interview(request, pk,slug):
 	problems = ProblemSolvingAnswer.objects.filter(applicant=applicant,interviewer=user)[:1]
 	behaves = BehaviouralAnswer.objects.filter(applicant=applicant,interviewer=user)[:1]
 	leaderships = LeadershipAnswer.objects.filter(applicant=applicant,interviewer=user)[:1]
-	academic = AcademicQualification.objects.get(applicant=applicant)
+	academic = AcademicQualification.objects.filter(applicant=applicant,vacancy=vacancy).first()
 	if academic.degree.course_group.group == "RESEARCH":
 		techs = ResearchAndDevelopmentAnswer.objects.filter(applicant=applicant,interviewer=user)
 		for g in techs:

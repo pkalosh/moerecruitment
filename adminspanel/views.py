@@ -1771,7 +1771,7 @@ def interviewed(request, slug,id):
 	job = Vacancy.objects.get(id=id)
 	context_dict={}
 	applicants = ApplicationTrack.objects.filter(vacancy=job, interviewed=True									
-															)
+															).order_by('-id')
 	context_dict['applicants'] = applicants
 	context_dict['job'] = job
 	paginator =Paginator(applicants,400)

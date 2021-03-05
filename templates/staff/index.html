@@ -22,6 +22,9 @@
                     {% if user.is_shortlisting_officer %}
                     <th>Shortlisting</th>
                     {% endif %}
+                    {% if user.is_screening_officer %}
+                    <th>Shortlisting</th>
+                    {% endif %}
                     {% if user.is_interviewer %}
                     <th>Interview</th>
                     {% endif %}
@@ -43,20 +46,20 @@
                     <td><a href="{% url 'jobdashboard' job.id job.slug %}" class="button btn-sm btn-primary" style="border-color: #00adeb;background-color: #00adeb;">Applicants
                             Stats</a></td>
                     {% endif %}
-                    {% if user.is_screening_officer %}
-                    <td>
-                        
-                        <a href="{% url 'do_shortlist' job.slug job.id %}"
-                            class="button btn-sm btn-success" style="border-color: #00adeb;background-color: #00adeb;">Screening</a>
-                       
-                    </td>
-                     {% endif %}
+
                      {% if user.is_shortlisting_officer %}
                         <td>
                         
                         <a href="{% url 'shortlist' job.slug job.id %}"
                             class="button btn-sm btn-primary" style="border-color: #00adeb;background-color: #00adeb;">Shortlisting</a>
                                   </td>
+                        {% endif %}
+                        {% if user.is_screening_officer %}
+                        <td>
+                                                    <a href="{% url 'do_shortlist' job.slug job.id %}"
+                            class="button btn-sm btn-success" style="border-color: #00adeb;background-color: #00adeb;">Screening</a>
+    
+                         </td>
                         {% endif %}
               
                            {% if user.is_interviewer %}

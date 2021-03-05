@@ -11,12 +11,14 @@ DateInput = partial(forms.DateInput, {'class': 'datepicker'})
 
 class PersonalDetailForm(forms.ModelForm):
     birth_date = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
+    dismissed_from_position = forms.ChoiceField(choices=QUESTION,widget=forms.RadioSelect(),label="Have you ever been Dismissed ?")
     disability = forms.ChoiceField(choices=QUESTION,widget=forms.RadioSelect(),label="Do you have any disability or special needs as defined under the Disability Act?")
     arrested = forms.ChoiceField(choices=QUESTION,widget=forms.RadioSelect(),label="Have you ever been arrested, indicted, or summoned to appear in court as a defendant in a criminal proceeding, or convicted, fined, or imprisoned for the violation of any law?")
     serving = forms.ChoiceField(choices=QUESTION,widget=forms.RadioSelect(),label="Are you a Serving Officer(Working in Public Service?) ")
+    
     class Meta:
         model = PersonalDetail
-        exclude = ('applicant','disability_reason')
+        exclude = ('applicant',)
         widgets = {
             'birth_date': forms.DateInput(attrs={'class':'birth_date'}),
         }
@@ -49,16 +51,9 @@ class PersonalDetailForm(forms.ModelForm):
         # }
 
 class AcademicQualificationForm(forms.ModelForm):
-    start_date = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
-    end_date = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
-    
     class Meta:
         model = AcademicQualification
         exclude = ('applicant',)
-        widgets = {
-            'start_date': forms.DateInput(attrs={'class':'start_date'}),
-            'end_date': forms.DateInput(attrs={'class':'end_date'}),
-        }
 
 class EmployemntForm(forms.ModelForm):
     start_date = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
@@ -74,9 +69,13 @@ class EmployemntForm(forms.ModelForm):
         }
 
 class ProfessionalMembershipForm(forms.ModelForm):
+    date_of_renewal = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
     class Meta:
         model = ProfessionalMembership
         exclude = ('applicant',)
+        widgets = {
+            'date_of_renewal': forms.DateInput(attrs={'class':'date_of_renewal'}),
+        }
        
 
 class ProfessionalQualificationForm(forms.ModelForm):
@@ -95,6 +94,25 @@ class RefereeForm(forms.ModelForm):
     class Meta:
         model = Referee
         exclude = ('applicant',)
+
+class SkillsAndResponsbilitiesForm(forms.ModelForm):
+    class Meta:
+        model = SkillsAndResponsbilities
+        exclude = ('applicant',)
+
+
+class PublicServantForm(forms.ModelForm):
+    date_of_current_appointment = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
+    effective_date_of_previous_appointment = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
+    class Meta:
+        model = PublicServant
+        exclude = ('applicant',)
+        widgets = {
+            'date_of_current_appointment': forms.DateInput(attrs={'class':'date_of_current_appointment'}),
+            'effective_date_of_previous_appointment': forms.DateInput(attrs={'class':'effective_date_of_previous_appointment'}),
+        }
+
+
 
 class StatutoryAttachmentForm(forms.ModelForm):
     class Meta:

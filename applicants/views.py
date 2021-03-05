@@ -8,7 +8,7 @@ from django.contrib.auth import logout
 from django.contrib.auth import get_user_model
 User = get_user_model()
 from .forms import (PersonalDetailForm,AcademicQualificationForm,EmployemntForm, 
-                    ProfessionalMembershipForm,ProfessionalQualificationForm,RefereeForm,StatutoryAttachmentForm)
+                    ProfessionalMembershipForm,PublicServantForm,ProfessionalQualificationForm,RefereeForm,SkillsAndResponsbilitiesForm,StatutoryAttachmentForm)
 from django.http import JsonResponse
 from django.template.loader import render_to_string
 from .models import *
@@ -68,44 +68,99 @@ def personal_detail(request):
         details = PersonalDetail.objects.get(applicant=user)        
         if request.method == 'POST' and "saved" in request.POST:
             form=PersonalDetailForm(request.POST ,instance=details )
-            if form.is_valid():
-                form.save()
-                url = reverse('profile')
-                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
-                return HttpResponseRedirect(url)
+            if request.POST.get('serving') == 'YES':
+
+                if form.is_valid():
+                    form.save()
+                    url = reverse('ps_serving')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
+            elif request.POST.get('serving') == 'NO':
+                if form.is_valid():
+                    form.save()
+                    url = reverse('profile')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
         if request.method == 'POST' and "proceed" in request.POST:
             form=PersonalDetailForm(request.POST ,instance=details )
-            if form.is_valid():
-                form.save()
-                url = reverse('academic_details')
-                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
-                return HttpResponseRedirect(url)
+            if request.POST.get('serving') == 'YES':
+                if form.is_valid():
+                    form.save()
+                    url = reverse('ps_serving')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
+            elif request.POST.get('serving') == 'NO':
+                if form.is_valid():
+                    form.save()
+                    url = reverse('academic_details')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
        
         else:
             form = PersonalDetailForm(instance=details)
     except:
         if request.method == 'POST' and "saved" in request.POST:
             form=PersonalDetailForm(request.POST)
-            if form.is_valid():
-                f=form.save(commit=False)
-                f.applicant=user
-                f.save()
-                url = reverse('profile')
-                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
-                return HttpResponseRedirect(url)
+            if request.POST.get('serving') == 'YES':
+                if form.is_valid():
+                    f=form.save(commit=False)
+                    f.applicant=user
+                    f.save()
+                    url = reverse('ps_serving')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
+            elif request.POST.get('serving') == 'NO':
+                if form.is_valid():
+                    f=form.save(commit=False)
+                    f.applicant=user
+                    f.save()
+                    url = reverse('profile')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
         elif request.method == 'POST' and "proceed" in request.POST:
             form=PersonalDetailForm(request.POST)
-            if form.is_valid():
-                f=form.save(commit=False)
-                f.applicant=user
-                f.save()
-                url = reverse('academic_details')
-                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
-                return HttpResponseRedirect(url)
-            
+            if request.POST.get('serving') == 'YES':
+                if form.is_valid():
+                    f=form.save(commit=False)
+                    f.applicant=user
+                    f.save()
+                    url = reverse('ps_serving')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
+            elif request.POST.get('serving') == 'NO':
+                if form.is_valid():
+                    f=form.save(commit=False)
+                    f.applicant=user
+                    f.save()
+                    url = reverse('academic_details')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
+
         else:
             form=PersonalDetailForm()
     return render(request,'applicants/personal_details.html', {'form':form})
+
+
+@login_required
+def ps_serving(request):
+    user=request.user
+    if user.is_staff:
+        return HttpResponseRedirect('/staffdashboard/')
+    servant = PublicServant.objects.filter(applicant=user)
+    form=PublicServantForm()
+    if request.method == 'POST' and "saved" in request.POST:
+        form=PublicServantForm(request.POST)
+        if form.is_valid():# and appquestionform.is_valid():
+            f=form.save(commit=False)
+            f.applicant=user
+            f.save()
+            url = reverse('academic_details')
+            messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+            return HttpResponseRedirect(url)
+    else:
+        form=PublicServantForm()
+        
+    return render(request,'applicants/ps-serving.html',{'form':form,'qualifications':servant})
 
 
 @login_required
@@ -114,8 +169,10 @@ def academic_details(request):
     if user.is_staff:
         return HttpResponseRedirect('/staffdashboard/')
     qualifications = AcademicQualification.objects.filter(applicant=user)
+    form=AcademicQualificationForm()
     if request.method == 'POST' and "added" in request.POST:
         form=AcademicQualificationForm(request.POST)
+        print(request.POST)
         if form.is_valid():# and appquestionform.is_valid():
             f=form.save(commit=False)
             f.applicant=user
@@ -125,7 +182,8 @@ def academic_details(request):
             return HttpResponseRedirect(url)
     else:
         form=AcademicQualificationForm()
-        return render(request,'applicants/academic-details.html',{'form':form,'qualifications':qualifications})
+        
+    return render(request,'applicants/academic-details.html',{'form':form,'qualifications':qualifications})
    
 
 @login_required
@@ -261,6 +319,90 @@ def save_employment_form(request, form, template_name):
     context = {'form': form}
     data['html_form'] = render_to_string(template_name, context, request=request)
     return JsonResponse(data)
+
+#abilities, duties responsibilities
+
+
+@login_required
+def duties_abilities(request):
+    user=request.user
+    if user.is_staff:
+        return HttpResponseRedirect('/staffdashboard/')     
+    abilities = SkillsAndResponsbilities.objects.filter(applicant=user)
+    if request.method == 'POST' and 'added' in request.POST:
+        form=SkillsAndResponsbilitiesForm(request.POST)
+        if form.is_valid():
+            em=form.save(commit=False)
+            em.applicant =user
+            em.save() 
+            url = reverse('duties_abilities')
+            messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+            return HttpResponseRedirect(url)
+    else:
+        form = SkillsAndResponsbilitiesForm()
+    return render(request,'applicants/employment/skills.html',{'abilities':abilities,'form':form})
+
+
+@login_required
+def add_duties_abilities(request):
+    if request.method == 'POST':
+        form = SkillsAndResponsbilitiesForm(request.POST)
+    else:
+        form = SkillsAndResponsbilitiesForm()
+    return save_duties_abilities_form(request, form, 'applicants/employment/partial_duties_abilities_create.html')
+
+
+@login_required
+def update_duties_abilities(request, pk):
+    employment = get_object_or_404(SkillsAndResponsbilities, pk=pk)
+    if request.method == 'POST':
+        form = SkillsAndResponsbilitiesForm(request.POST, instance=employment)
+    else:
+        form = SkillsAndResponsbilitiesForm(instance=employment)
+    return save_duties_abilities_form(request, form,  'applicants/employment/partial_duties_abilities_update.html')
+
+@login_required
+def delete_duties_abilities(request, pk):
+    user =request.user
+    employment = get_object_or_404(SkillsAndResponsbilities, pk=pk)
+    data = dict()
+    if request.method == 'POST':
+        employment.delete()
+        data['form_is_valid'] = True  # This is just to play along with the existing code
+        employments = SkillsAndResponsbilities.objects.filter(applicant=user)
+        data['html_book_list'] = render_to_string('applicants/employment/partial_duties_abilities_list.html', {
+            'employments': employments
+        })
+    else:
+        context = {'employment': employment,}
+        data['html_form'] = render_to_string('applicants/employment/partial_duties_abilities_delete.html',
+            context,
+            request=request,
+        )
+    return JsonResponse(data)
+def save_employment_form(request, form, template_name):
+    data = dict()
+    user = request.user
+    if request.method == 'POST':
+        if form.is_valid():
+            f=form.save(commit=False)
+            f.applicant = user
+            
+            f.save()
+            data['form_is_valid'] = True
+            employments = SkillsAndResponsbilities.objects.filter(applicant=user)
+            data['html_book_list'] = render_to_string('applicants/employment/partial_duties_abilities_list.html', {
+                'employments': employments
+            })
+        else:
+            data['form_is_valid'] = False
+    context = {'form': form}
+    data['html_form'] = render_to_string(template_name, context, request=request)
+    return JsonResponse(data)
+
+
+
+
 
 
 

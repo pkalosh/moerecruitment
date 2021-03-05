@@ -17,6 +17,10 @@
                                 <a href="{% url 'employment_history' %}">Work Experience</a>
                             </li>
                             <li
+                                class="{% if request.resolver_match.url_name == 'duties_abilities' %}active{% endif %} ">
+                                <a href="{% url 'duties_abilities' %}">Duties and Skills</a>
+                            </li>
+                            <li
                                 class="{% if request.resolver_match.url_name == 'professional_membership' %}active{% endif %} ">
                                 <a href="{% url 'professional_membership' %}">Registration/Membership</a>
                             </li>
@@ -53,12 +57,16 @@
                     <li class="{% if request.resolver_match.url_name == 'employment_history' %}active{% endif %} "><a
                             href="{% url 'employment_history' %}">Work Experience</a>
                     </li>
+                    <li
+                        class="{% if request.resolver_match.url_name == 'duties_abilities' %}active{% endif %} ">
+                        <a href="{% url 'duties_abilities' %}">Duties and Skills</a>
+                    </li>
                     <li class="{% if request.resolver_match.url_name == 'professional_membership' %}active{% endif %} ">
-                        <a href="{% url 'professional_membership' %}">Registration/Membership</a>
+                        <a href="{% url 'professional_membership' %}">Professional Bodies</a>
                     </li>
                     <li
                         class="{% if request.resolver_match.url_name == 'professional_qualifications' %}active{% endif %} ">
-                        <a href="{% url 'professional_qualifications' %}">Professional Qualifications</a>
+                        <a href="{% url 'professional_qualifications' %}">Certifications</a>
                     </li>
                     <li class="{% if request.resolver_match.url_name == 'referees' %}active{% endif %} "><a
                             href="{% url 'referees' %}">Referees</a>

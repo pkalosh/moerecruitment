@@ -1,0 +1,10 @@
+{% for employment  in abilities %}
+<tr>
+  <td>{{employment.duties}}</td>
+  <td>{{employment.abilities}}</td>
+  <td style="text-align: right"> <a
+      href="#" class="btn btn-sm btn-danger js-delete-responsibilities"
+      data-url="{% url 'delete_duties_abilities' employment.id %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+
+</tr>
+{% endfor %}

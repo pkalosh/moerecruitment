@@ -1,0 +1,61 @@
+{% extends 'applicants/base.html' %}
+{% load static %}
+{% load bootstrap3 %}
+{% block profile %}
+{% include 'applicants/links.html' %}
+
+{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-element-list">
+            <h3>Applicants currently serving as Public Servants </h3>
+            <form role="form" action="." method="post" enctype="multipart/form-data" id="personForm"
+                >
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" disabled class="form-control"
+                            value="{{user.last_name}} {{user.first_name}}" />
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" disabled class="form-control" value="{{user.email}}" />
+                    </div>
+                </div>
+                <div class="row">
+                    {% for field in form %}
+                    <div class="col-md-4">
+                        <label for="{{ field.label }}">{{ field.label_tag }}
+                            {% if field.field.required %}<span class="special_class"
+                                style="color: red">*</span>{% endif %}</label>
+
+                        {% bootstrap_field  field show_label=False %}
+                    </div>
+
+                    {% endfor %}
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="text-align: right;">
+                        <button class="btn btn-success nextBtn btn-lg" type="submit" name="saved">Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.1.0.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "1970:2022",
+        });
+    });
+</script>
+
+{% endblock %}

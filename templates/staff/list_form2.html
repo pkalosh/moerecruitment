@@ -41,17 +41,7 @@
             data-url="{% url 'applicant_profile' applicant.applicant.id %}">Profile</a>
 
         </td>
-                   <td>
 
-          <a class="button btn btn-sm btn-success"
-            href="{% url 'complete_screeningnew' vacancy.slug  vacancy.id applicant.applicant.id %}">Select</a>
-        </td>
-        <td>
-          <a class="button btn btn-sm btn-danger"
-            href="{% url 'straight_reject' vacancy.slug  vacancy.id applicant.applicant.id %}">Reject</a>
-
-
-        </td>
 
   {% if request.user.is_shortlisting_officer %}
                 <td>

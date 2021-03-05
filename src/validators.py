@@ -9,6 +9,6 @@ def validate_file_extension(value):
 def validate_image_extension(value):
     import os
     ext = os.path.splitext(value.name)[1]  # [0] returns path+filename
-    valid_extensions = ['.png','.PNG','jpeg','JPEG',]
+    valid_extensions = ['.png','.PNG','.jpeg','.JPEG','.pdf']
     if not ext in valid_extensions:
         raise ValidationError(u'Unsupported file extension.Please Upload an png or jpeg file')
