@@ -1,0 +1,67 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% load bootstrap4 %}
+{% block title %} | Broadcast Messages{% endblock %}
+{% block page_title %}
+
+<div class="row">
+  <div class="col-md-2">
+    Broadcast Messages
+
+  </div>
+  <div class="col-md-10" style="text-align: right; float: right;">
+    <a href="{% url 'send_broadcast_message' %}" class="button btn btn-primary btn-sm"> Broadcast a group
+      message
+    </a>
+
+    <input action="action" onclick="window.history.go(-1); return false;" class="button btn btn-primary btn-sm"
+      type="button" value="Back" />
+  </div>
+</div>
+
+{% endblock %}
+{% block content %}
+
+<div class="card">
+  <form method="POST" action="{% url 'send_broadcast_message' %}" class="form" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row">
+
+      <div class="col-md-4">
+        {% bootstrap_field form.subject %}
+      </div>
+            <div class="col-md-4">
+        {% bootstrap_field form.recipient %}
+      </div>
+       <div class="col-md-4">
+        {% bootstrap_field form.cohort %}
+      </div>
+<!--       <div class="col-md-4">
+        {% bootstrap_form docform %}
+      </div> -->
+
+
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        {% bootstrap_field form.message %}
+      </div>
+
+
+    </div>
+
+    <input type="submit" value="submit" class="button btn btn-primary btn-md" />
+  </form>
+</div>
+<!-- /.content -->{% endblock %}
+{% block js_script %}
+
+
+<!-- <script>
+    $(document).ready(function(){
+      $('#doc').attr("multiple","true");
+  
+    })
+   </script> -->
+
+{% endblock %}

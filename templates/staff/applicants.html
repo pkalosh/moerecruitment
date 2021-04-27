@@ -1,0 +1,7 @@
+{% load static %}
+{% for recruit in applicants %}
+<li><a href="{% url 'jobdashboard' recruit.id recruit.slug %}">
+        <font size="-1">{{recruit.position}}</font>
+    </a></li>
+
+{% endfor %}

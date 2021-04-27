@@ -1,0 +1,69 @@
+{% load bootstrap3 %}
+
+<form action="." method="POST">
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+
+  </tr>
+
+    {% for applicant in applicants %}
+    <option value="{{applicant.applicant.id}}">
+      <tr>
+
+        <td>{{applicant.applicant.personaldetail.birth_date}}</td>
+        <td>{{applicant.age.years}}</td>
+        <td>{{applicant.applicant.first_name|title}} {{applicant.applicant.last_name|title}}</td>
+        <!-- <td>{{applicant.applicant.personaldetail.id_number}}</td> -->
+  
+        <!-- <td>{{applicant.applicant.email}}</td> -->
+        <td>{{applicant.applicant.personaldetail.gender}}</td>
+
+        <td>{{applicant.applicant.personaldetail.county}}</td>
+        <td>
+          {% for academic in applicant.applicant.professionalqualification_set.all %}{{forloop.counter}}).
+          <strong>{{academic.course}}</strong>
+          <br>{% endfor %}
+        </td>
+        <td>{% for academic in applicant.applicant.academicqualification_set.all %}{{forloop.counter}}).
+          <strong>{{academic.academic_level}}</strong> Cert No: {{academic.certificate_number}} - {{academic.course}}
+          <br>{% endfor %}
+        </td>
+        <td>
+          <a href="#" class="btn  btn-primary btn-sm js-media-twitter"
+            data-url="{% url 'applicant_profile' applicant.applicant.id %}">Profile</a>
+
+        </td>
+
+
+  {% if request.user.is_shortlisting_officer %}
+                <td>
+
+          <a class="button btn btn-sm btn-success"
+            href="{% url 'complete_screeningnew' vacancy.slug  vacancy.id applicant.applicant.id %}">Select</a>
+        </td>
+        <td>
+          <a class="button btn btn-sm btn-danger"
+            href="{% url 'straight_reject' vacancy.slug  vacancy.id applicant.applicant.id %}">Reject</a>
+
+
+        </td>
+        {% endif %}
+        {% if request.user.is_interviewer %}
+            <td><a href="{% url 'general_questions' vacancy.slug applicant.applicant.id %}" class="button  btn btn-sm btn-primary"
+              >Interview</a></td>
+              {% endif %}
+
+   
+
+      </tr>
+    </option>
+    {% endfor %}
+</form>

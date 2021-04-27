@@ -1,0 +1,88 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+
+{% block table_title %}
+
+{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h4>Recent Adverts</h4>
+
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Job</th>
+                    <th>Applicants</th>
+                    {% if user.is_admin %}
+                    <th>View applicants</th>
+                    {% endif %}
+                    {% if user.is_shortlisting_officer %}
+                    <th>Shortlisting</th>
+                    {% endif %}
+                    {% if user.is_screening_officer %}
+                    <th>Screening</th>
+                    {% endif %}
+                    {% if user.is_interviewer %}
+                    <th>Interview</th>
+                    {% endif %}
+                    {% if user.is_admin %}
+                    <th>Recruitment Results</th>
+                    {% endif %}
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{job.position}}</td>
+
+                    <td>{{job.applicationtrack_set.count}}</td>
+
+                    {% if user.is_admin %}
+                    <td><a href="{% url 'jobdashboard' job.id job.slug %}" class="button btn-sm btn-primary" style="border-color: #00adeb;background-color: #00adeb;">Applicants
+                            Stats</a></td>
+                    {% endif %}
+
+                     {% if user.is_shortlisting_officer %}
+                        <td>
+                        
+                        <a href="{% url 'shortlist' job.slug job.id %}"
+                            class="button btn-sm btn-primary" style="border-color: #00adeb;background-color: #00adeb;">Shortlisting</a>
+                                  </td>
+                        {% endif %}
+                        {% if user.is_screening_officer %}
+                        <td>
+                                                    <a href="{% url 'do_shortlist' job.slug job.id %}"
+                            class="button btn-sm btn-success" style="border-color: #00adeb;background-color: #00adeb;">Screening</a>
+    
+                         </td>
+                        {% endif %}
+              
+                           {% if user.is_interviewer %}
+                    <td><a href="{% url 'conduct_interview'  job.slug job.id %}"
+                            class="button btn-sm btn-success" style="border-color: #00adeb;background-color: #00adeb;">Interview</a></td>
+                    {% endif %}
+
+                    {% if user.is_admin %}
+                    <td><a href="{% url 'basic_results'  job.slug job.id %}"
+                            class="button btn-sm btn-success"style="border-color: #00adeb;background-color: #00adeb;">Results</a>
+                   </td>
+                    {% endif %}
+             
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block tables_js_script %}
+
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'applicants/base.html' %}
+{% load static %}
+{% load bootstrap4 %}
+{% block profile %}
+{% include 'applicants/links.html' %}
+
+{% endblock %}
+{% block content %}
+<script src="{% static 'academic.js' %}"></script>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-element-list">
+                        <h5 style="color:seagreen">Step 3 of 7</h5>
+
+                       <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_membership' %}">Professional Bodies</a></button>
+                       <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_qualifications' %}">Professional Certifications</a></button>
+
+            <h3> Academic Qualifications</h3>
+
+
+
+            <form role="form" action="." method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row">
+                    {% for field in form %}
+                    <div class="col-md-4">
+                        <label for="{{ field.label }}">{{ field.label_tag }}
+                            {% if field.field.required %}<span class="special_class"
+                                style="color: red">*</span>{% endif %}</label>
+
+                        {% bootstrap_field  field show_label=False %}
+                    </div>
+
+                    {% endfor %}
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="text-align: right;">
+                        <a href="{% url 'applicants:ps_serving' %}" class="btn btn-info nextBtn btn-lg ">Previous</a>
+                        <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save and add another qualification
+</button>
+                        <a href=" {% url 'applicants:professional_membership' %}" class=" btn btn-info nextBtn btn-lg ">Proceed to the
+                            next level</a>
+                    </div>
+                </div>
+            </form>
+            <hr />
+            <div class=" row">
+                <div class="col-md-12 table-responsive">
+                    <table class="table" id="academic-table">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Level</th>
+                                <th>Cert Number</th>
+                                <th>Institution</th>
+                                <th>Grade</th>
+                                <th>From/To</th>
+                                <th>Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% include 'applicants/partial_academic_list.html' %}
+
+                        </tbody>
+                    </table>
+                    <div class="modal fade" id="modal-academic">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}
+{% block js_script %}
+<script src="{% static 'academic.js' %}"></script>
+
+<script>
+    $("#id_county").change(function () {
+        var url = $("#personForm").attr("data-constituencies-url");  // get the url of the `load_cities` view
+        var countyId = $(this).val();  // get the selected country ID from the HTML input
+
+        $.ajax({                       // initialize an AJAX request
+            url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+            data: {
+                'county': countyId       // add the country id to the GET parameters
+            },
+            success: function (data) {   // `data` is the return of the `load_cities` view function
+                $("#id_constituency").html(data);  // replace the contents of the city input with the data that came from the server
+            }
+        });
+
+    });
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "1970:2022",
+        });
+    });
+</script>
+{% endblock %}

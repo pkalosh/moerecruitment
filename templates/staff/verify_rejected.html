@@ -1,0 +1,5 @@
+{% load static %}
+{% for recruit in recruits %}
+<li><a href="{% url 'conduct_rejected_shortlisting' recruit.slug recruit.id %}">{{recruit.position}}</a></li>
+
+{% endfor %}

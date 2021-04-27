@@ -1,0 +1,353 @@
+{% load static %}
+
+{% load bootstrap3 %}
+{% load recruits %}
+{% load applicants %}
+{% load conduct_shortlist %}
+{% load verify_pending %}
+{% load verify_rejected %}
+{% load verify_shortlisted %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>M.O.E{% block title %} | RECRUITMENT{% endblock %} </title>
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  <!-- Bootstrap 3.3.6 -->
+  <link rel="stylesheet" href="{% static 'backend/bootstrap/css/bootstrap.min.css' %}">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+  <!-- DataTables -->
+
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{% static 'backend/dist/css/AdminLTE.min.css' %}">
+  <!-- AdminLTE Skins. Choose a skin from the css/skins
+       folder instead of downloading all of them to reduce the load. -->
+  <link rel="stylesheet" href="{% static 'backend/dist/css/skins/_all-skins.min.css' %}">
+  <link rel="stylesheet" href="{% static 'backend/mystyle.css' %}">
+  <link href="{% static 'backend/notify/notify.css' %}" rel="stylesheet" />
+  <script type="text/javascript" src="{% static 'backend/notify/jquery-2.1.4.js' %}"></script>
+  <!-- include the notif-js -->
+  <script type="text/javascript" src="{% static 'backend/notify/notify.js' %}"></script>
+  <script type="text/javascript" src="{% static 'backend/custom.js' %}"></script>
+
+
+  <style>
+    .panel-heading .accordion-toggle:after {
+      /* symbol for "opening" panels */
+      font-family: 'Glyphicons Halflings';
+      /* essential for enabling glyphicon */
+      content: "\e114";
+      /* adjust as needed, taken from bootstrap.css */
+      float: right;
+      /* adjust as needed */
+      color: green;
+      /* adjust as needed */
+    }
+
+    .panel-heading .accordion-toggle.collapsed:after {
+      /* symbol for "collapsed" panels */
+      content: "\e080";
+      /* adjust as needed, taken from bootstrap.css */
+
+
+    }
+  </style>
+  {% block message_js %}
+  <!-- this makes message to auto dissappear after few seconds -->
+  <script type="text/javascript">
+
+    window.setTimeout(function () {
+      $(".alert").fadeTo(1000, 0).slideUp(1000, function () {
+        $(this).remove();
+      });
+    }, 4000);
+
+
+  </script>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-133495650-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'UA-133495650-1');
+  </script>
+  {% endblock %}
+  {% block tables_css %}
+  {% endblock %}
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+  <div class="wrapper">
+
+    <header class="main-header">
+
+      <!-- Logo -->
+      <a href="{% url 'accounts:check' %}" class="logo"><img src="{% static 'Coat_of_arms_of_Kenya.png' %}" style="width: 20%" />
+        <!-- mini logo for sidebar mini 50x50 pixels -->
+                     <font color="white">M.O.E</font>
+
+        <!-- logo for regular state and mobile devices -->
+        <span class="logo-lg">
+
+        </span>
+      </a>
+
+      <!-- Header Navbar: style can be found in header.less -->
+      <nav class="navbar navbar-static-top">
+        <!-- Sidebar toggle button-->
+        <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+          <span class="sr-only">Toggle navigation</span>
+        </a>
+        <!-- Navbar Right Menu -->
+        <div class="navbar-custom-menu">
+          <ul class="nav navbar-nav">
+            <!-- Messages: style can be found in dropdown.less-->
+
+
+            <li><a href="/"> VIEW PUBLIC SITE</a></li>
+
+            <li class="dropdown user user-menu">
+
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+
+                <span class="hidden-xs">{{user.email}} </span>
+              </a>
+              <ul class="dropdown-menu">
+                <!-- Menu Footer-->
+                <li class="user-footer">
+                  <div class="pull-left">
+
+
+                    <a href="/account/password_change/"><i class="fa fa-unlock"></i> Change Password</a><br>
+
+
+
+
+                    <a href="{% url 'logout' %}" class="fa fa-sign-out"> Sign out</a><br>
+
+                  </div>
+                </li>
+              </ul>
+            </li>
+
+
+
+          </ul>
+        </div>
+
+      </nav>
+    </header>
+    <!-- Left side column. contains the logo and sidebar -->
+    <aside class="main-sidebar" style="color: #FFF">
+      <!-- sidebar: style can be found in sidebar.less -->
+      <section class="sidebar">
+        <!-- search form -->
+
+        <!-- /.search form -->
+        <!-- sidebar menu: : style can be found in sidebar.less -->
+        <ul class="sidebar-menu" style="white-space: normal">
+          <li class="header">MAIN NAVIGATION</li>
+
+          <li class="treeview">
+            <a href="{% url 'accounts:check' %}">
+              <i class="fa fa-pie-chart"></i>
+              <span>DASHBOARD</span>
+              <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+              </span>
+            </a>
+
+          </li>
+          {% if user.is_admin %}
+          <li class="treeview">
+            <a href="#">
+              <i class="fa fa-pie-chart"></i>
+              <span>APPLICANTS BY JOB</span>
+              <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+              </span>
+            </a>
+            <ul class="treeview-menu">
+              {% applicants_list %}
+            </ul>
+          </li>
+          {% endif %}
+          {% if user.is_screening_officer %}
+          <li class="treeview">
+            <a href="#">
+              <i class="fa fa-pie-chart"></i>
+              <span>CONDUCT SCREENING</span>
+              <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+              </span>
+            </a>
+            <ul class="treeview-menu">
+              {% conduct_list %}
+            </ul>
+          </li>
+          <li class="treeview">
+            <a href="#">
+              <i class="fa fa-pie-chart"></i>
+              <span>2ND LEVEL SCREENING</span>
+              <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+              </span>
+            </a>
+            <ul class="treeview-menu">
+
+              <li class="treeview">
+                <a href="#">
+                  <i class="fa fa-pie-chart"></i>
+                  <span>VERIFY REJECTED LIST</span>
+                  <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                  </span>
+                </a>
+                <ul class="treeview-menu">
+                  {% rejected_list %}
+                </ul>
+              </li>
+              <li class="treeview">
+                <a href="#">
+                  <i class="fa fa-pie-chart"></i>
+                  <span>VERIFY SHORTLISTED</span>
+                  <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                  </span>
+                </a>
+                <ul class="treeview-menu">
+                  {% shortlisted_list %}
+                </ul>
+              </li>
+            </ul>
+          </li>
+          {% endif %}
+
+          {% if user.is_staff %}
+          {% if user.is_admin %}
+          <li class="treeview">
+
+            <a href="{% url 'broadcast_messages'  %}">
+              <i class="fa fa-pie-chart"></i>
+              <span>COMMUNICATION</span>
+
+            </a>
+
+          </li>
+
+          {% endif %}
+          {% endif %}
+
+
+        </ul>
+      </section>
+      <!-- /.sidebar -->
+    </aside>
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <!-- Content Header (Page header) -->
+
+
+      {% block top_section %}
+
+      {% endblock %}
+      <!-- Main content -->
+      <section class="content">
+
+        <!-- /.row -->
+
+        <!-- Main row -->
+
+
+        <div class="row">
+          <div class="box">
+            <div class="box-header">
+
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body">
+              <!-- Conversations are loaded here -->
+              <div class="row">
+                <div class="col-md-4">
+                </div>
+                <div class="col-md-4">
+                  {% if messages %}
+                  {% for message in messages %}
+                  <script>
+                    notify('{{message.level_tag}}', "{{message}}");
+                  </script>
+
+                  {% endfor %}
+
+                  {% endif %}
+
+                </div>
+              </div>
+
+              {% block content %}
+
+              {% endblock %}
+
+            </div>
+            <!--/.direct-chat -->
+
+            <!-- /.row -->
+
+            <!-- /.col -->
+          </div>
+      </section>
+      <!-- /.content -->
+    </div>
+    <!-- /.content-wrapper -->
+
+    <footer class="main-footer">
+      <div class="pull-right hidden-xs">
+        <b>Version</b> 1.0
+      </div>
+      <strong>Copyright &copy; {% now 'Y' %} <a href="https://education.go.ke" target="_blank">Ministry of Education</a>.</strong> All rights
+      reserved.
+    </footer>
+
+
+  </div>
+  <!-- ./wrapper -->
+
+  <!-- jQuery 2.2.3 -->
+  <script src="{% static 'backend/plugins/jQuery/jquery-2.2.3.min.js' %}"></script>
+  <!-- Bootstrap 3.3.6 -->
+  <script src="{% static 'backend/bootstrap/js/bootstrap.min.js' %}"></script>
+  <!-- DataTables -->
+  <!-- SlimScroll -->
+  <script src="{% static 'backend/plugins/slimScroll/jquery.slimscroll.min.js' %}"></script>
+  <!-- FastClick -->
+  <script src="{% static 'backend/plugins/fastclick/fastclick.js' %}"></script>
+  <!-- AdminLTE App -->
+  <script src="{% static 'backend/dist/js/app.min.js' %}"></script>
+  <!-- AdminLTE for demo purposes -->
+  <script src="{% static 'backend/dist/js/demo.js' %}"></script>
+  <link href="{% static 'backend/notify/notify.css' %}" rel="stylesheet" />
+
+  <Link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css">
+
+  <Script src="//code.jquery.com/ui/1.10.4/jquery-ui.js"> </script>
+
+
+
+  {% block tables_js_script %}
+  {% endblock %}
+
+
+</body>
+
+</html>

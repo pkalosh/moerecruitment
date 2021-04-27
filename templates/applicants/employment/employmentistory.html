@@ -1,0 +1,98 @@
+{% extends 'applicants/base.html' %}
+{% load bootstrap3 %}
+{% load bootstrap_dynamic_formsets %}
+{% load static %}
+{% block content %}
+
+<script>
+  $(function () {
+    $(".datepicker").datepicker({
+      yearRange: "-120:+0",
+      changeMonth: true,
+      changeYear: true,
+      yearRange: "1990:2000"
+    });
+
+  });
+</script>
+
+
+
+<script src="{% static 'books.js' %}"></script>
+
+
+<div class="well">
+
+  <h3>
+    <font color="red">Step 4 of 8: </font>
+    <font color="green"> Employment History</font>
+  </h3>
+
+  {% if employments %}
+  <div class="row">
+    <div class="col-md-12">
+      <button class="button btn btn-sm btn-primary js-create-employment" data-url="{% url 'applicants:add_employment' %}">Add
+        Another Employment History</button>
+      <div class="table-responsive">
+        <table class="table" id="employment-table">
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Job</th>
+              <th>Employer</th>
+              <th>Typeof Business</th>
+              <th>Edit</th>
+
+            </tr>
+          <tbody>
+            {% include 'apply/partial_employment_list.html' %}
+
+          </tbody>
+          </thead>
+
+        </table>
+      </div>
+    </div>
+  </div>
+  {% else %}
+ 
+  <p> If you have never been employed just key in N/A in all fields</p>
+  <form role="form" action="." method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+    <div class="row">
+      {% bootstrap_dynamic_formset emformset  can_delete=True  %}
+    </div>
+    {% endif %}
+
+    <div class="row">
+      <div class="col-md-9">
+      </div>
+
+      <div class="col-md-1 col-sm-6 col-xs-6">
+        <a href="{% url 'applicants:academic_details' %}" class="btn btn-danger nextBtn btn-sm "
+          style="margin-bottom: 10px">Previous</a>
+      </div>
+      {% if employments %}
+      <div class="col-md-1 col-sm-6 col-xs-6">
+        <a href="" class="btn btn-primary nextBtn btn-sm " style="margin-bottom: 10px">Next</a>
+      </div>
+      {% else %}
+      <div class="col-md-2 col-sm-6 col-xs-6">
+        <button class="btn btn-success nextBtn btn-sm pull-right" id="form-submit" type="submit" name="submitbutton"
+          style="margin-bottom: 10px">Save and Continue</button>
+      </div>
+      {% endif %}
+
+
+  </form>
+
+
+  <div class="modal fade" id="modal-employment">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+
+      </div>
+    </div>
+  </div>
+  {% endblock %}

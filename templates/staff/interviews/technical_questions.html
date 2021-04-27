@@ -1,0 +1,1161 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+
+{% block table_title %}
+
+{% endblock %}
+{% block content %}
+<div class="row">
+	<div class="col-md-12">
+		{% if ICT %}
+		<h3>ICT Technical Interview Questions<br>
+			<font color="red">{{applicant.first_name}} {{applicant.last_name}} |
+				{{applicant.academicqualification.speciality.speciality}}</font>
+		</h3>
+		{% endif %}
+
+		{% if ICT %}
+		{% if infoanswers %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			<h4>Information Security</h4>
+
+
+			{% for p in infoanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="esscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+					</div>
+					<input type="hidden" name="esshidden{{p.id}}" value="{{p.id}}">
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="esremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+
+			{% endfor %}
+			<!-- <hr style="height:1px;border:none;color:#green;background-color:red;" />
+<h4>Applications Questions</h4>
+{% for p in appsanswers %}
+		
+	 <div class="row">
+		 	 <div class="col-md-6">
+		 	 <strong>{{forloop.counter}} : 
+     {{p.question|safe}} </strong>
+    <div class="form-group">
+  <label for="comment" style="color: green; ">Possible Response:</label>
+  {{p.question.question.answer|safe}}
+</div>
+</div>
+			<div class="col-md-1">
+				 <div class="form-group">
+  <label for="usr">Score ({{p.question.question.score}}):</label>
+  <input type="number" name="pascore{{p.id}}" value="{{p.score}}" min="0" max="{{p.question.question.score}}" class="form-control" required >
+    <input type="hidden" name="pashidden{{p.id}}" value="{{p.id}}">
+</div>
+			</div>
+   
+<div class="col-md-5">
+    <div class="form-group">
+  <label for="comment">Remarks:</label>
+  <input type="text" name="paremarks{{p.id}}" value="{{p.remark}}" class="form-control" required />
+</div>
+ </div>
+</div>
+{% endfor %} -->
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			<h4>Computer Networks Questions</h4>
+			{% for p in netanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="nnscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="nnshidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="nnremarks{{p.id}}" class="form-control" value="{{p.remark}}"
+							required />
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			<h4>Project Management</h4>
+			{% for p in projectanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="ppscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="ppshidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="ppremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" name="ictedit" value="Submit and Proceed" class="btn btn-primary"
+						style="float: right;">
+					<a href="{% url 'general_questions' cohort.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% else %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			<h4>Information Security</h4>
+
+
+			{% for p in security %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="sscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="sremarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+
+			{% endfor %}
+			<!-- <hr style="height:1px;border:none;color:#green;background-color:red;" />
+<h4>Applications Questions</h4>
+{% for p in applications %}
+		
+	 <div class="row">
+		 	 <div class="col-md-6">
+		 	 <strong>{{forloop.counter}} : 
+     {{p.question|safe}} </strong>
+    <div class="form-group">
+  <label for="comment" style="color: green; ">Possible Response:</label>
+  {{p.question.answer|safe}}
+</div>
+</div>
+			<div class="col-md-1">
+				 <div class="form-group">
+  <label for="usr">Score ({{p.question.score}}):</label>
+  <input type="number" name="aascore{{p.id}}" min="0" max="{{p.question.score}}" class="form-control" required >
+</div>
+			</div>
+   
+<div class="col-md-5">
+    <div class="form-group">
+  <label for="comment">Remarks:</label>
+  <textarea name="aaremarks{{p.id}}" class="form-control" required></textarea>
+</div>
+ </div>
+</div>
+{% endfor %} -->
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			<h4>Computer Networks Questions</h4>
+			{% for p in networks %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="nscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="nremarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			<h4>Project Management</h4>
+			{% for p in projects %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="pscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="premarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" name="technicalict" value="Submit and Proceed" class="btn btn-primary"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% endif %}
+		{% endif %}
+
+		{% if AGRICULTURE %}
+
+		<h4>Agriculture Technical questions</h4>
+		{% if agricanswers %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			{% for p in agricanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="ageditscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="aghidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="ageditremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" value="Submit and Proceed" name="agricanswersanswersnedit"
+						class="btn btn-primary btn-sm" style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% else %}
+		<form method="post" action=".">
+			{% csrf_token %}
+
+
+
+			{% for p in agriculture %}
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response(Optional):</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="agriscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="agriremarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" name="technicalagriculture" value="Submit and Proceed" class="btn btn-primary"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% endif %}
+		{% endif %}
+		{% if LAW %}
+		<h4>Law Technical questions</h4>
+		{% if lawanswers %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			{% for p in lawanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="laweditscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="lawhidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="laweditremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" value="Submit and Proceed" name="lawanswersnedit"
+						class="btn btn-primary btn-sm" style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% else %}
+		<form method="post" action=".">
+			{% csrf_token %}
+
+
+
+
+			{% for p in law %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response(Optional):</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="lawscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="lawremarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" name="technicallaw" value="Submit and Proceed" class="btn btn-primary"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% endif %}
+		{% endif %}
+
+		{% if HEALTH %}
+		<h4>Health Technical questions</h4>
+		{% if healthanswers %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			{% for p in healthanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="heditscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="hhidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="heditremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" value="Submit and Proceed" name="hanswersnedit" class="btn btn-primary btn-sm"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% else %}
+		<form method="post" action=".">
+			{% csrf_token %}
+
+
+
+
+			{% for p in health %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="hscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="hremarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" name="technicalhealth" value="Submit and Proceed" class="btn btn-primary"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% endif %}
+		{% endif %}
+		{% if RESEARCH %}
+		<h4>Research Technical questions</h4>
+		{% if researchanswers %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			{% for p in researchanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="reditscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="rhidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="reditremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" value="Submit and Proceed" name="researchedit" class="btn btn-primary btn-sm"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% else %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			{% for p in research %}
+
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="researchscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="researchremarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" name="technicalresearch" value="Submit and Proceed" class="btn btn-primary"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% endif %}
+
+		{% endif %}
+
+
+		{% if EDUCATION %}
+
+
+		<h4>Education Technical questions</h4>
+		{% if educationanswers %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			{% for p in educationanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="ededitscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="edhidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="ededitremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" value="Submit and Proceed" name="educationedit" class="btn btn-primary btn-sm"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% else %}
+		<form method="post" action=".">
+			{% csrf_token %}
+
+
+
+			{% for p in education %}
+
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="eduscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="eduremarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" value="Submit and Proceed" name="technicaleducation"
+						class="btn btn-primary btn-sm" style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% endif %}
+		{% endif %}
+		{% if ENGINEERING %}
+		<h4>Engineering Technical questions</h4>
+		{% if engineeringanswers %}
+		<form method="post" action=".">
+			{% csrf_token %}
+			{% for p in engineeringanswers %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response:</label>
+						{{p.question.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.question.score}}):</label>
+						<input type="number" name="eeditscore{{p.id}}" value="{{p.score}}" min="0"
+							max="{{p.question.question.score}}" class="form-control" required>
+						<input type="hidden" name="ehidden{{p.id}}" value="{{p.id}}">
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<input type="text" name="eeditremarks{{p.id}}" value="{{p.remark}}" class="form-control"
+							required />
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" value="Submit and Proceed" name="engineeranswersnedit"
+						class="btn btn-primary btn-sm" style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% else %}
+		<form method="post" action=".">
+			{% csrf_token %}
+
+
+
+
+			{% for p in engineering %}
+
+			<div class="row">
+				<div class="col-md-6">
+					<strong>{{forloop.counter}} :
+						{{p.question|safe}} </strong>
+					<div class="form-group">
+						<label for="comment" style="color: green; ">Possible Response(Optional):</label>
+						{{p.question.answer|safe}}
+					</div>
+				</div>
+				<div class="col-md-1">
+					<div class="form-group">
+						<label for="usr">Score ({{p.question.score}}):</label>
+						<input type="number" name="engscore{{p.id}}" min="0" max="{{p.question.score}}"
+							class="form-control" required>
+					</div>
+				</div>
+
+				<div class="col-md-5">
+					<div class="form-group">
+						<label for="comment">Remarks:</label>
+						<textarea name="engremarks{{p.id}}" class="form-control" required></textarea>
+					</div>
+				</div>
+			</div>
+			<hr style="height:1px;border:none;color:#green;background-color:red;" />
+			{% endfor %}
+
+			<div class="row">
+				<div class="col-md-8">
+				</div>
+				<div class="col-md-4">
+					<input type="submit" name="technicalengineering" value="Submit and Proceed" class="btn btn-primary"
+						style="float: right;">
+					<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to General Questions</a>
+				</div>
+			</div>
+		</form>
+		{% endif %}
+		{% endif %}
+	</div>
+</div>
+
+
+
+{% if BUILT %}
+<h4>Built Engineering Technical questions</h4>
+{% if builtanswers %}
+<form method="post" action=".">
+	{% csrf_token %}
+	{% for p in builtanswers %}
+
+	<div class="row">
+		<div class="col-md-6">
+			<strong>{{forloop.counter}} :
+				{{p.question.question|safe}} </strong>
+			<div class="form-group">
+				<label for="comment" style="color: green; ">Possible Response:</label>
+				{{p.question.question.answer|safe}}
+			</div>
+		</div>
+		<div class="col-md-1">
+			<div class="form-group">
+				<label for="usr">Score ({{p.question.question.score}}):</label>
+				<input type="number" name="builteditscore{{p.id}}" value="{{p.score}}" min="0"
+					max="{{p.question.question.score}}" class="form-control" required>
+				<input type="hidden" name="builtehidden{{p.id}}" value="{{p.id}}">
+			</div>
+		</div>
+
+		<div class="col-md-5">
+			<div class="form-group">
+				<label for="comment">Remarks:</label>
+				<input type="text" name="builteditremarks{{p.id}}" value="{{p.remark}}" class="form-control" required />
+			</div>
+		</div>
+	</div>
+	<hr style="height:1px;border:none;color:#green;background-color:red;" />
+	{% endfor %}
+
+	<div class="row">
+		<div class="col-md-8">
+		</div>
+		<div class="col-md-4">
+			<input type="submit" value="Submit and Proceed" name="builtanswersedit" class="btn btn-primary btn-sm"
+				style="float: right;">
+			<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn "> Back to
+				General Questions</a>
+		</div>
+	</div>
+</form>
+{% else %}
+<form method="post" action=".">
+	{% csrf_token %}
+	{% for p in built %}
+
+
+	<div class="row">
+		<div class="col-md-6">
+			<strong>{{forloop.counter}} :
+				{{p.question|safe}} </strong>
+			<div class="form-group">
+				<label for="comment" style="color: green; ">Possible Response:</label>
+				{{p.question.answer|safe}}
+			</div>
+		</div>
+		<div class="col-md-1">
+			<div class="form-group">
+				<label for="usr">Score ({{p.question.score}}):</label>
+				<input type="number" name="buscore{{p.id}}" min="0" max="{{p.question.score}}" class="form-control"
+					required>
+			</div>
+		</div>
+
+		<div class="col-md-5">
+			<div class="form-group">
+				<label for="comment">Remarks:</label>
+				<textarea name="buremarks{{p.id}}" class="form-control" required></textarea>
+			</div>
+		</div>
+	</div>
+	<hr style="height:1px;border:none;color:#green;background-color:red;" />
+	{% endfor %}
+	<div class="row">
+		<div class="col-md-8">
+		</div>
+		<div class="col-md-4">
+			<input type="submit" name="technicalbuilt" value="Submit and Proceed" class="btn btn-primary"
+				style="float: right;">
+			<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn "> Back to
+				General Questions</a>
+		</div>
+	</div>
+</form>
+{% endif %}
+
+{% endif %}
+
+
+
+
+
+{% if COMMUNICATION %}
+<h4>Communication Technical questions</h4>
+{% if communicationanswers %}
+<form method="post" action=".">
+	{% csrf_token %}
+	{% for p in communicationanswers %}
+
+	<div class="row">
+		<div class="col-md-6">
+			<strong>{{forloop.counter}} :
+				{{p.question.question|safe}} </strong>
+			<div class="form-group">
+				<label for="comment" style="color: green; ">Possible Response:</label>
+				{{p.question.question.answer|safe}}
+			</div>
+		</div>
+		<div class="col-md-1">
+			<div class="form-group">
+				<label for="usr">Score ({{p.question.question.score}}):</label>
+				<input type="number" name="comeditscore{{p.id}}" value="{{p.score}}" min="0"
+					max="{{p.question.question.score}}" class="form-control" required>
+				<input type="hidden" name="comehidden{{p.id}}" value="{{p.id}}">
+			</div>
+		</div>
+
+		<div class="col-md-5">
+			<div class="form-group">
+				<label for="comment">Remarks:</label>
+				<input type="text" name="comeditremarks{{p.id}}" value="{{p.remark}}" class="form-control" required />
+			</div>
+		</div>
+	</div>
+	<hr style="height:1px;border:none;color:#green;background-color:red;" />
+	{% endfor %}
+
+	<div class="row">
+		<div class="col-md-8">
+		</div>
+		<div class="col-md-4">
+			<input type="submit" value="Submit and Proceed" name="communicationsedit" class="btn btn-primary btn-sm"
+				style="float: right;">
+			<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn "> Back to
+				General Questions</a>
+		</div>
+	</div>
+</form>
+{% else %}
+<form method="post" action=".">
+	{% csrf_token %}
+	{% for p in communication %}
+
+
+	<div class="row">
+		<div class="col-md-6">
+			<strong>{{forloop.counter}} :
+				{{p.question|safe}} </strong>
+			<div class="form-group">
+				<label for="comment" style="color: green; ">Possible Response:</label>
+				{{p.question.answer|safe}}
+			</div>
+		</div>
+		<div class="col-md-1">
+			<div class="form-group">
+				<label for="usr">Score ({{p.question.score}}):</label>
+				<input type="number" name="couscore{{p.id}}" min="0" max="{{p.question.score}}" class="form-control"
+					required>
+			</div>
+		</div>
+
+		<div class="col-md-5">
+			<div class="form-group">
+				<label for="comment">Remarks:</label>
+				<textarea name="couremarks{{p.id}}" class="form-control" required></textarea>
+			</div>
+		</div>
+	</div>
+	<hr style="height:1px;border:none;color:#green;background-color:red;" />
+	{% endfor %}
+	<div class="row">
+		<div class="col-md-8">
+		</div>
+		<div class="col-md-4">
+			<input type="submit" name="technicalcommunication" value="Submit and Proceed" class="btn btn-primary"
+				style="float: right;">
+			<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn "> Back to
+				General Questions</a>
+		</div>
+	</div>
+</form>
+{% endif %}
+
+{% endif %}
+
+
+
+
+
+
+{% if GEOSPATIAL %}
+<h4>Geospatial Technical questions</h4>
+{% if geoanswers %}
+<form method="post" action=".">
+	{% csrf_token %}
+	{% for p in geoanswers %}
+
+	<div class="row">
+		<div class="col-md-6">
+			<strong>{{forloop.counter}} :
+				{{p.question.question|safe}} </strong>
+			<div class="form-group">
+				<label for="comment" style="color: green; ">Possible Response:</label>
+				{{p.question.question.answer|safe}}
+			</div>
+		</div>
+		<div class="col-md-1">
+			<div class="form-group">
+				<label for="usr">Score ({{p.question.question.score}}):</label>
+				<input type="number" name="geoeditscore{{p.id}}" value="{{p.score}}" min="0"
+					max="{{p.question.question.score}}" class="form-control" required>
+				<input type="hidden" name="geoehidden{{p.id}}" value="{{p.id}}">
+			</div>
+		</div>
+
+		<div class="col-md-5">
+			<div class="form-group">
+				<label for="comment">Remarks:</label>
+				<input type="text" name="geoeditremarks{{p.id}}" value="{{p.remark}}" class="form-control" required />
+			</div>
+		</div>
+	</div>
+	<hr style="height:1px;border:none;color:#green;background-color:red;" />
+	{% endfor %}
+
+	<div class="row">
+		<div class="col-md-8">
+		</div>
+		<div class="col-md-4">
+			<input type="submit" value="Submit and Proceed" name="geospatialedit" class="btn btn-primary btn-sm"
+				style="float: right;">
+			<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn "> Back to
+				General Questions</a>
+		</div>
+	</div>
+</form>
+{% else %}
+<form method="post" action=".">
+	{% csrf_token %}
+	{% for p in geo %}
+
+
+	<div class="row">
+		<div class="col-md-6">
+			<strong>{{forloop.counter}} :
+				{{p.question|safe}} </strong>
+			<div class="form-group">
+				<label for="comment" style="color: green; ">Possible Response:</label>
+				{{p.question.answer|safe}}
+			</div>
+		</div>
+		<div class="col-md-1">
+			<div class="form-group">
+				<label for="usr">Score ({{p.question.score}}):</label>
+				<input type="number" name="geoscore{{p.id}}" min="0" max="{{p.question.score}}" class="form-control"
+					required>
+			</div>
+		</div>
+
+		<div class="col-md-5">
+			<div class="form-group">
+				<label for="comment">Remarks:</label>
+				<textarea name="georemarks{{p.id}}" class="form-control" required></textarea>
+			</div>
+		</div>
+	</div>
+	<hr style="height:1px;border:none;color:#green;background-color:red;" />
+	{% endfor %}
+	<div class="row">
+		<div class="col-md-8">
+		</div>
+		<div class="col-md-4">
+			<input type="submit" name="technicalegeo" value="Submit and Proceed" class="btn btn-primary"
+				style="float: right;">
+			<a href="{% url 'general_questions' vacancy.slug applicant.id %}" class="button btn-success btn "> Back to
+				General Questions</a>
+		</div>
+	</div>
+</form>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

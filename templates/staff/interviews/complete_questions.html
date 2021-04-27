@@ -1,0 +1,93 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% load bootstrap4 %}
+{% block table_title %}
+
+{% endblock %}
+{% block content %}
+
+
+<div class="row">
+	<div class="col-md-12">
+		<h4>Final Stage(Recommendation Stage)<br>
+			<font color="red">{{applicant.first_name}} {{applicant.last_name}} |
+				{{applicant.academicqualification.speciality.speciality}}</font>
+
+		</h4>
+		<h4>Scores Awarded</h4>
+		<table class="table">
+			<thead>
+				<th>Category</th>
+				<th>Marks Awarded</th>
+				<th>Maximum Marks</th>
+			</thead>
+			<tbody>
+				<tr>
+					<td>General Questions</td>
+					<td>{{genera_total}}</td>
+					<td>12</td>
+				</tr>
+				<tr>
+					<td>Problem Solving</td>
+					<td>{{problem_total}}</td>
+					<td>20</td>
+				</tr>
+				<tr>
+					<td>Behavioral Questions</td>
+					<td>{{behavioral_total}}</td>
+					<td>20</td>
+				</tr>
+				<tr>
+					<td>Leadership Questions</td>
+					<td>{{leadership_total}}</td>
+					<td>12</td>
+				</tr>
+				<tr>
+					<td>Technical Questions</td>
+					<td>{{technical_total}}</td>
+					<td>28</td>
+				</tr>
+				<tr>
+					<td><strong>Total</strong></td>
+					<td><strong>{{total}}</strong></td>
+					<td><strong>92</strong></td>
+				</tr>
+			</tbody>
+		</table>
+		<form method="post" action=".">
+			{% csrf_token %}
+			<h4 style="color: green">Score the interviewee in the following two areas</h4>
+			<div class="row">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label for="usr">Communication skills/Clarity of expression/confidence/Poised (Max: 2):</label>
+						<input type="number" name="communication" min="0" max="2" class="form-control" required>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label for="usr">Neatly groomed (Not necessarily in suit BUT NEAT) (max: 1):</label>
+						<input type="number" name="groomed" min="0" max="1" class="form-control" required>
+					</div>
+				</div>
+			</div>
+
+			{% bootstrap_form form %}
+
+
+
+
+			<div class="row">
+				<div class="col-md-7">
+				</div>
+				<div class="col-md-5">
+					<input type="submit" name="" class="btn btn-primary" style="float: right;">
+
+					<a href="{% url 'leadership_questions' vacancy.slug applicant.id %}" class="button btn-success btn ">
+						Back to Problem Solving Questions</a>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %}

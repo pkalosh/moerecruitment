@@ -1,0 +1,140 @@
+{% extends 'applicants/base.html' %}
+{% load static %}
+{% load bootstrap3 %}
+{% block profile %}
+{% include 'applicants/links.html' %}
+
+{% endblock %}
+{% block content %}
+   <form role="form" action="." method="post" enctype="multipart/form-data" id="personForm">
+<div class="row">
+    <div class="col-md-12">
+
+        <div class="form-element-list">
+                                    <h5 style="color:seagreen">Step 2 of 7</h5>
+            <h3>Applicants currently serving as Public Servants </h3>
+         
+                
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" disabled class="form-control"
+                            value="{{user.last_name}} {{user.first_name}}" />
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" disabled class="form-control" value="{{user.email}}" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                      
+                        {% bootstrap_field form.institution %}
+                    </div>
+                    <div class="col-md-6">
+                                                {% bootstrap_field form.current_work_station %}
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        {% bootstrap_field form.employment_number %}
+
+                    </div>
+                    <div class="col-md-6">
+                        {% bootstrap_field form.current_position %}
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        {% bootstrap_field form.job_group %}
+
+                    </div>
+                    <div class="col-md-6">
+                                                {% bootstrap_field form.date_of_current_appointment %}
+
+
+                    </div>
+
+
+        
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        {% bootstrap_field form.upgraded_post %}
+
+                    </div>
+                    <div class="col-md-6">
+                        {% bootstrap_field form.effective_date_of_previous_appointment %}
+                    </div>
+                </div>
+                <div class="row">
+                     <h3>On Secondment(Where applicable):</h3>
+                    <div class="col-md-6">
+                      
+                        {% bootstrap_field form.organization %}
+                        {% bootstrap_field form.designation %}
+                    </div>
+                    <div class="col-md-6">
+                      
+                    
+                        {% bootstrap_field form.terms_of_service %}
+                        {% bootstrap_field form.other %}
+                    </div>
+                </div>
+
+            </form>
+        </div>
+        <hr>
+
+                <div class="form-element-list">
+            <h3>Applicants currently serving in Private Sector </h3>
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" disabled class="form-control"
+                            value="{{user.last_name}} {{user.first_name}}" />
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" disabled class="form-control" value="{{user.email}}" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                      
+                        {% bootstrap_field form.current_employer %}
+                        {% bootstrap_field form.position_held %}
+                    </div>
+                    <div class="col-md-6">
+                      
+                        {% bootstrap_field form.effective_date_for %}
+                        {% bootstrap_field form.gross_salary %}
+                    </div>
+
+
+        
+                </div>
+
+        </div>
+
+
+                        <div class="row">
+                    <div class="col-md-12" style="text-align: right;">
+                    <a href="{% url 'applicants:profile' %}" class="btn btn-info nextBtn btn-lg ">Previous</a>
+                        <button class="btn btn-success nextBtn btn-lg" type="submit" name="saved">Save
+                        </button>
+                        <a href="{% url 'applicants:academic_details' %}" class="btn btn-success nextBtn btn-lg" type="submit" name="saved">If Unemployed >> Skip
+                       </a>
+                         <a href="{% url 'applicants:academic_details' %}" class="btn btn-success nextBtn btn-lg" type="submit" name="proceed">Proceed to next step
+                        </a>>
+                    </div>
+                </div>
+    </div>
+
+</div>
+</form>
+
+<script src="https://code.jquery.com/jquery-3.1.0.min.js"></script>
+
+
+{% endblock %}

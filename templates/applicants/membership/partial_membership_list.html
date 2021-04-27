@@ -1,0 +1,12 @@
+{% for membership  in memberships %}
+<tr>
+  <td>{{membership.body}}</td>
+  <td>{{membership.member_number}}</td>
+
+  <td style="text-align: right"><a href="#" class="btn btn-sm btn-primary js-update-membership"
+      data-url="{% url 'applicants:update_membership' membership.id %}"><span class="glyphicon glyphicon-edit"></span></a> <a
+      href="#" class="btn btn-sm btn-danger js-delete-membership"
+      data-url="{% url 'applicants:delete_membership' membership.id %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+
+</tr>
+{% endfor %}

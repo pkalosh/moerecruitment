@@ -1,0 +1,45 @@
+{% extends 'applicants/base.html' %}
+{% load bootstrap3 %}
+
+
+
+{% block content %}
+
+
+
+<div class="row" style="padding-top: 40px;">
+  <div class=" col-md-12 col-lg-12 ">
+    <div class="bs-example">
+      <h5>Submitted Application(s)</h5>
+      <div class="panel-group" id="accordion">
+        {% for application in applications %}
+        <div class="panel panel-default">
+
+          <div class="panel-heading">
+
+            <h4 class="panel-title">
+              <a data-toggle="collapse" data-parent="#accordion" class="accordion-toggle"
+                href="#app{{application.id}}">{{application.vacancy.position}}
+              </a>
+              <a href="{% url 'applicants:cancel_application' application.id user.id %}" class="button  btn-info btn-sm" style="float: right;">Withdraw(Cancel) Application</a>
+            </h4>
+          </div>
+          <div id="app{{application.id}}" class="panel-collapse collapse">
+            <div class="panel-body">
+              {% now "Y-m-d" as todays_date %}
+              {% if application.vacancy.deadline|date:"Y-m-d"  > todays_date %}
+              Application still on going....
+              {% elif not applications %}
+              visit Vacancy tab and submit application for open positions
+              Application evaluation in process
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor  %}
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

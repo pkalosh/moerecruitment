@@ -1,0 +1,236 @@
+{% extends 'staff/base.html' %}
+{% load static  %}
+{% load bootstrap3 %}
+{% block javascript %}
+{% load bootstrap_dynamic_formsets %}
+
+
+{% endblock %}
+{% block title %} {{vacancy.vacancy|upper}} APPLICANTS {% endblock %}
+{% block content %}
+
+<style type="text/css">
+  input[type="checkbox"] {
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    outline: 0;
+    background: lightgray;
+    height: 16px;
+    width: 16px;
+    border: 1px solid white;
+  }
+
+  input[type="checkbox"]:checked {
+    background: #2aa1c0;
+  }
+
+  input[type="checkbox"]:hover {
+    filter: brightness(90%);
+  }
+
+  input[type="checkbox"]:disabled {
+    background: #e6e6e6;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  input[type="checkbox"]:after {
+    content: '';
+    position: relative;
+    left: 40%;
+    top: 20%;
+    width: 15%;
+    height: 40%;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    display: none;
+  }
+
+  input[type="checkbox"]:checked:after {
+    display: block;
+  }
+
+  input[type="checkbox"]:disabled:after {
+    border-color: #7b7b7b;
+  }
+</style>
+
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<div class="row">
+  <div class="col-md-1">
+    <a class="button btn btn-sm btn-primary" href="#" onclick="history.go(-1)">Go Back</a>
+  </div>
+  <div class="col-md-3">
+
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <h2>{{vacancy.position|title}} Vacancy Applicants</h2>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="table-responsive">
+      <form action="" method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="pwd"><strong>Search by applicant's email, first Name or Last Name:</strong></label>
+          <div class="row">
+            <div class="col-md-10">
+              <input type="text" class="form-control" id="serial" placeholder="Enter email or first Name or Last Name"
+                name="serial">
+            </div>
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-primary" name="searchdata">Query</button>
+            </div>
+          </div>
+
+
+      </form>
+      <hr />
+      {% csrf_token %}
+
+      <table class="table datatable-button-html5-columns" id="example">
+        <thead>
+          <tr>
+            <th></th>
+            <th>DOB</th>
+            <th>Age</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>County</th>
+            <th>Professional Qualification</th>
+
+            <th>Academic Qualification</th>
+
+            <th>#</th>
+            <th>#</th>
+            <th>#</th>
+
+
+          </tr>
+        </thead>
+        <tbody>
+
+          {% include 'staff/list_form2.html' %}
+
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="modal fade" id="modal-book">
+      <div class="modal-dialog modal-lg" style="background-color: green !important">
+        <div class="modal-content">
+
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4">
+      </div>
+      <div class="col-md-4">
+        <ul class="pagination pagination-sm">
+
+          {% if applicants.has_previous %}
+          <li> <a href="?page={{ applicants.previous_page_number }}">Previous</a></li>
+
+          {% endif %}
+          {% for num in applicants.paginator.page_range %}
+          {% ifequal num applicants.number %}
+          <li><span class="current" style="background-color:#03a9f4; color: white;"><b>{{ num }}</b></span></li>
+          {% else %}
+          <li> <a href="?page={{ num }}"> {{ num }}</a></li>
+          {% endifequal %}
+          {% endfor %}
+          {% if applicants.has_next %}
+          <li> <a href="?page={{ applicants.next_page_number }}">Next </a></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="col-md-4">
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block tables_js_script %}
+<!-- DataTables -->
+<link rel="stylesheet" href="{% static "frontend/plugins/datatables/dataTables.bootstrap.css" %}">
+<link rel="stylesheet" href="{% static 'rescripts/jquery.dataTables.min.css' %}">
+<link rel="stylesheet" href="{% static 'rescripts/buttons.dataTables.min.css' %}">
+
+<script type="text/javascript" src="{% static 'rescripts/jquery.dataTables.min.js' %}"></script>
+
+<script type="text/javascript" src="{% static 'rescripts/dataTables.buttons.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'rescripts/buttons.colVis.min.js' %}"></script>
+<script src="{% static 'rescripts/buttons.flash.min.js' %}"></script>
+<script src="{% static 'rescripts/jszip.min.js' %}"></script>
+<script src="{% static 'rescripts/pdfmake.min.js' %}"></script>
+<script src="{% static 'rescripts/vfs_fonts.js' %}"></script>
+<script src="{% static 'rescripts/buttons.html5.min.js' %}"></script>
+<script src="{% static 'rescripts/buttons.print.min.js' %}"></script>
+<script>
+
+  $(document).ready(function () {
+    $('#example').DataTable({
+      dom: 'Bfrtip',
+      "searching": false,
+      lengthMenu: [
+        [-1],
+        ['Show all']
+      ],
+      buttons: [
+        'pageLength',
+
+        {
+
+          extend: 'colvis',
+          postfixButtons: ['colvisRestore']
+        },
+        {
+          extend: 'copyHtml5',
+          exportOptions: {
+            columns: [0, ':visible']
+          }
+        },
+        {
+          extend: 'excelHtml5',
+          exportOptions: {
+            columns: ':visible'
+          }
+        },
+        {
+          extend: 'pdfHtml5',
+          exportOptions: {
+            columns: ':visible'
+          }
+        },
+        {
+          extend: 'print',
+          exportOptions: {
+            columns: ':visible'
+          }
+        },
+
+      ],
+      // columnDefs: [
+      //     { "visible": false, "targets": [3, 4,6,7,8,9,11,12,13,14] }
+      // ]
+    });
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('[data-toggle="tooltip"]').tooltip();
+  });
+</script>
+<script src="{% static 'books.js' %}"></script>
+{% endblock %}

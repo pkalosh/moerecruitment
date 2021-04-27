@@ -1,0 +1,96 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+
+{% block table_title %}
+
+    {% endblock %}
+	{% block content %}
+	<div class="row">
+		<div class="col-md-12">
+	<h4>Guidance & Assessment Criteria
+
+</h4>
+Rating Scale: The four-point scale for assessing/rating the candidates. This should appear in your overall assessment.
+
+<table class="table">
+	<thead>
+		<th>Rating Scale</th>
+		<th>Guiding Comments</th>
+	</thead>
+	<tbody>
+		<tr>
+			<td>Exceeds the requirement</td>
+			<td>
+Demonstrates required competencies at the highest level (evidence of candidate’s
+extraordinary contributions required to support rating). <ol>
+	<li>
+Candidate provides a thorough response to the question.</li>
+<li>Candidate demonstrates a thorough understanding of the issues at hand more substantially than the position requires.</li>
+<li>Response is well thought-out and well presented.</li>
+<li>Overall, candidate’s response is complete, addresses all aspects of the question
+and does not require probing.</li>
+</ol>
+</td>
+		</tr>
+		<tr>
+			<td>Meets the requirement</td>
+			<td>
+
+Meets required competencies (evidence of candidate’s contributions required to
+support rating).<ol>
+<li>Candidate provides an acceptable response to the question.</li>
+<li>Candidate’s understanding of the issues at hand is equal to or slightly less that
+what the position requires.</li>
+<li>The response may not be as complete or thorough as the well-qualified
+candidate’s response.</li>
+<li>Overall, candidate’s response is complete, addresses the question and any probing required is minimal.</li>
+</ol>
+
+</td>
+		</tr>
+		<tr>
+			<td>Gaps (can be developed)
+</td>
+			<td>
+Improvement required in meeting the required competencies. Inconsistently demonstrates required competencies.
+<ol>
+	<li>
+Candidate provides inconsistent response to the question</li>
+<li>Overall, candidate’s response is incomplete, addresses the slightly the question
+and more probing is required</li>
+</ol>
+</td>
+		</tr>
+		<tr>
+			<td>Does not meet expectations
+</td>
+			<td>
+
+Demonstrates competencies below acceptable standard or demonstrates behaviour that is inconsistent desired values. (Evidence required to support rating).
+<ol>
+	<li>
+Candidate fails to provide an acceptable response to this question.</li>
+<li>Candidate’s response does not convey the level of experience/expertise
+required in this position.</li>
+<li>Candidate’s response may be vague or incomplete.</li>
+<li>Overall, candidate fails to provide experience/expertise demonstrative of the requirements of this position</li>
+</ol>
+
+</td>
+		</tr>
+	</tbody>
+	
+</table>
+</div>
+</div>
+<div class="row">
+	<div class="col-md-4">
+	</div>
+	<div class="col-md-4">
+		{% if status.status == "YES" %}
+<a href="{% url 'conduct_interview' vacancy.slug  vacancy.id%}" class="button btn btn-primary" style="float: center;" >PROCEED TO INTERVIEW 
+	</a>
+	{% endif %}
+</div>
+</div>
+	{% endblock %}

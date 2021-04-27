@@ -1,0 +1,45 @@
+{% extends 'applicants/base.html' %}
+{% load static %}
+{% load bootstrap4 %}
+{% load i18n %}
+{% block content %}
+{% if socialaccount.providers %}
+
+                   
+
+<p>{% blocktrans with site.name as site_name %}Please sign in with:{% endblocktrans %}</p>
+<div class="list-group">
+  {% include "socialaccount/snippets/provider_list.html" with process="login" %}
+  <div class="login-or">{% trans 'or' %}</div>
+</div>
+{% include "socialaccount/snippets/login_extra.html" %}
+{% else %}
+            <div class="row" style="padding-top: 80px;">
+
+                <div class="col-md-3">
+                </div>
+                <div class="col-md-6 ">
+                    <div class="form-element-list">
+<p style="font-size: 20px">Are you a new user ?
+  <a href="{% url 'accounts:register' %}" class="button btn btn-sm btn-success" style="background-color: #00adeb">Sign Up</a> first.</p>
+{% endif %}
+<form class="login" method="POST" action="{% url 'accounts:login' %}" class="contact_form">
+  {% csrf_token %}
+  {% bootstrap_form form %}
+  {% buttons %}
+  <button type="submit" class="button btn  btn-block" style="background-color: #00adeb">
+    {% trans "Sign In" %}
+  </button>
+  {% endbuttons %}
+
+
+  {% if redirect_field_value %}
+  <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+  {% endif %}
+  <a class="button secondaryAction" href="/account/password_reset/">{% trans "Forgot Password?" %}</a>
+
+</form>
+                    </div>
+                </div>
+            </div>
+{% endblock %}
