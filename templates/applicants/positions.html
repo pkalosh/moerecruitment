@@ -1,0 +1,84 @@
+{% extends 'applicants/base.html' %}
+{% load static %}
+{% load bootstrap4 %}
+{% block profile %}
+{% include 'applicants/links.html' %}
+
+{% endblock %}
+{% block content %}
+<div class="row">
+
+    <div class="col-md-12">
+        <div class="form-element-list">
+                        <h5 style="color:seagreen">Step 7 of 7</h5>
+
+            <h3>Available Positions</h3>
+            <hr />
+            <form method="POST" action="." >
+                {% csrf_token %}
+            <div class=" row">
+                <div class="col-md-12 table-positions">
+                    <table class="table" id="positions-table">
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Number of Postions</th>
+                                <th>Remunerations</th>
+                                <th>Contract Type</th>
+                                <th>Application Deadline</th>
+                                <th>select Vacancy</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for qualification in pos %}
+                            <tr>
+                              <td>{{qualification.position}}</td>
+                              <td>{{qualification.number_of_positions}}</td>
+                              <td>{{qualification.remuneration}}</td>
+                              <td>{{qualification.job_terms}}</td>
+                              <td>{{qualification.deadline}}</td>
+                              <td><input type="checkbox" name="position" value="{{qualification.id}}">
+                              </td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+                    <div class="modal fade" id="modal-positions">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                    {% bootstrap_field form.declare %}
+                </div>
+                </div>
+                  <button class="btn btn-success nextBtn btn-lg" type="submit" name="saved">Submit Application(s)
+                        </button>
+                 </div>
+        </form>
+
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}
+{% block js_script %}
+<script src="{% static 'applicants:academic.js' %}"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "1970:2022",
+        });
+    });
+</script>
+{% endblock %}

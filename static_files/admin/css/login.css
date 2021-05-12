@@ -1,7 +1,13 @@
 /* LOGIN FORM */
 
+<<<<<<< HEAD
 body.login {
     background: #f8f8f8;
+=======
+.login {
+    background: #f8f8f8;
+    height: auto;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 }
 
 .login #header {
@@ -30,6 +36,10 @@ body.login {
     width: 28em;
     min-width: 300px;
     margin: 100px auto;
+<<<<<<< HEAD
+=======
+    height: auto;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 }
 
 .login #content-main {
@@ -55,9 +65,13 @@ body.login {
     clear: both;
     padding: 8px;
     width: 100%;
+<<<<<<< HEAD
     -webkit-box-sizing: border-box;
        -moz-box-sizing: border-box;
             box-sizing: border-box;
+=======
+    box-sizing: border-box;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 }
 
 .login span.help {

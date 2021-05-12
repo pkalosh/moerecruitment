@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 (function($) {
     'use strict';
     var init = function($element, options) {
         var settings = $.extend({
+=======
+'use strict';
+{
+    const $ = django.jQuery;
+    const init = function($element, options) {
+        const settings = $.extend({
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             ajax: {
                 data: function(params) {
                     return {
@@ -15,9 +23,15 @@
     };
 
     $.fn.djangoAdminSelect2 = function(options) {
+<<<<<<< HEAD
         var settings = $.extend({}, options);
         $.each(this, function(i, element) {
             var $element = $(element);
+=======
+        const settings = $.extend({}, options);
+        $.each(this, function(i, element) {
+            const $element = $(element);
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             init($element, settings);
         });
         return this;
@@ -34,4 +48,8 @@
             return $newFormset.find('.admin-autocomplete').djangoAdminSelect2();
         };
     })(this));
+<<<<<<< HEAD
 }(django.jQuery));
+=======
+}
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

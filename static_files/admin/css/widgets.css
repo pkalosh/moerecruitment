@@ -211,6 +211,14 @@ a.active.selector-clearall:focus, a.active.selector-clearall:hover {
 }
 
 .stacked .active.selector-add {
+<<<<<<< HEAD
+=======
+    background-position: 0 -32px;
+    cursor: pointer;
+}
+
+.stacked .active.selector-add:focus, .stacked .active.selector-add:hover {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     background-position: 0 -48px;
     cursor: pointer;
 }
@@ -221,6 +229,14 @@ a.active.selector-clearall:focus, a.active.selector-clearall:hover {
 }
 
 .stacked .active.selector-remove {
+<<<<<<< HEAD
+=======
+    background-position: 0 0px;
+    cursor: pointer;
+}
+
+.stacked .active.selector-remove:focus, .stacked .active.selector-remove:hover {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     background-position: 0 -16px;
     cursor: pointer;
 }
@@ -263,7 +279,10 @@ p.datetime {
 }
 
 .datetime input, .form-row .datetime input.vDateField, .form-row .datetime input.vTimeField {
+<<<<<<< HEAD
     min-width: 0;
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     margin-left: 5px;
     margin-bottom: 4px;
 }

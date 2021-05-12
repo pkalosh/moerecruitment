@@ -10,11 +10,18 @@
 <div class="row">
     <div class="col-md-12">
         <div class="form-element-list">
+<<<<<<< HEAD
             <h5 style="color:seagreen">Step 7 of 8</h5>
             <h3> Referees</h3>
             <p><strong style="color:red">Once you have captured all your experiences, click on "proceed to the next
                     level button" to
                     proceed to the next stage</strong></p>
+=======
+            <h5 style="color:seagreen">Step 5 of 7</h5>
+            <h3> Referees</h3>
+            <p><strong> Add only two referees</strong></p>
+           
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             <form role="form" action="." method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <div class="row">
@@ -31,21 +38,32 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12" style="text-align: right;">
+<<<<<<< HEAD
                         <a href="{% url 'professional_qualifications' %}" class="btn btn-info nextBtn btn-lg ">Previous
                         </a>
                         <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save
                             and
                             add another referee</button>
                         <a href="{% url 'documents' %}" class="btn btn-info nextBtn btn-lg ">Proceed to next level</a>
+=======
+                        <a href="{% url 'applicants:professional_qualifications' %}" class="btn btn-info nextBtn btn-lg ">Previous
+                        </a>
+                        <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save and add another referee</button>
+
+                        <a href="{{ url }}" class="btn btn-info nextBtn btn-lg ">Proceed to next level</a>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     </div>
                 </div>
             </form>
             <hr />
             <div class="row">
                 <div class="col-md-12 table-responsive">
+<<<<<<< HEAD
                     <!-- <a href="#" class="js-create-academic" data-url="{% url 'add_academic' %}"><span
                             class="btn btn-primary btn-sm">Add
                             Another referee History</span></a> -->
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     <table class="table" id="referee-table">
                         <thead>
                             <tr>

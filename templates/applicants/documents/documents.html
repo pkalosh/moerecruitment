@@ -6,6 +6,7 @@
 
 {% endblock %}
 {% block content %}
+<<<<<<< HEAD
 <script src="{% static 'academic.js' %}"></script>
 <div class="row">
     <div class="col-md-12">
@@ -26,6 +27,25 @@
             <p><strong style="color:red">Once you have captured all your experiences, click on "proceed to apply button"
                     to
                     proceed to vacancies available</strong></p>
+=======
+<script src="{% static 'applicants:academic.js' %}"></script>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-element-list">
+            <h5 style="color:seagreen">Step 6 of 7</h5>
+            <h3> Statutory Documents</h3>
+            <p>Upload scanned pdf copies of <strong> CERTIFIED ORIGINAL DOCUMENTS </strong> as outlined below. </p>
+            <ul>
+                <li>+ Passport photo size ( Coloured )</li>
+                <li>+ Current appoinment (last promotion) letter</li>
+                <li>+ ID (Both sides)</li>
+                <li>+ Academic Certificates (e.g Phd, Masters, Degree, PGDE, Certificate etc)</li> 
+                <li>+ Professional certificates(e.g SMC, Education management, e.t.c )</li>
+                <br>
+               
+            </ul>
+          
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             <form role="form" action="." method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <div class="row">
@@ -42,21 +62,33 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12" style="text-align: right;">
+<<<<<<< HEAD
                         <a href="{% url 'referees' %}" class="btn btn-info nextBtn btn-lg ">Previous
                         </a>
                         <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save
                             and
                             add another experience</button>
                         <a href="/" class="btn btn-info nextBtn btn-lg ">Proceed to apply</a>
+=======
+                        <a href="{% url 'applicants:referees' %}" class="btn btn-info nextBtn btn-lg ">Previous
+                        </a>
+                        <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save
+                            and
+                            add another document</button>
+                        <a href="{% url 'applicants:positions' %}" class="btn btn-info nextBtn btn-lg ">Proceed to apply</a>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     </div>
                 </div>
             </form>
             <hr />
             <div class="row">
                 <div class="col-md-12 table-responsive">
+<<<<<<< HEAD
                     <!-- <a href="#" class="js-create-academic" data-url="{% url 'add_academic' %}"><span
                             class="btn btn-primary btn-sm">Add
                             Another document History</span></a> -->
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     <table class="table" id="document-table">
                         <thead>
                             <tr>

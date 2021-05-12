@@ -6,6 +6,10 @@ from django.http import HttpResponse, HttpResponseRedirect, Http404
 from django.contrib.auth.decorators import login_required, user_passes_test
 from applicants.models import Vacancy,ApplicationTrack,PersonalDetail, County
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+<<<<<<< HEAD
+=======
+from django.core.mail import get_connection, EmailMultiAlternatives
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 try:
     from django.utils import simplejson as json
 except ImportError:
@@ -875,6 +879,10 @@ def short_shortlist_applicant(request, slug, pk,id):
 	context_dict['vacancy']= vacancy
 
 	applicant = User.objects.get(id=id)
+<<<<<<< HEAD
+=======
+	print(applicant)
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 	context_dict['applicant'] =applicant
 	b = ApplicationTrack.objects.filter(applicant=applicant,vacancy=vacancy).first()
 	form = RejectForm(instance=b)
@@ -1281,6 +1289,7 @@ def send_broadcast_message(request,fail_silently=False, user=None, password=None
                         connection=None):
 	user = request.user
 	if request.method == 'POST':
+<<<<<<< HEAD
 		form = BroadcastForm(request.POST, request.FILES)
 		rec = request.POST['recipient']
 		message = request.POST['message']
@@ -1290,12 +1299,28 @@ def send_broadcast_message(request,fail_silently=False, user=None, password=None
 		em =user.email 
 		first_name = user.first_name
 		last_name =user.last_name
+=======
+		form = BroadcastForm(request.POST)
+		rec = request.POST['recipient']
+		message = request.POST['message']
+		subject = request.POST['subject']
+		vacancy = request.POST['cohort']
+
+		vacancy_retrieved = Vacancy.objects.get(id=vacancy)
+		em =user.email 
+		first_name = user.first_name
+		last_name =user.last_name
+
+		template_html = 'broadcasts/mail_template.html'
+		template_text = 'broadcasts/mail_template.html'
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 		if form.is_valid():
 			f = form.save(commit=False)
 			f.sent_by = user
 			f.save()
 			b = Broadcast.objects.latest('timestamp')
 
+<<<<<<< HEAD
 			try:
 				files = request.FILES.getlist('doc')
 				for doc in files:
@@ -1303,178 +1328,323 @@ def send_broadcast_message(request,fail_silently=False, user=None, password=None
 			except:
 				pass
 			retreived_files = Document.objects.filter(message=b)
+=======
+			# try:
+			# 	files = request.FILES.getlist('doc')
+			# 	for doc in files:
+			# 		Document.objects.create(message=b,doc=doc)
+			# except:
+			# 	pass
+			# retreived_files = Document.objects.filter(message=b)
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 				
 			connection = connection or get_connection(username=user, password=password, fail_silently=fail_silently)
 			email_list = []
 			if rec == 'All Applicants':
+<<<<<<< HEAD
 				attendees = ApplicationTrack.objects.filter(vacancy=vacancy)
 				for attend in attendees:
 					c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+				attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved)
+				for attend in attendees:
+					c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					text_content = render_to_string(template_text, c)
 					html_content = render_to_string(template_html, c)
 
 					# html_message = render_to_string('mail_template.html', {'context': 'values'})
 					# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 					message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 					message.attach_alternative(html_content, "text/html")
 					for f in retreived_files:
 						message.attach(f.doc.name, f.doc.read())
+=======
+					message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+					message.attach_alternative(html_content, "text/html")
+					# for f in retreived_files:
+					# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					email_list.append(message)
 				mytuple = tuple(email_list)
 				connection.send_messages(mytuple)
 			elif rec == 'Shortlisted Applicants':
+<<<<<<< HEAD
 				attendees = ApplicationTrack.objects.filter(vacancy=vacancy,shortlistingcompleted=True)
 				for attend in attendees:
 					c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+				attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved,shortlistingcompleted=True)
+				for attend in attendees:
+					c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					text_content = render_to_string(template_text, c)
 					html_content = render_to_string(template_html, c)
 
 					# html_message = render_to_string('mail_template.html', {'context': 'values'})
 					# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 					message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 					message.attach_alternative(html_content, "text/html")
 					for f in retreived_files:
 						message.attach(f.doc.name, f.doc.read())
+=======
+					message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+					message.attach_alternative(html_content, "text/html")
+					# for f in retreived_files:
+					# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					email_list.append(message)
 				mytuple = tuple(email_list)
 				connection.send_messages(mytuple)
 
 			elif rec == "Pending Applicants":
 				try:
+<<<<<<< HEAD
 					vacancy = request.POST['vacancy']
 					retrieved_vacancy = vacancy.objects.get(id=int(vacancy))
 					attendees = ApplicationTrack.objects.filter(vacancy=vacancy,pending=True)
 					for attend in attendees:
 						c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+					vacancy = request.POST['cohort']
+					retrieved_vacancy = vacancy.objects.get(id=int(vacancy))
+					attendees = ApplicationTrack.objects.filter(vacancy=vacancy,pending=True)
+					for attend in attendees:
+						c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 						text_content = render_to_string(template_text, c)
 						html_content = render_to_string(template_html, c)
 
 						# html_message = render_to_string('mail_template.html', {'context': 'values'})
 						# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 						message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 						message.attach_alternative(html_content, "text/html")
 						for f in retreived_files:
 							message.attach(f.doc.name, f.doc.read())
+=======
+						message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+						message.attach_alternative(html_content, "text/html")
+						# for f in retreived_files:
+						# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 						email_list.append(message)
 					mytuple = tuple(email_list)
 					connection.send_messages(mytuple)
 				except:
+<<<<<<< HEAD
 					attendees = ApplicationTrack.objects.filter(vacancy=vacancy,pending=True)
 					for attend in attendees:
 						c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+					attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved,pending=True)
+					for attend in attendees:
+						c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 						text_content = render_to_string(template_text, c)
 						html_content = render_to_string(template_html, c)
 
 						# html_message = render_to_string('mail_template.html', {'context': 'values'})
 						# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 						message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 						message.attach_alternative(html_content, "text/html")
 						for f in retreived_files:
 							message.attach(f.doc.name, f.doc.read())
+=======
+						message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+						message.attach_alternative(html_content, "text/html")
+						# for f in retreived_files:
+						# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 						email_list.append(message)
 					mytuple = tuple(email_list)
 					connection.send_messages(mytuple)
 
 			elif rec == "Rejected Applicants":
+<<<<<<< HEAD
 				attendees = ApplicationTrack.objects.filter(vacancy=vacancy,rejected=True)
 				for attend in attendees:
 					c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+				attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved,rejected=True)
+				for attend in attendees:
+					c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					text_content = render_to_string(template_text, c)
 					html_content = render_to_string(template_html, c)
 
 					# html_message = render_to_string('mail_template.html', {'context': 'values'})
 					# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 					message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 					message.attach_alternative(html_content, "text/html")
 					for f in retreived_files:
 						message.attach(f.doc.name, f.doc.read())
+=======
+					message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+					message.attach_alternative(html_content, "text/html")
+					# for f in retreived_files:
+					# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					email_list.append(message)
 				mytuple = tuple(email_list)
 				connection.send_messages(mytuple)
 			elif rec == "Interviewed Applicants":
+<<<<<<< HEAD
 				attendees = ApplicationTrack.objects.filter(vacancy=vacancy,interviewcompleted=True)
 				for attend in attendees:
 					c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+				attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved,interviewcompleted=True)
+				for attend in attendees:
+					c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					text_content = render_to_string(template_text, c)
 					html_content = render_to_string(template_html, c)
 
 					# html_message = render_to_string('mail_template.html', {'context': 'values'})
 					# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 					message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 					message.attach_alternative(html_content, "text/html")
 					for f in retreived_files:
 						message.attach(f.doc.name, f.doc.read())
+=======
+					message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+					message.attach_alternative(html_content, "text/html")
+					# for f in retreived_files:
+					# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					email_list.append(message)
 				mytuple = tuple(email_list)
 				connection.send_messages(mytuple)
 			elif rec == "Passed Aptitude":
+<<<<<<< HEAD
 				attendees = ApplicationTrack.objects.filter(vacancy=vacancy,aptitude_passed=True)
 				for attend in attendees:
 					c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+				attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved,aptitude_passed=True)
+				for attend in attendees:
+					c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					text_content = render_to_string(template_text, c)
 					html_content = render_to_string(template_html, c)
 
 					# html_message = render_to_string('mail_template.html', {'context': 'values'})
 					# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 					message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 					message.attach_alternative(html_content, "text/html")
 					for f in retreived_files:
 						message.attach(f.doc.name, f.doc.read())
+=======
+					message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+					message.attach_alternative(html_content, "text/html")
+					# for f in retreived_files:
+					# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					email_list.append(message)
 				mytuple = tuple(email_list)
 				connection.send_messages(mytuple)
 			elif rec == "Selected Applicants":
+<<<<<<< HEAD
 				attendees = ApplicationTrack.objects.filter(vacancy=vacancy,selected=True)
 				for attend in attendees:
 					c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+				attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved,selected=True)
+				for attend in attendees:
+					c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					text_content = render_to_string(template_text, c)
 					html_content = render_to_string(template_html, c)
 
 					# html_message = render_to_string('mail_template.html', {'context': 'values'})
 					# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 					message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 					message.attach_alternative(html_content, "text/html")
 					for f in retreived_files:
 						message.attach(f.doc.name, f.doc.read())
+=======
+					message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+					message.attach_alternative(html_content, "text/html")
+					# for f in retreived_files:
+					# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					email_list.append(message)
 				mytuple = tuple(email_list)
 				connection.send_messages(mytuple)
 			elif rec == "Applicants who have confirmed":
+<<<<<<< HEAD
 				attendees = ApplicationTrack.objects.filter(vacancy=vacancy,confirmed=True)
 				for attend in attendees:
 					c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+				attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved,confirmed=True)
+				for attend in attendees:
+					c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					text_content = render_to_string(template_text, c)
 					html_content = render_to_string(template_html, c)
 
 					# html_message = render_to_string('mail_template.html', {'context': 'values'})
 					# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 					message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 					message.attach_alternative(html_content, "text/html")
 					for f in retreived_files:
 						message.attach(f.doc.name, f.doc.read())
+=======
+					message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+					message.attach_alternative(html_content, "text/html")
+					# for f in retreived_files:
+					# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					email_list.append(message)
 				mytuple = tuple(email_list)
 				connection.send_messages(mytuple)
 			elif rec == "Applicants who have declined":
+<<<<<<< HEAD
 				attendees = ApplicationTrack.objects.filter(vacancy=vacancy,declined=True)
 				for attend in attendees:
 					c = {'name': attend.applicant.first_name,'from_email':email_from, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+=======
+				attendees = ApplicationTrack.objects.filter(vacancy=vacancy_retrieved,declined=True)
+				for attend in attendees:
+					c = {'name': attend.applicant.first_name,'from_email':settings.EMAIL_HOST_USER, 'email':attend.applicant.email,'subject':b.subject, 'message':b.message}  
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					text_content = render_to_string(template_text, c)
 					html_content = render_to_string(template_html, c)
 
 					# html_message = render_to_string('mail_template.html', {'context': 'values'})
 					# email = EmailMultiAlternatives(subject,message,email_from,recipient_list)
+<<<<<<< HEAD
 					message = EmailMultiAlternatives(subject, text_content, email_from, [attend.applicant.email])
 					message.attach_alternative(html_content, "text/html")
 					for f in retreived_files:
 						message.attach(f.doc.name, f.doc.read())
+=======
+					message = EmailMultiAlternatives(subject, text_content, [settings.EMAIL_HOST_USER], [attend.applicant.email])
+					message.attach_alternative(html_content, "text/html")
+					# for f in retreived_files:
+					# 	message.attach(f.doc.name, f.doc.read())
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 					email_list.append(message)
 				mytuple = tuple(email_list)
 				connection.send_messages(mytuple)
 			else:
 				pass
 			messages.add_message(request, messages.SUCCESS, 'Message Sent Successfully')
+<<<<<<< HEAD
 			return HttpResponseRedirect('/broadcasts/sent-messages/')
+=======
+			return HttpResponseRedirect('/communicatin-desk/')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             
 		# else:
 		#     messages.add_message(request, messages.SUCCESS, 'Message Sent Successfully')

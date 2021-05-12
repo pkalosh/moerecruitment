@@ -1,4 +1,5 @@
 /*global gettext, interpolate, ngettext*/
+<<<<<<< HEAD
 (function($) {
     'use strict';
     var lastChecked;
@@ -8,6 +9,18 @@
         var actionCheckboxes = $(this);
         var list_editable_changed = false;
         var showQuestion = function() {
+=======
+'use strict';
+{
+    const $ = django.jQuery;
+    let lastChecked;
+
+    $.fn.actions = function(opts) {
+        const options = $.extend({}, $.fn.actions.defaults, opts);
+        const actionCheckboxes = $(this);
+        let list_editable_changed = false;
+        const showQuestion = function() {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 $(options.acrossClears).hide();
                 $(options.acrossQuestions).show();
                 $(options.allContainer).hide();
@@ -40,17 +53,28 @@
                     .parent().parent().toggleClass(options.selectedClass, checked);
             },
             updateCounter = function() {
+<<<<<<< HEAD
                 var sel = $(actionCheckboxes).filter(":checked").length;
                 // data-actions-icnt is defined in the generated HTML
                 // and contains the total amount of objects in the queryset
                 var actions_icnt = $('.action-counter').data('actionsIcnt');
+=======
+                const sel = $(actionCheckboxes).filter(":checked").length;
+                // data-actions-icnt is defined in the generated HTML
+                // and contains the total amount of objects in the queryset
+                const actions_icnt = $('.action-counter').data('actionsIcnt');
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 $(options.counterContainer).html(interpolate(
                     ngettext('%(sel)s of %(cnt)s selected', '%(sel)s of %(cnt)s selected', sel), {
                         sel: sel,
                         cnt: actions_icnt
                     }, true));
                 $(options.allToggle).prop("checked", function() {
+<<<<<<< HEAD
                     var value;
+=======
+                    let value;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     if (sel === actionCheckboxes.length) {
                         value = true;
                         showQuestion();
@@ -90,9 +114,15 @@
         lastChecked = null;
         $(actionCheckboxes).on('click', function(event) {
             if (!event) { event = window.event; }
+<<<<<<< HEAD
             var target = event.target ? event.target : event.srcElement;
             if (lastChecked && $.data(lastChecked) !== $.data(target) && event.shiftKey === true) {
                 var inrange = false;
+=======
+            const target = event.target ? event.target : event.srcElement;
+            if (lastChecked && $.data(lastChecked) !== $.data(target) && event.shiftKey === true) {
+                let inrange = false;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 $(lastChecked).prop("checked", target.checked)
                     .parent().parent().toggleClass(options.selectedClass, target.checked);
                 $(actionCheckboxes).each(function() {
@@ -118,7 +148,11 @@
             }
         });
         $('form#changelist-form input[name="_save"]').on('click', function(event) {
+<<<<<<< HEAD
             var action_changed = false;
+=======
+            let action_changed = false;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             $('select option:selected', options.actionContainer).each(function() {
                 if ($(this).val()) {
                     action_changed = true;
@@ -126,9 +160,15 @@
             });
             if (action_changed) {
                 if (list_editable_changed) {
+<<<<<<< HEAD
                     return confirm(gettext("You have selected an action, but you haven't saved your changes to individual fields yet. Please click OK to save. You'll need to re-run the action."));
                 } else {
                     return confirm(gettext("You have selected an action, and you haven't made any changes on individual fields. You're probably looking for the Go button rather than the Save button."));
+=======
+                    return confirm(gettext("You have selected an action, but you haven’t saved your changes to individual fields yet. Please click OK to save. You’ll need to re-run the action."));
+                } else {
+                    return confirm(gettext("You have selected an action, and you haven’t made any changes on individual fields. You’re probably looking for the Go button rather than the Save button."));
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 }
             }
         });
@@ -145,9 +185,17 @@
         selectedClass: "selected"
     };
     $(document).ready(function() {
+<<<<<<< HEAD
         var $actionsEls = $('tr input.action-select');
+=======
+        const $actionsEls = $('tr input.action-select');
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         if ($actionsEls.length > 0) {
             $actionsEls.actions();
         }
     });
+<<<<<<< HEAD
 })(django.jQuery);
+=======
+}
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

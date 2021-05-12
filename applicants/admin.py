@@ -9,6 +9,10 @@ admin.site.register(Vacancy,VacancyAdmin)
 admin.site.register(AcademicLevel)
 admin.site.register(County)
 admin.site.register(Constituency)
+<<<<<<< HEAD
+=======
+admin.site.register(Ward)
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 admin.site.register(Tribe)
 class PersonalDetailAdmin(admin.ModelAdmin):
     search_fields=['applicant__email',]
@@ -36,6 +40,10 @@ class ApplicationTrackRemainingAdmin(admin.ModelAdmin):
 admin.site.register(ApplicationTrack,ApplicationTrackRemainingAdmin)
 
 admin.site.register(StateDepartment)
+<<<<<<< HEAD
 admin.site.register(PositionDuties)
+=======
+admin.site.register(Declaration)
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 admin.site.register(PublicServant)
 admin.site.register(SkillsAndResponsbilities)

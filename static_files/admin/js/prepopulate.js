@@ -1,6 +1,12 @@
 /*global URLify*/
+<<<<<<< HEAD
 (function($) {
     'use strict';
+=======
+'use strict';
+{
+    const $ = django.jQuery;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     $.fn.prepopulate = function(dependencies, maxLength, allowUnicode) {
         /*
             Depends on urlify.js
@@ -11,15 +17,25 @@
             allowUnicode - Unicode support of the URLify'd string
         */
         return this.each(function() {
+<<<<<<< HEAD
             var prepopulatedField = $(this);
 
             var populate = function() {
+=======
+            const prepopulatedField = $(this);
+
+            const populate = function() {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 // Bail if the field's value has been changed by the user
                 if (prepopulatedField.data('_changed')) {
                     return;
                 }
 
+<<<<<<< HEAD
                 var values = [];
+=======
+                const values = [];
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 $.each(dependencies, function(i, field) {
                     field = $(field);
                     if (field.val().length > 0) {
@@ -39,4 +55,8 @@
             }
         });
     };
+<<<<<<< HEAD
 })(django.jQuery);
+=======
+}
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

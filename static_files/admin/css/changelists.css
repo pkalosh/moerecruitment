@@ -98,7 +98,12 @@
 
 #changelist #toolbar form input[type="submit"] {
     border: 1px solid #ccc;
+<<<<<<< HEAD
     padding: 2px 10px;
+=======
+    font-size: 13px;
+    padding: 4px 8px;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     margin: 0;
     vertical-align: middle;
     background: #fff;
@@ -154,7 +159,10 @@
 
 #changelist-filter ul:last-child {
     border-bottom: none;
+<<<<<<< HEAD
     padding-bottom: none;
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 }
 
 #changelist-filter li {
@@ -186,6 +194,15 @@
     color: #036;
 }
 
+<<<<<<< HEAD
+=======
+#changelist-filter #changelist-filter-clear a {
+    font-size: 13px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 /* DATE DRILLDOWN */
 
 .change-list ul.toplinks {
@@ -231,7 +248,10 @@
 }
 
 .paginator a.showall {
+<<<<<<< HEAD
     padding: 0;
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     border: none;
     background: none;
     color: #5b80b2;

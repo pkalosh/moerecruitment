@@ -10,6 +10,7 @@
 <div class="row">
     <div class="col-md-12">
         <div class="form-element-list">
+<<<<<<< HEAD
             <h5 style="color:seagreen">Step 5 of 8</h5>
             <h3> Professional bodies membership </h3>
             <p><strong style="color:red">
@@ -20,6 +21,15 @@
                     level button" to
                     proceed to the next stage
                 </strong></p>
+=======
+                        <h5 style="color:seagreen">Step 3 of 7</h5>
+
+                       <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_membership' %}">Professional Bodies</a></button>
+                       <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_qualifications' %}">Professional Certifications</a></button>
+
+            <h3> Professional bodies membership </h3>
+          
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             <form role="form" action="." method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <div class="row">
@@ -36,12 +46,19 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12" style="text-align: right;">
+<<<<<<< HEAD
                         <a href="{% url 'employment_history' %}" class="btn btn-info nextBtn btn-lg " t>Previous
                         </a>
                         <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save
                             and
                             add another</button>
                         <a href="{% url 'professional_qualifications' %}" class="btn btn-info nextBtn btn-lg ">Proceed
+=======
+                        <a href="{% url 'applicants:employment_history' %}" class="btn btn-info nextBtn btn-lg " t>Previous
+                        </a>
+                        <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save</button>
+                        <a href="{% url 'applicants:professional_qualifications' %}" class="btn btn-info nextBtn btn-lg ">Proceed
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                             to the
                             next level</a>
                     </div>
@@ -50,9 +67,12 @@
             <hr />
             <div class="row">
                 <div class="col-md-12 table-responsive">
+<<<<<<< HEAD
                     <!-- <a href="#" class="js-create-academic" data-url="{% url 'add_academic' %}"><span
                             class="btn btn-primary btn-sm">Add
                             Another membership History</span></a> -->
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     <table class="table" id="membership-table">
                         <thead>
                             <tr>

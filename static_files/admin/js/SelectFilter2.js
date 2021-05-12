@@ -2,6 +2,7 @@
 /*
 SelectFilter2 - Turns a multiple-select box into a filter interface.
 
+<<<<<<< HEAD
 Requires jQuery, core.js, and SelectBox.js.
 */
 (function($) {
@@ -14,12 +15,19 @@ Requires jQuery, core.js, and SelectBox.js.
         return node;
     }
 
+=======
+Requires core.js and SelectBox.js.
+*/
+'use strict';
+{
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     window.SelectFilter = {
         init: function(field_id, field_name, is_stacked) {
             if (field_id.match(/__prefix__/)) {
                 // Don't initialize on empty forms.
                 return;
             }
+<<<<<<< HEAD
             var from_box = document.getElementById(field_id);
             from_box.id += '_from'; // change its ID
             from_box.className = 'filtered';
@@ -34,10 +42,26 @@ Requires jQuery, core.js, and SelectBox.js.
                     // boxes or wrapped off on the side to the right of the add
                     // button:
                     from_box.parentNode.insertBefore(ps[i], from_box.parentNode.firstChild);
+=======
+            const from_box = document.getElementById(field_id);
+            from_box.id += '_from'; // change its ID
+            from_box.className = 'filtered';
+
+            for (const p of from_box.parentNode.getElementsByTagName('p')) {
+                if (p.classList.contains("info")) {
+                    // Remove <p class="info">, because it just gets in the way.
+                    from_box.parentNode.removeChild(p);
+                } else if (p.classList.contains("help")) {
+                    // Move help text up to the top so it isn't below the select
+                    // boxes or wrapped off on the side to the right of the add
+                    // button:
+                    from_box.parentNode.insertBefore(p, from_box.parentNode.firstChild);
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 }
             }
 
             // <div class="selector"> or <div class="selector stacked">
+<<<<<<< HEAD
             var selector_div = quickElement('div', from_box.parentNode);
             selector_div.className = is_stacked ? 'selector stacked' : 'selector';
 
@@ -45,6 +69,15 @@ Requires jQuery, core.js, and SelectBox.js.
             var selector_available = quickElement('div', selector_div);
             selector_available.className = 'selector-available';
             var title_available = quickElement('h2', selector_available, interpolate(gettext('Available %s') + ' ', [field_name]));
+=======
+            const selector_div = quickElement('div', from_box.parentNode);
+            selector_div.className = is_stacked ? 'selector stacked' : 'selector';
+
+            // <div class="selector-available">
+            const selector_available = quickElement('div', selector_div);
+            selector_available.className = 'selector-available';
+            const title_available = quickElement('h2', selector_available, interpolate(gettext('Available %s') + ' ', [field_name]));
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             quickElement(
                 'span', title_available, '',
                 'class', 'help help-tooltip help-icon',
@@ -58,10 +91,17 @@ Requires jQuery, core.js, and SelectBox.js.
                 )
             );
 
+<<<<<<< HEAD
             var filter_p = quickElement('p', selector_available, '', 'id', field_id + '_filter');
             filter_p.className = 'selector-filter';
 
             var search_filter_label = quickElement('label', filter_p, '', 'for', field_id + '_input');
+=======
+            const filter_p = quickElement('p', selector_available, '', 'id', field_id + '_filter');
+            filter_p.className = 'selector-filter';
+
+            const search_filter_label = quickElement('label', filter_p, '', 'for', field_id + '_input');
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
             quickElement(
                 'span', search_filter_label, '',
@@ -71,6 +111,7 @@ Requires jQuery, core.js, and SelectBox.js.
 
             filter_p.appendChild(document.createTextNode(' '));
 
+<<<<<<< HEAD
             var filter_input = quickElement('input', filter_p, '', 'type', 'text', 'placeholder', gettext("Filter"));
             filter_input.id = field_id + '_input';
 
@@ -90,6 +131,27 @@ Requires jQuery, core.js, and SelectBox.js.
             var selector_chosen = quickElement('div', selector_div);
             selector_chosen.className = 'selector-chosen';
             var title_chosen = quickElement('h2', selector_chosen, interpolate(gettext('Chosen %s') + ' ', [field_name]));
+=======
+            const filter_input = quickElement('input', filter_p, '', 'type', 'text', 'placeholder', gettext("Filter"));
+            filter_input.id = field_id + '_input';
+
+            selector_available.appendChild(from_box);
+            const choose_all = quickElement('a', selector_available, gettext('Choose all'), 'title', interpolate(gettext('Click to choose all %s at once.'), [field_name]), 'href', '#', 'id', field_id + '_add_all_link');
+            choose_all.className = 'selector-chooseall';
+
+            // <ul class="selector-chooser">
+            const selector_chooser = quickElement('ul', selector_div);
+            selector_chooser.className = 'selector-chooser';
+            const add_link = quickElement('a', quickElement('li', selector_chooser), gettext('Choose'), 'title', gettext('Choose'), 'href', '#', 'id', field_id + '_add_link');
+            add_link.className = 'selector-add';
+            const remove_link = quickElement('a', quickElement('li', selector_chooser), gettext('Remove'), 'title', gettext('Remove'), 'href', '#', 'id', field_id + '_remove_link');
+            remove_link.className = 'selector-remove';
+
+            // <div class="selector-chosen">
+            const selector_chosen = quickElement('div', selector_div);
+            selector_chosen.className = 'selector-chosen';
+            const title_chosen = quickElement('h2', selector_chosen, interpolate(gettext('Chosen %s') + ' ', [field_name]));
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             quickElement(
                 'span', title_chosen, '',
                 'class', 'help help-tooltip help-icon',
@@ -103,6 +165,7 @@ Requires jQuery, core.js, and SelectBox.js.
                 )
             );
 
+<<<<<<< HEAD
             var to_box = quickElement('select', selector_chosen, '', 'id', field_id + '_to', 'multiple', 'multiple', 'size', from_box.size, 'name', from_box.getAttribute('name'));
             to_box.className = 'filtered';
             var clear_all = quickElement('a', selector_chosen, gettext('Remove all'), 'title', interpolate(gettext('Click to remove all chosen %s at once.'), [field_name]), 'href', '#', 'id', field_id + '_remove_all_link');
@@ -113,6 +176,18 @@ Requires jQuery, core.js, and SelectBox.js.
             // Set up the JavaScript event handlers for the select box filter interface
             var move_selection = function(e, elem, move_func, from, to) {
                 if (elem.className.indexOf('active') !== -1) {
+=======
+            const to_box = quickElement('select', selector_chosen, '', 'id', field_id + '_to', 'multiple', '', 'size', from_box.size, 'name', from_box.name);
+            to_box.className = 'filtered';
+            const clear_all = quickElement('a', selector_chosen, gettext('Remove all'), 'title', interpolate(gettext('Click to remove all chosen %s at once.'), [field_name]), 'href', '#', 'id', field_id + '_remove_all_link');
+            clear_all.className = 'selector-clearall';
+
+            from_box.name = from_box.name + '_old';
+
+            // Set up the JavaScript event handlers for the select box filter interface
+            const move_selection = function(e, elem, move_func, from, to) {
+                if (elem.classList.contains('active')) {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     move_func(from, to);
                     SelectFilter.refresh_icons(field_id);
                 }
@@ -154,7 +229,11 @@ Requires jQuery, core.js, and SelectBox.js.
                     SelectFilter.refresh_icons(field_id);
                 }
             });
+<<<<<<< HEAD
             findForm(from_box).addEventListener('submit', function() {
+=======
+            from_box.closest('form').addEventListener('submit', function() {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 SelectBox.select_all(field_id + '_to');
             });
             SelectBox.init(field_id + '_from');
@@ -164,15 +243,33 @@ Requires jQuery, core.js, and SelectBox.js.
 
             if (!is_stacked) {
                 // In horizontal mode, give the same height to the two boxes.
+<<<<<<< HEAD
                 var j_from_box = $('#' + field_id + '_from');
                 var j_to_box = $('#' + field_id + '_to');
                 j_to_box.height($(filter_p).outerHeight() + j_from_box.outerHeight());
+=======
+                const j_from_box = document.getElementById(field_id + '_from');
+                const j_to_box = document.getElementById(field_id + '_to');
+                let height = filter_p.offsetHeight + j_from_box.offsetHeight;
+
+                const j_to_box_style = window.getComputedStyle(j_to_box);
+                if (j_to_box_style.getPropertyValue('box-sizing') === 'border-box') {
+                    // Add the padding and border to the final height.
+                    height += parseInt(j_to_box_style.getPropertyValue('padding-top'), 10)
+                        + parseInt(j_to_box_style.getPropertyValue('padding-bottom'), 10)
+                        + parseInt(j_to_box_style.getPropertyValue('border-top-width'), 10)
+                        + parseInt(j_to_box_style.getPropertyValue('border-bottom-width'), 10);
+                }
+
+                j_to_box.style.height = height + 'px';
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             }
 
             // Initial icon refresh
             SelectFilter.refresh_icons(field_id);
         },
         any_selected: function(field) {
+<<<<<<< HEAD
             var any_selected = false;
             try {
                 // Temporarily add the required attribute and check validity.
@@ -198,12 +295,33 @@ Requires jQuery, core.js, and SelectBox.js.
         },
         filter_key_press: function(event, field_id) {
             var from = document.getElementById(field_id + '_from');
+=======
+            // Temporarily add the required attribute and check validity.
+            field.required = true;
+            const any_selected = field.checkValidity();
+            field.required = false;
+            return any_selected;
+        },
+        refresh_icons: function(field_id) {
+            const from = document.getElementById(field_id + '_from');
+            const to = document.getElementById(field_id + '_to');
+            // Active if at least one item is selected
+            document.getElementById(field_id + '_add_link').classList.toggle('active', SelectFilter.any_selected(from));
+            document.getElementById(field_id + '_remove_link').classList.toggle('active', SelectFilter.any_selected(to));
+            // Active if the corresponding box isn't empty
+            document.getElementById(field_id + '_add_all_link').classList.toggle('active', from.querySelector('option'));
+            document.getElementById(field_id + '_remove_all_link').classList.toggle('active', to.querySelector('option'));
+        },
+        filter_key_press: function(event, field_id) {
+            const from = document.getElementById(field_id + '_from');
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             // don't submit form if user pressed Enter
             if ((event.which && event.which === 13) || (event.keyCode && event.keyCode === 13)) {
                 from.selectedIndex = 0;
                 SelectBox.move(field_id + '_from', field_id + '_to');
                 from.selectedIndex = 0;
                 event.preventDefault();
+<<<<<<< HEAD
                 return false;
             }
         },
@@ -222,6 +340,24 @@ Requires jQuery, core.js, and SelectBox.js.
                 SelectBox.move(field_id + '_from', field_id + '_to');
                 from.selectedIndex = (old_index === from.length) ? from.length - 1 : old_index;
                 return false;
+=======
+            }
+        },
+        filter_key_up: function(event, field_id) {
+            const from = document.getElementById(field_id + '_from');
+            const temp = from.selectedIndex;
+            SelectBox.filter(field_id + '_from', document.getElementById(field_id + '_input').value);
+            from.selectedIndex = temp;
+        },
+        filter_key_down: function(event, field_id) {
+            const from = document.getElementById(field_id + '_from');
+            // right arrow -- move across
+            if ((event.which && event.which === 39) || (event.keyCode && event.keyCode === 39)) {
+                const old_index = from.selectedIndex;
+                SelectBox.move(field_id + '_from', field_id + '_to');
+                from.selectedIndex = (old_index === from.length) ? from.length - 1 : old_index;
+                return;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             }
             // down arrow -- wrap around
             if ((event.which && event.which === 40) || (event.keyCode && event.keyCode === 40)) {
@@ -231,11 +367,15 @@ Requires jQuery, core.js, and SelectBox.js.
             if ((event.which && event.which === 38) || (event.keyCode && event.keyCode === 38)) {
                 from.selectedIndex = (from.selectedIndex === 0) ? from.length - 1 : from.selectedIndex - 1;
             }
+<<<<<<< HEAD
             return true;
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         }
     };
 
     window.addEventListener('load', function(e) {
+<<<<<<< HEAD
         $('select.selectfilter, select.selectfilterstacked').each(function() {
             var $el = $(this),
                 data = $el.data();
@@ -244,3 +384,11 @@ Requires jQuery, core.js, and SelectBox.js.
     });
 
 })(django.jQuery);
+=======
+        document.querySelectorAll('select.selectfilter, select.selectfilterstacked').forEach(function(el) {
+            const data = el.dataset;
+            SelectFilter.init(el.id, data.fieldName, parseInt(data.isStacked, 10));
+        });
+    });
+}
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

@@ -1,15 +1,33 @@
+<<<<<<< HEAD
 {% extends "account/base.html" %}
+=======
+{% extends 'applicants/base.html' %}
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 {% load bootstrap3 %}
 {% load i18n %}
 
 {% block head_title %}{% trans "Signup" %}{% endblock %}
 
 {% block content %}
+<<<<<<< HEAD
 <h1>{% trans "Sign Up" %}</h1>
 
 <p>{% blocktrans %}Already have an account? Then please <a href="{{ login_url }}" style="color: #00adeb">sign in</a>.{% endblocktrans %}</p>
 
 <form class="signup" id="signup_form" method="post" action="{% url 'account_signup' %}">
+=======
+            <div class="row" style="padding-top: 0px;">
+
+                <div class="col-md-3">
+                </div>
+                <div class="col-md-6 ">
+                    <div class="form-element-list">
+<h1>{% trans "Sign Up" %}</h1>
+
+<p>Already have an account? Then please <a href="{% url 'accounts:login' %}" style="color: #00adeb">sign in</a>.</p>
+
+<form class="signup" id="signup_form" method="post" action="{% url 'accounts:register' %}">
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
   {% csrf_token %}
   {% bootstrap_form form %}
   {% if redirect_field_value %}
@@ -18,5 +36,11 @@
   <button type="submit" class="button btn  btn-block" style="background-color: #00adeb">{% trans "Sign Up" %}
     &raquo;</button>
 </form>
+<<<<<<< HEAD
+=======
+</div>
+</div>
+</div>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 {% endblock %}

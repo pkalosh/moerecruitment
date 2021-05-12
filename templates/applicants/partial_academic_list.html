@@ -7,9 +7,15 @@
   <td>{{qualification.honors}}</td>
   <td>{{qualification.year}}</td>
   <td><a href="#" class="btn btn-sm btn-primary js-update-academic"
+<<<<<<< HEAD
       data-url="{% url 'update_academic' qualification.id %}"><span class="glyphicon glyphicon-edit"></span></a> <a
       href="#" class="btn btn-sm btn-danger js-delete-academic"
       data-url="{% url 'delete_academic' qualification.id %}"><span class="glyphicon glyphicon-trash"></span></a>
+=======
+      data-url="{% url 'applicants:update_academic' qualification.id %}"><span class="glyphicon glyphicon-edit"></span></a> <a
+      href="#" class="btn btn-sm btn-danger js-delete-academic"
+      data-url="{% url 'applicants:delete_academic' qualification.id %}"><span class="glyphicon glyphicon-trash"></span></a>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
   </td>
 
 </tr>

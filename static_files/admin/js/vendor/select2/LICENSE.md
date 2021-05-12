@@ -1,6 +1,10 @@
 The MIT License (MIT)
 
+<<<<<<< HEAD
 Copyright (c) 2012-2015 Kevin Brown, Igor Vaynberg, and Select2 contributors
+=======
+Copyright (c) 2012-2017 Kevin Brown, Igor Vaynberg, and Select2 contributors
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

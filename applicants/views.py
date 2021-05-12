@@ -1,14 +1,33 @@
 from django.shortcuts import render, get_object_or_404
 from django.contrib import messages
+<<<<<<< HEAD
 from django.urls import reverse
 from django.http import HttpResponse, HttpResponseRedirect, Http404
+=======
+from django.conf import settings
+from django.urls import reverse
+from django.http import HttpResponse, HttpResponseRedirect, Http404
+from django.contrib.sites.shortcuts import get_current_site
+from django.utils.encoding import force_bytes, force_text
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from mailer import send_mail
+from django.utils.crypto import get_random_string
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth import logout
 from django.contrib.auth import get_user_model
+<<<<<<< HEAD
 User = get_user_model()
 from .forms import (PersonalDetailForm,AcademicQualificationForm,EmployemntForm, 
                     ProfessionalMembershipForm,PublicServantForm,ProfessionalQualificationForm,RefereeForm,SkillsAndResponsbilitiesForm,StatutoryAttachmentForm)
+=======
+from users.models import User
+from src.token_generator import account_activation_token
+
+from .forms import (PersonalDetailForm,AcademicQualificationForm,EmployemntForm, 
+                    ProfessionalMembershipForm,DeclarationForm,PublicServantForm,ProfessionalQualificationForm,RefereeForm,SkillsAndResponsbilitiesForm,StatutoryAttachmentForm)
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 from django.http import JsonResponse
 from django.template.loader import render_to_string
 from .models import *
@@ -16,7 +35,15 @@ from django.forms.formsets import formset_factory
 from django.forms.models import modelformset_factory
 import datetime
 from src import settings
+<<<<<<< HEAD
 today = datetime.datetime.today()
+=======
+from django.db.models import Q
+from users.forms import RegisterForm
+today = datetime.datetime.today()
+
+
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 def index(request):
     vacancies = Vacancy.objects.filter(deadline__gt=today)
     return render(request,'applicants/openings.html',{'vacancies':vacancies})
@@ -24,6 +51,15 @@ def index(request):
 
 # def check(request):
 #     return render(request,'applicants/personal_details.html')
+<<<<<<< HEAD
+=======
+
+def load_wards(request):
+    county_id = request.GET.get('county')
+    wards = Ward.objects.filter(county_id=county_id)
+    return render(request, 'applicants/ward_dropdown_list_options.html', {'wards': wards})
+
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 def load_constituencies(request):
     county_id = request.GET.get('county')
     constituencies = Constituency.objects.filter(county_id=county_id)
@@ -32,12 +68,17 @@ def load_constituencies(request):
 def cancel_application(request,id, pk):
     ApplicationTrack.objects.get(id=id,applicant__id=pk).delete()
     messages.add_message(request, messages.SUCCESS, 'You have successfully withdrwan your application. you can submit a new one')
+<<<<<<< HEAD
     return HttpResponseRedirect('/my-applications/')
+=======
+    return HttpResponseRedirect('/applicants/my-applications/')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 
 @login_required
 def check(request):
     user = request.user
+<<<<<<< HEAD
     if user.is_staff:
         return HttpResponseRedirect('/staffdashboard/') 
     # elif user.applicationtrack:
@@ -45,10 +86,21 @@ def check(request):
     # elif user.applicationtrack:
     elif user.is_applicant:
         return HttpResponseRedirect('/profile/')
+=======
+    if user.is_staff and user.is_active == True:
+        return HttpResponseRedirect('/staffdashboard/') 
+
+    elif user.is_applicant:
+        if user.is_active == True:
+            return HttpResponseRedirect('/applicants/profile/')
+        else:
+            return HttpResponseRedirect('/accounts/inactive/')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     else:
         raise Http404
 
 
+<<<<<<< HEAD
 # def profile(request):
 #     user=request.user
 #     if user.is_staff:
@@ -58,6 +110,8 @@ def check(request):
 #         return render(request,'applicants/profile.html', {})
 #     except PersonalDetail.DoesNotExist:
 #         return HttpResponseRedirect('/personal_detail/')
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 
 def personal_detail(request):
@@ -68,6 +122,7 @@ def personal_detail(request):
         details = PersonalDetail.objects.get(applicant=user)        
         if request.method == 'POST' and "saved" in request.POST:
             form=PersonalDetailForm(request.POST ,instance=details )
+<<<<<<< HEAD
             if request.POST.get('serving') == 'YES':
 
                 if form.is_valid():
@@ -96,11 +151,28 @@ def personal_detail(request):
                     messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
                     return HttpResponseRedirect(url)
        
+=======
+
+            if form.is_valid():
+                form.save()
+                url = reverse('applicants:profile')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+        if request.method == 'POST' and "proceed" in request.POST:
+            form=PersonalDetailForm(request.POST ,instance=details )
+            if form.is_valid():
+                form.save()
+                url = reverse('applicants:ps_serving')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+   
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         else:
             form = PersonalDetailForm(instance=details)
     except:
         if request.method == 'POST' and "saved" in request.POST:
             form=PersonalDetailForm(request.POST)
+<<<<<<< HEAD
             if request.POST.get('serving') == 'YES':
                 if form.is_valid():
                     f=form.save(commit=False)
@@ -135,6 +207,24 @@ def personal_detail(request):
                     url = reverse('academic_details')
                     messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
                     return HttpResponseRedirect(url)
+=======
+            if form.is_valid():
+                f=form.save(commit=False)
+                f.applicant=user
+                f.save()
+                url = reverse('applicants:profile')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+        elif request.method == 'POST' and "proceed" in request.POST:
+            form=PersonalDetailForm(request.POST)
+            if form.is_valid():
+                f=form.save(commit=False)
+                f.applicant=user
+                f.save()
+                url = reverse('applicants:ps_serving')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
         else:
             form=PersonalDetailForm()
@@ -146,6 +236,7 @@ def ps_serving(request):
     user=request.user
     if user.is_staff:
         return HttpResponseRedirect('/staffdashboard/')
+<<<<<<< HEAD
     servant = PublicServant.objects.filter(applicant=user)
     form=PublicServantForm()
     if request.method == 'POST' and "saved" in request.POST:
@@ -161,6 +252,57 @@ def ps_serving(request):
         form=PublicServantForm()
         
     return render(request,'applicants/ps-serving.html',{'form':form,'qualifications':servant})
+=======
+    try:
+        servant = PublicServant.objects.get(applicant_id=user.id)
+        form=PublicServantForm(instance=servant)
+        if request.method == 'POST' and "saved" in request.POST:
+            form=PublicServantForm(request.POST, instance=servant)
+            if form.is_valid():# and appquestionform.is_valid():
+                f=form.save(commit=False)
+                f.applicant=user
+                f.save()
+                url = reverse('applicants:academic_details')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+            if request.method == 'POST' and "proceed" in request.POST:
+                form=PublicServantForm(request.POST, instance=servant)
+                if form.is_valid():# and appquestionform.is_valid():
+                    f=form.save(commit=False)
+                    f.applicant=user
+                    f.save()
+                    url = reverse('applicants:academic_details')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
+       
+        else:
+            form=PublicServantForm(instance=servant)
+    except:
+        form=PublicServantForm()
+        if request.method == 'POST' and "saved" in request.POST:
+            form=PublicServantForm(request.POST)
+            if form.is_valid():# and appquestionform.is_valid():
+                f=form.save(commit=False)
+                f.applicant=user
+                f.save()
+                url = reverse('applicants:academic_details')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+            if request.method == 'POST' and "proceed" in request.POST:
+                form=PublicServantForm(request.POST)
+                if form.is_valid():# and appquestionform.is_valid():
+                    f=form.save(commit=False)
+                    f.applicant=user
+                    f.save()
+                    url = reverse('applicants:academic_details')
+                    messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                    return HttpResponseRedirect(url)
+       
+        else:
+            form=PublicServantForm()
+        
+    return render(request,'applicants/ps-serving.html',{'form':form})
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 
 @login_required
@@ -172,12 +314,20 @@ def academic_details(request):
     form=AcademicQualificationForm()
     if request.method == 'POST' and "added" in request.POST:
         form=AcademicQualificationForm(request.POST)
+<<<<<<< HEAD
         print(request.POST)
+=======
+
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         if form.is_valid():# and appquestionform.is_valid():
             f=form.save(commit=False)
             f.applicant=user
             f.save()
+<<<<<<< HEAD
             url = reverse('academic_details')
+=======
+            url = reverse('applicants:academic_details')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
             return HttpResponseRedirect(url)
     else:
@@ -255,7 +405,11 @@ def employment_history(request):
             em=form.save(commit=False)
             em.applicant =user
             em.save() 
+<<<<<<< HEAD
             url = reverse('employment_history')
+=======
+            url = reverse('applicants:employment_history')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
             return HttpResponseRedirect(url)
     else:
@@ -328,6 +482,7 @@ def duties_abilities(request):
     user=request.user
     if user.is_staff:
         return HttpResponseRedirect('/staffdashboard/')     
+<<<<<<< HEAD
     abilities = SkillsAndResponsbilities.objects.filter(applicant=user)
     if request.method == 'POST' and 'added' in request.POST:
         form=SkillsAndResponsbilitiesForm(request.POST)
@@ -341,6 +496,58 @@ def duties_abilities(request):
     else:
         form = SkillsAndResponsbilitiesForm()
     return render(request,'applicants/employment/skills.html',{'abilities':abilities,'form':form})
+=======
+    try:
+        abilities = SkillsAndResponsbilities.objects.get(applicant_id=user.id)
+        form=SkillsAndResponsbilitiesForm(instance=abilities)
+        if request.method == 'POST' and "added" in request.POST:
+            form=SkillsAndResponsbilitiesForm(request.POST, instance=abilities)
+            if form.is_valid():# and appquestionform.is_valid():
+                f=form.save(commit=False)
+                f.applicant=user
+                f.save()
+                url = reverse('applicants:referees')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+        if request.method == 'POST' and "proceed" in request.POST:
+            form=SkillsAndResponsbilitiesForm(request.POST, instance=abilities)
+            if form.is_valid():# and appquestionform.is_valid():
+                f=form.save(commit=False)
+                f.applicant=user
+                f.save()
+                url = reverse('applicants:referees')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+   
+        else:
+            form=SkillsAndResponsbilitiesForm(instance=abilities)
+    except:
+        form=SkillsAndResponsbilitiesForm()
+        if request.method == 'POST' and "added" in request.POST:
+            form=SkillsAndResponsbilitiesForm(request.POST)
+            if form.is_valid():# and appquestionform.is_valid():
+                f=form.save(commit=False)
+                f.applicant=user
+                f.save()
+                url = reverse('applicants:referees')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+        if request.method == 'POST' and "proceed" in request.POST:
+            form=SkillsAndResponsbilitiesForm(request.POST)
+            if form.is_valid():# and appquestionform.is_valid():
+                f=form.save(commit=False)
+                f.applicant=user
+                f.save()
+                url = reverse('applicants:referees')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+   
+        else:
+            form=SkillsAndResponsbilitiesForm()
+
+
+    return render(request,'applicants/employment/skills.html',{'form':form})
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 
 @login_required
@@ -419,7 +626,11 @@ def professional_membership(request):
             em=form.save(commit=False)
             em.applicant =user
             em.save() 
+<<<<<<< HEAD
             url = reverse('professional_membership')
+=======
+            url = reverse('applicants:professional_membership')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
             return HttpResponseRedirect(url)
     else:
@@ -498,7 +709,11 @@ def professional_qualifications(request):
             em=form.save(commit=False)
             em.applicant =user
             em.save() 
+<<<<<<< HEAD
             url = reverse('professional_qualifications')
+=======
+            url = reverse('applicants:professional_qualifications')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
             return HttpResponseRedirect(url)
     else:
@@ -570,6 +785,7 @@ def referees(request):
     if user.is_staff:
         return HttpResponseRedirect('/staffdashboard/') 	
     referees = Referee.objects.filter(applicant=user)
+<<<<<<< HEAD
     if request.method == 'POST' and 'added' in request.POST:
         form=RefereeForm(request.POST)
         if form.is_valid():
@@ -581,6 +797,35 @@ def referees(request):
             return HttpResponseRedirect(url)
     else:
         form = RefereeForm()
+=======
+    form=RefereeForm()
+    if len(referees) < 2:
+
+        if request.method == 'POST' and 'added' in request.POST:
+            form=RefereeForm(request.POST)
+            if form.is_valid():
+                em=form.save(commit=False)
+                em.applicant =user
+                em.save() 
+                url = reverse('applicants:referees')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                return HttpResponseRedirect(url)
+
+        elif request.method == 'POST' and 'proceed' in request.POST:
+            form=RefereeForm(request.POST)
+            if form.is_valid():
+                em=form.save(commit=False)
+                em.applicant =user
+                em.save() 
+                url = reverse('applicants:referees')
+                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+                messages.add_message(request, messages.SUCCESS, 'Add another Referee before proceeding to the next level')
+                return HttpResponseRedirect(url)
+    elif len(referees) == 2:
+        url = reverse('applicants:documents')
+        messages.add_message(request, messages.WARNING, 'You have already submitted 2 referees, delete or update one of the records or proceed to the next step')
+        return render(request,'applicants/referee/referee.html',{'referees':referees,'form':form,'url':url})
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     return render(request,'applicants/referee/referee.html',{'referees':referees,'form':form})
 
 
@@ -656,7 +901,11 @@ def documents(request):
             em=form.save(commit=False)
             em.applicant =user
             em.save() 
+<<<<<<< HEAD
             url = reverse('documents')
+=======
+            url = reverse('applicants:documents')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
             return HttpResponseRedirect(url)
     else:
@@ -705,6 +954,73 @@ def save_document_form(request, form, template_name):
     data['html_form'] = render_to_string(template_name, context, request=request)
     return JsonResponse(data)
 
+<<<<<<< HEAD
+=======
+@login_required
+def positions(request):
+    user = request.user
+    pos = Vacancy.objects.filter((Q(deadline__gt=today)))
+    form = DeclarationForm()
+    if request.method == 'POST' and len(request.POST.getlist('position')) == 0:
+        messages.add_message(request, messages.WARNING, "Kindly select one of the active positions")
+    elif request.method == 'POST' and len(request.POST.getlist('position')) > 0:
+
+        positions = request.POST.getlist('position')
+        dec = request.POST.get('declare')
+        if dec == 'on' and len(positions) == 0:
+            messages.add_message(request, messages.WARNING, "Kindly select one of the active positions")
+        elif dec == 'on' and len(positions) > 0:
+            for pos in positions:
+                vacancy = Vacancy.objects.get(id=int(pos))
+                if ApplicationTrack.objects.filter(applicant=user, vacancy=vacancy).exists():
+                    messages.add_message(request, messages.WARNING, 'You have already applied for this position')
+                    return HttpResponseRedirect('/applicants/positions/')
+                if not PersonalDetail.objects.filter(applicant=user).exists():
+                    messages.add_message(request, messages.WARNING, 'You must update your personal details before proceeding')
+                    return HttpResponseRedirect('/applicants/profile/')
+                if not AcademicQualification.objects.filter(applicant=user).exists():
+                    messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
+                    return HttpResponseRedirect('/applicants/academic-details/')
+                if not Employemnt.objects.filter(applicant=user).exists():
+                    messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
+                    return HttpResponseRedirect('/applicants/employment-history/')
+                if not Referee.objects.filter(applicant=user).count() == 2:
+                    messages.add_message(request, messages.WARNING, 'You must have minimum of  two referee details uploaded before proceeding')
+                    return HttpResponseRedirect('/applicants/referees/')
+                if not StatutoryAttachment.objects.filter(applicant=user).exists():
+                    messages.add_message(request, messages.WARNING, 'You must upload  your statutory documents before proceeding')
+                    return HttpResponseRedirect('/applicants/documents/')
+                import uuid 
+                s ="M.O.E"
+                x =uuid.uuid4().hex[:6].upper()
+                xx =s+x
+                ApplicationTrack.objects.create(applicant=user, vacancy=vacancy, reference=xx)
+                messages.add_message(request, messages.SUCCESS, "You have Successfully submitted Your application(s) for selected position(s)")
+            return HttpResponseRedirect('/applicants/my-applications/')
+        else:
+            messages.add_message(request, messages.WARNING, "Kindly check declaration checkbox ")
+
+    return render(request, 'applicants/positions.html', {'pos':pos, 'form':form})
+
+
+# @login_required
+# def declaration(request):
+#     user=request.user
+#     if user.is_staff:
+#         return HttpResponseRedirect('/staffdashboard/')
+#     if request.method == 'POST' and 'added' in request.POST:
+#         form=DeclarationForm(request.POST, request.FILES)
+#         if form.is_valid():
+#             em=form.save(commit=False)
+#             em.applicant =user
+#             em.save() 
+#             url = reverse('/')
+#             messages.add_message(request, messages.SUCCESS, 'You have successfully submitted your application')
+#             return HttpResponseRedirect(url)
+#     else:
+#         form = DeclarationForm()
+#     return render(request,'applicants/declaration.html',{'form':form})
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 
 @login_required
@@ -721,6 +1037,7 @@ def complete(request, slug,id):
         pass
     if ApplicationTrack.objects.filter(applicant=user, vacancy=vacancy).exists():
         messages.add_message(request, messages.WARNING, 'You have already applied for this position')
+<<<<<<< HEAD
         return HttpResponseRedirect('/')
     if not PersonalDetail.objects.filter(applicant=user).exists():
         messages.add_message(request, messages.WARNING, 'You must update your personal details before proceeding')
@@ -737,6 +1054,24 @@ def complete(request, slug,id):
     if not StatutoryAttachment.objects.filter(applicant=user).exists():
         messages.add_message(request, messages.WARNING, 'You must upload  your statutory documents before proceeding')
         return HttpResponseRedirect('/documents/')
+=======
+        return HttpResponseRedirect('/applicants/positions/')
+    if not PersonalDetail.objects.filter(applicant=user).exists():
+        messages.add_message(request, messages.WARNING, 'You must update your personal details before proceeding')
+        return HttpResponseRedirect('/applicants/profile/')
+    if not AcademicQualification.objects.filter(applicant=user).exists():
+        messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
+        return HttpResponseRedirect('/applicants/academic-details/')
+    if not Employemnt.objects.filter(applicant=user).exists():
+        messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
+        return HttpResponseRedirect('/applicants/employment-history/')
+    if not Referee.objects.filter(applicant=user).exists():
+        messages.add_message(request, messages.WARNING, 'You must update your referees details before proceeding')
+        return HttpResponseRedirect('/applicants/referees/')
+    if not StatutoryAttachment.objects.filter(applicant=user).exists():
+        messages.add_message(request, messages.WARNING, 'You must upload  your statutory documents before proceeding')
+        return HttpResponseRedirect('/applicants/documents/')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     import uuid 
     s ="M.O.E"
     x =uuid.uuid4().hex[:6].upper()
@@ -760,7 +1095,11 @@ def complete(request, slug,id):
     #     )
     messages.add_message(request, messages.SUCCESS, 'You have successfully submitted your application')
 
+<<<<<<< HEAD
     return HttpResponseRedirect('/')
+=======
+    return HttpResponseRedirect('/applicants/positions/')
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 
 @login_required()

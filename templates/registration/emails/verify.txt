@@ -1,0 +1,11 @@
+Hello,
+
+Please activate your account {{ email }} by clicking the link below
+
+{{ path }}
+
+Once you activate,  you can login
+
+Thank you
+
+M.O.E Recruitment Portal

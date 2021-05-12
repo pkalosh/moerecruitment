@@ -1,6 +1,7 @@
 /*global SelectBox, interpolate*/
 // Handles related-objects functionality: lookup link for raw_id_fields
 // and Add Another links.
+<<<<<<< HEAD
 
 (function($) {
     'use strict';
@@ -25,6 +26,15 @@
         var name = triggeringLink.id.replace(name_regexp, '');
         name = id_to_windowname(name);
         var href = triggeringLink.href;
+=======
+'use strict';
+{
+    const $ = django.jQuery;
+
+    function showAdminPopup(triggeringLink, name_regexp, add_popup) {
+        const name = triggeringLink.id.replace(name_regexp, '');
+        let href = triggeringLink.href;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         if (add_popup) {
             if (href.indexOf('?') === -1) {
                 href += '?_popup=1';
@@ -32,7 +42,11 @@
                 href += '&_popup=1';
             }
         }
+<<<<<<< HEAD
         var win = window.open(href, name, 'height=500,width=800,resizable=yes,scrollbars=yes');
+=======
+        const win = window.open(href, name, 'height=500,width=800,resizable=yes,scrollbars=yes');
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         win.focus();
         return false;
     }
@@ -42,9 +56,15 @@
     }
 
     function dismissRelatedLookupPopup(win, chosenId) {
+<<<<<<< HEAD
         var name = windowname_to_id(win.name);
         var elem = document.getElementById(name);
         if (elem.className.indexOf('vManyToManyRawIdAdminField') !== -1 && elem.value) {
+=======
+        const name = win.name;
+        const elem = document.getElementById(name);
+        if (elem.classList.contains('vManyToManyRawIdAdminField') && elem.value) {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             elem.value += ',' + chosenId;
         } else {
             document.getElementById(name).value = chosenId;
@@ -57,6 +77,7 @@
     }
 
     function updateRelatedObjectLinks(triggeringLink) {
+<<<<<<< HEAD
         var $this = $(triggeringLink);
         var siblings = $this.nextAll('.view-related, .change-related, .delete-related');
         if (!siblings.length) {
@@ -66,6 +87,17 @@
         if (value) {
             siblings.each(function() {
                 var elm = $(this);
+=======
+        const $this = $(triggeringLink);
+        const siblings = $this.nextAll('.view-related, .change-related, .delete-related');
+        if (!siblings.length) {
+            return;
+        }
+        const value = $this.val();
+        if (value) {
+            siblings.each(function() {
+                const elm = $(this);
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 elm.attr('href', elm.attr('data-href-template').replace('__fk__', value));
             });
         } else {
@@ -74,6 +106,7 @@
     }
 
     function dismissAddRelatedObjectPopup(win, newId, newRepr) {
+<<<<<<< HEAD
         var name = windowname_to_id(win.name);
         var elem = document.getElementById(name);
         if (elem) {
@@ -82,6 +115,16 @@
                 elem.options[elem.options.length] = new Option(newRepr, newId, true, true);
             } else if (elemName === 'INPUT') {
                 if (elem.className.indexOf('vManyToManyRawIdAdminField') !== -1 && elem.value) {
+=======
+        const name = win.name;
+        const elem = document.getElementById(name);
+        if (elem) {
+            const elemName = elem.nodeName.toUpperCase();
+            if (elemName === 'SELECT') {
+                elem.options[elem.options.length] = new Option(newRepr, newId, true, true);
+            } else if (elemName === 'INPUT') {
+                if (elem.classList.contains('vManyToManyRawIdAdminField') && elem.value) {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     elem.value += ',' + newId;
                 } else {
                     elem.value = newId;
@@ -90,8 +133,13 @@
             // Trigger a change event to update related links if required.
             $(elem).trigger('change');
         } else {
+<<<<<<< HEAD
             var toId = name + "_to";
             var o = new Option(newRepr, newId);
+=======
+            const toId = name + "_to";
+            const o = new Option(newRepr, newId);
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             SelectBox.add_to_cache(toId, o);
             SelectBox.redisplay(toId);
         }
@@ -99,9 +147,15 @@
     }
 
     function dismissChangeRelatedObjectPopup(win, objId, newRepr, newId) {
+<<<<<<< HEAD
         var id = windowname_to_id(win.name).replace(/^edit_/, '');
         var selectsSelector = interpolate('#%s, #%s_from, #%s_to', [id, id, id]);
         var selects = $(selectsSelector);
+=======
+        const id = win.name.replace(/^edit_/, '');
+        const selectsSelector = interpolate('#%s, #%s_from, #%s_to', [id, id, id]);
+        const selects = $(selectsSelector);
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         selects.find('option').each(function() {
             if (this.value === objId) {
                 this.textContent = newRepr;
@@ -118,9 +172,15 @@
     }
 
     function dismissDeleteRelatedObjectPopup(win, objId) {
+<<<<<<< HEAD
         var id = windowname_to_id(win.name).replace(/^delete_/, '');
         var selectsSelector = interpolate('#%s, #%s_from, #%s_to', [id, id, id]);
         var selects = $(selectsSelector);
+=======
+        const id = win.name.replace(/^delete_/, '');
+        const selectsSelector = interpolate('#%s, #%s_from, #%s_to', [id, id, id]);
+        const selects = $(selectsSelector);
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         selects.find('option').each(function() {
             if (this.value === objId) {
                 $(this).remove();
@@ -129,10 +189,13 @@
         win.close();
     }
 
+<<<<<<< HEAD
     // Global for testing purposes
     window.id_to_windowname = id_to_windowname;
     window.windowname_to_id = windowname_to_id;
 
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     window.showRelatedObjectLookupPopup = showRelatedObjectLookupPopup;
     window.dismissRelatedLookupPopup = dismissRelatedLookupPopup;
     window.showRelatedObjectPopup = showRelatedObjectPopup;
@@ -153,7 +216,11 @@
         $('body').on('click', '.related-widget-wrapper-link', function(e) {
             e.preventDefault();
             if (this.href) {
+<<<<<<< HEAD
                 var event = $.Event('django:show-related', {href: this.href});
+=======
+                const event = $.Event('django:show-related', {href: this.href});
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 $(this).trigger(event);
                 if (!event.isDefaultPrevented()) {
                     showRelatedObjectPopup(this);
@@ -161,7 +228,11 @@
             }
         });
         $('body').on('change', '.related-widget-wrapper select', function(e) {
+<<<<<<< HEAD
             var event = $.Event('django:update-related');
+=======
+            const event = $.Event('django:update-related');
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             $(this).trigger(event);
             if (!event.isDefaultPrevented()) {
                 updateRelatedObjectLinks(this);
@@ -170,12 +241,20 @@
         $('.related-widget-wrapper select').trigger('change');
         $('body').on('click', '.related-lookup', function(e) {
             e.preventDefault();
+<<<<<<< HEAD
             var event = $.Event('django:lookup-related');
+=======
+            const event = $.Event('django:lookup-related');
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             $(this).trigger(event);
             if (!event.isDefaultPrevented()) {
                 showRelatedObjectLookupPopup(this);
             }
         });
     });
+<<<<<<< HEAD
 
 })(django.jQuery);
+=======
+}
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

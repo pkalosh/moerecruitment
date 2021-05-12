@@ -1,0 +1,17 @@
+{% for qualification in qualifications %}
+<tr>
+  <td>{{qualification.applicant.first_name}}</td>
+  <td>{{qualification.institution}}</td>
+  <td>{{qualification.current_work_station}}</td>
+  <td>{{qualification.employment_number}}</td>
+  <td>{{qualification.current_position}}</td>
+  <td>{{qualification.job_group}}</td>
+  <td>{{qualification.date_of_current_appointment}}</td>
+  <td><a href="#" class="btn btn-sm btn-primary js-update-ps_serving"
+      data-url="{% url 'applicants:update_ps_serving' qualification.id %}"><span class="glyphicon glyphicon-edit"></span></a> <a
+      href="#" class="btn btn-sm btn-danger js-delete-ps_serving"
+      data-url="{% url 'applicants:delete_ps_serving' qualification.id %}"><span class="glyphicon glyphicon-trash"></span></a>
+  </td>
+
+</tr>
+{% endfor %}

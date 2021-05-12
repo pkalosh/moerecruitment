@@ -4,6 +4,13 @@
 
 @import url(fonts.css);
 
+<<<<<<< HEAD
+=======
+html, body {
+    height: 100%;
+}
+
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 body {
     margin: 0;
     padding: 0;
@@ -94,7 +101,11 @@ h5 {
     letter-spacing: 1px;
 }
 
+<<<<<<< HEAD
 ul li {
+=======
+ul > li {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     list-style-type: square;
     padding: 1px 0;
 }
@@ -124,6 +135,10 @@ form {
 
 fieldset {
     margin: 0;
+<<<<<<< HEAD
+=======
+    min-width: 0;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     padding: 0;
     border: none;
     border-top: 1px solid #eee;
@@ -141,6 +156,10 @@ code, pre {
     font-family: "Bitstream Vera Sans Mono", Monaco, "Courier New", Courier, monospace;
     color: #666;
     font-size: 12px;
+<<<<<<< HEAD
+=======
+    overflow-x: auto;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 }
 
 pre.literal-block {
@@ -171,6 +190,7 @@ hr {
     font-size: 11px;
 }
 
+<<<<<<< HEAD
 .tiny {
     font-size: 10px;
 }
@@ -179,14 +199,19 @@ p.tiny {
     margin-top: -2px;
 }
 
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 .mini {
     font-size: 10px;
 }
 
+<<<<<<< HEAD
 p.mini {
     margin-top: -3px;
 }
 
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 .help, p.help, form p.help, div.help, form div.help, div.help li {
     font-size: 11px;
     color: #999;
@@ -209,6 +234,7 @@ p img, h1 img, h2 img, h3 img, h4 img, td img {
     font-weight: normal;
 }
 
+<<<<<<< HEAD
 .float-right {
     float: right;
 }
@@ -217,10 +243,13 @@ p img, h1 img, h2 img, h3 img, h4 img, td img {
     float: left;
 }
 
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 .clear {
     clear: both;
 }
 
+<<<<<<< HEAD
 .align-left {
     text-align: left;
 }
@@ -235,6 +264,8 @@ p img, h1 img, h2 img, h3 img, h4 img, td img {
     background: #efefef;
 }
 
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 .nowrap {
     white-space: nowrap;
 }
@@ -284,11 +315,22 @@ tr.alt {
     background: #f6f6f6;
 }
 
+<<<<<<< HEAD
 .row1 {
     background: #fff;
 }
 
 .row2 {
+=======
+tr:nth-child(odd), .row-form-errors {
+    background: #fff;
+}
+
+tr:nth-child(even),
+tr:nth-child(even) .errorlist,
+tr:nth-child(odd) + .row-form-errors,
+tr:nth-child(odd) + .row-form-errors .errorlist {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     background: #f9f9f9;
 }
 
@@ -620,6 +662,7 @@ td ul.errorlist li {
     padding-left: 0;
 }
 
+<<<<<<< HEAD
 .errors input, .errors select, .errors textarea {
     border: 1px solid #ba2121;
 }
@@ -638,6 +681,13 @@ div.system-message p.system-message-title {
     background: #ffefef url(../img/icon-no.svg) 5px 5px no-repeat;
 }
 
+=======
+.errors input, .errors select, .errors textarea,
+td ul.errorlist + input, td ul.errorlist + select, td ul.errorlist + textarea {
+    border: 1px solid #ba2121;
+}
+
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 .description {
     font-size: 12px;
     padding: 5px 0 0 12px;
@@ -774,6 +824,26 @@ table#change-history tbody th {
     width: 100%;
     min-width: 980px;
     padding: 0;
+<<<<<<< HEAD
+=======
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#container > div {
+    flex-shrink: 0;
+}
+
+#container > .main {
+    display: flex;
+    flex: 1 0 auto;
+}
+
+.main > .content {
+    flex:  1 0;
+    max-width: 100%;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 }
 
 #content {

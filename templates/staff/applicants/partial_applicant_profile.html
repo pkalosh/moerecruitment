@@ -81,6 +81,7 @@
             {{applicant.applicant.personaldetail.marital_status}}
           </div>
         </div>
+<<<<<<< HEAD
         
         
         <div class="row">
@@ -91,6 +92,9 @@
             {{applicant.applicant.personaldetail.country.name}}
           </div>
         </div>
+=======
+
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         <div class="row">
           <div class="col-sm-4">
             County of Bith:
@@ -217,9 +221,15 @@
                         {% for app in applicant.applicant.academicqualification_set.all %}
                         <tr>
                           <td>{{app.academic_level}}</td>
+<<<<<<< HEAD
                           <td>{{app.course}}</td>
                           <td>{{app.institution}}</td>
                           <td>{{app.grade}}</td>
+=======
+                          <td>{{app.degree}}</td>
+                          <td>{{app.university}}</td>
+                          <td>{{app.honors}}</td>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                           <td>{{app.start_date}}</td>
                           <td>{{app.end_date}}</td>
                           <td>{{app.certificate_number}}</td>

@@ -1,4 +1,5 @@
 // Core javascript helper functions
+<<<<<<< HEAD
 
 // basic browser identification & version
 var isOpera = (navigator.userAgent.indexOf("Opera") >= 0) && parseFloat(navigator.appVersion);
@@ -14,6 +15,19 @@ function quickElement() {
     }
     var len = arguments.length;
     for (var i = 3; i < len; i += 2) {
+=======
+'use strict';
+
+// quickElement(tagType, parentReference [, textInChildNode, attribute, attributeValue ...]);
+function quickElement() {
+    const obj = document.createElement(arguments[0]);
+    if (arguments[2]) {
+        const textNode = document.createTextNode(arguments[2]);
+        obj.appendChild(textNode);
+    }
+    const len = arguments.length;
+    for (let i = 3; i < len; i += 2) {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         obj.setAttribute(arguments[i], arguments[i + 1]);
     }
     arguments[1].appendChild(obj);
@@ -22,7 +36,10 @@ function quickElement() {
 
 // "a" is reference to an object
 function removeChildren(a) {
+<<<<<<< HEAD
     'use strict';
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     while (a.hasChildNodes()) {
         a.removeChild(a.lastChild);
     }
@@ -33,6 +50,7 @@ function removeChildren(a) {
 // See https://www.quirksmode.org/js/findpos.html
 // ----------------------------------------------------------------------------
 function findPosX(obj) {
+<<<<<<< HEAD
     'use strict';
     var curleft = 0;
     if (obj.offsetParent) {
@@ -43,6 +61,13 @@ function findPosX(obj) {
         // IE offsetParent does not include the top-level
         if (isIE && obj.parentElement) {
             curleft += obj.offsetLeft - obj.scrollLeft;
+=======
+    let curleft = 0;
+    if (obj.offsetParent) {
+        while (obj.offsetParent) {
+            curleft += obj.offsetLeft - obj.scrollLeft;
+            obj = obj.offsetParent;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         }
     } else if (obj.x) {
         curleft += obj.x;
@@ -51,6 +76,7 @@ function findPosX(obj) {
 }
 
 function findPosY(obj) {
+<<<<<<< HEAD
     'use strict';
     var curtop = 0;
     if (obj.offsetParent) {
@@ -61,6 +87,13 @@ function findPosY(obj) {
         // IE offsetParent does not include the top-level
         if (isIE && obj.parentElement) {
             curtop += obj.offsetTop - obj.scrollTop;
+=======
+    let curtop = 0;
+    if (obj.offsetParent) {
+        while (obj.offsetParent) {
+            curtop += obj.offsetTop - obj.scrollTop;
+            obj = obj.offsetParent;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         }
     } else if (obj.y) {
         curtop += obj.y;
@@ -71,6 +104,7 @@ function findPosY(obj) {
 //-----------------------------------------------------------------------------
 // Date object extensions
 // ----------------------------------------------------------------------------
+<<<<<<< HEAD
 (function() {
     'use strict';
     Date.prototype.getTwelveHours = function() {
@@ -81,6 +115,11 @@ function findPosY(obj) {
         else {
             return hours <= 12 ? hours : hours - 12;
         }
+=======
+{
+    Date.prototype.getTwelveHours = function() {
+        return this.getHours() % 12 || 12;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     };
 
     Date.prototype.getTwoDigitMonth = function() {
@@ -107,6 +146,7 @@ function findPosY(obj) {
         return (this.getSeconds() < 10) ? '0' + this.getSeconds() : this.getSeconds();
     };
 
+<<<<<<< HEAD
     Date.prototype.getHourMinute = function() {
         return this.getTwoDigitHour() + ':' + this.getTwoDigitMinute();
     };
@@ -115,6 +155,8 @@ function findPosY(obj) {
         return this.getTwoDigitHour() + ':' + this.getTwoDigitMinute() + ':' + this.getTwoDigitSecond();
     };
 
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     Date.prototype.getFullMonthName = function() {
         return typeof window.CalendarNamespace === "undefined"
             ? this.getTwoDigitMonth()
@@ -122,7 +164,11 @@ function findPosY(obj) {
     };
 
     Date.prototype.strftime = function(format) {
+<<<<<<< HEAD
         var fields = {
+=======
+        const fields = {
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             B: this.getFullMonthName(),
             c: this.toString(),
             d: this.getTwoDigitDate(),
@@ -139,7 +185,11 @@ function findPosY(obj) {
             Y: '' + this.getFullYear(),
             '%': '%'
         };
+<<<<<<< HEAD
         var result = '', i = 0;
+=======
+        let result = '', i = 0;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         while (i < format.length) {
             if (format.charAt(i) === '%') {
                 result = result + fields[format.charAt(i + 1)];
@@ -156,6 +206,7 @@ function findPosY(obj) {
     // ----------------------------------------------------------------------------
     // String object extensions
     // ----------------------------------------------------------------------------
+<<<<<<< HEAD
     String.prototype.pad_left = function(pad_length, pad_string) {
         var new_string = this;
         for (var i = 0; new_string.length < pad_length; i++) {
@@ -169,6 +220,13 @@ function findPosY(obj) {
         var date = this.split(/[.\-/]/);
         var i = 0;
         var day, month, year;
+=======
+    String.prototype.strptime = function(format) {
+        const split_format = format.split(/[.\-/]/);
+        const date = this.split(/[.\-/]/);
+        let i = 0;
+        let day, month, year;
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         while (i < split_format.length) {
             switch (split_format[i]) {
             case "%d":
@@ -181,7 +239,18 @@ function findPosY(obj) {
                 year = date[i];
                 break;
             case "%y":
+<<<<<<< HEAD
                 year = date[i];
+=======
+                // A %y value in the range of [00, 68] is in the current
+                // century, while [69, 99] is in the previous century,
+                // according to the Open Group Specification.
+                if (parseInt(date[i], 10) >= 69) {
+                    year = date[i];
+                } else {
+                    year = (new Date(Date.UTC(date[i], 0))).getUTCFullYear() + 100;
+                }
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 break;
             }
             ++i;
@@ -191,6 +260,7 @@ function findPosY(obj) {
         // date extraction.
         return new Date(Date.UTC(year, month, day));
     };
+<<<<<<< HEAD
 
 })();
 // ----------------------------------------------------------------------------
@@ -209,4 +279,6 @@ function getStyle(oElm, strCssRule) {
         strValue = oElm.currentStyle[strCssRule];
     }
     return strValue;
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 }

@@ -31,7 +31,11 @@
   {% if employments %}
   <div class="row">
     <div class="col-md-12">
+<<<<<<< HEAD
       <button class="button btn btn-sm btn-primary js-create-employment" data-url="{% url 'add_employment' %}">Add
+=======
+      <button class="button btn btn-sm btn-primary js-create-employment" data-url="{% url 'applicants:add_employment' %}">Add
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         Another Employment History</button>
       <div class="table-responsive">
         <table class="table" id="employment-table">
@@ -55,9 +59,13 @@
     </div>
   </div>
   {% else %}
+<<<<<<< HEAD
   <p>Capture your employment records in the form below. To capture more than one record, click on the plus(+) sign at
     the
     bottom of the fields to create additionsl fields.</p>
+=======
+ 
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
   <p> If you have never been employed just key in N/A in all fields</p>
   <form role="form" action="." method="post" enctype="multipart/form-data">
 
@@ -72,7 +80,11 @@
       </div>
 
       <div class="col-md-1 col-sm-6 col-xs-6">
+<<<<<<< HEAD
         <a href="{% url 'academic_details' %}" class="btn btn-danger nextBtn btn-sm "
+=======
+        <a href="{% url 'applicants:academic_details' %}" class="btn btn-danger nextBtn btn-sm "
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
           style="margin-bottom: 10px">Previous</a>
       </div>
       {% if employments %}

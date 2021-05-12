@@ -257,6 +257,7 @@ form .form-row p.datetime {
     margin-left: inherit;
     margin-right: 2px;
 }
+<<<<<<< HEAD
 
 /* IE7 specific bug fixes */
 
@@ -267,3 +268,5 @@ div.colM {
 .submit-row input {
     float: left;
 }
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

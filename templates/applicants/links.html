@@ -1,3 +1,41 @@
+<<<<<<< HEAD
+=======
+<!-- Main Menu area start-->
+<div class="main-menu-area mg-tb-40" style="margin-top: -30px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <ul class="nav nav-tabs notika-menu-wrap menu-it-icon-pro">
+                    <li class="{% if request.resolver_match.url_name == 'applicants:profile' %}active{% endif %} "><a
+                            href="{% url 'applicants:profile' %}">Personal Details</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'applicants:ps_serving' %}active{% endif %} "><a
+                            href="{% url 'applicants:ps_serving' %}">Current Employment Sector</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'applicants:academic_details' %}active{% endif %} "><a
+                            href="{% url 'applicants:academic_details' %}">Academic Details</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'applicants:employment_history' %}active{% endif %} "><a
+                            href="{% url 'applicants:employment_history' %}">Employment Details</a>
+                    </li>
+
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'applicants:referees' %}active{% endif %} "><a
+                            href="{% url 'applicants:referees' %}">Referees</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'applicants:documents' %}active{% endif %} "><a
+                            href="{% url 'applicants:documents' %}">Statutory Documents</a>
+                    </li>
+
+                            <li class="{% if request.resolver_match.url_name == 'applicants:positions' %}active{% endif %} "><a
+                                    href="{% url 'applicants:positions' %}">Submit Application</a>
+                            </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 <div class="mobile-menu-area">
     <div class="container">
         <div class="row">
@@ -5,6 +43,7 @@
                 <div class="mobile-menu">
                     <nav id="dropdown">
                         <ul class="mobile-menu-nav">
+<<<<<<< HEAD
                             <li class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %} ">
                                 <a href="{% url 'profile' %}">Personal Details</a>
                             </li>
@@ -33,6 +72,34 @@
                             </li>
                             <li class="{% if request.resolver_match.url_name == 'documents' %}active{% endif %} "><a
                                     href="{% url 'documents' %}">Statutory Documents</a>
+=======
+                            <li class="{% if request.resolver_match.url_name == 'applicants:profile' %}active{% endif %} ">
+                                <a href="{% url 'applicants:profile' %}">Personal Details</a>
+                            </li>
+                            <li
+                                class="{% if request.resolver_match.url_name == 'applicants:academic_details' %}active{% endif %} ">
+                                <a href="{% url 'applicants:academic_details' %}">Current Employment Sector</a>
+                            </li>
+                            <li
+                                class="{% if request.resolver_match.url_name == 'applicants:academic_details' %}active{% endif %} ">
+                                <a href="{% url 'applicants:academic_details' %}">Academic Details</a>
+                            </li>
+                            <li
+                                class="{% if request.resolver_match.url_name == 'applicants:employment_history' %}active{% endif %} ">
+                                <a href="{% url 'applicants:employment_history' %}">Employment Details</a>
+                            </li>
+                            <li class="{% if request.resolver_match.url_name == 'applicants:referees' %}active{% endif %} "><a
+                                    href="{% url 'applicants:referees' %}">Referees</a>
+                            </li>
+                            <li class="{% if request.resolver_match.url_name == 'applicants:documents' %}active{% endif %} "><a
+                                    href="{% url 'applicants:documents' %}">Statutory Documents</a>
+                            </li>
+
+
+
+                            <li class="{% if request.resolver_match.url_name == 'applicants:positions' %}active{% endif %} "><a
+                                    href="{% url 'applicants:positions' %}">Submit Application</a>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                             </li>
                         </ul>
                     </nav>
@@ -42,6 +109,7 @@
     </div>
 </div>
 <!-- Mobile Menu end -->
+<<<<<<< HEAD
 <!-- Main Menu area start-->
 <div class="main-menu-area mg-tb-40" style="margin-top: -30px;">
     <div class="container">
@@ -79,3 +147,5 @@
         </div>
     </div>
 </div>
+=======
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

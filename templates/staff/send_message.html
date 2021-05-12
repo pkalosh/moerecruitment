@@ -26,6 +26,7 @@
   <form method="POST" action="{% url 'send_broadcast_message' %}" class="form" enctype="multipart/form-data">
     {% csrf_token %}
     <div class="row">
+<<<<<<< HEAD
       <div class="col-md-4">
         {% bootstrap_field form.recipient %}
       </div>
@@ -35,6 +36,21 @@
       <div class="col-md-4">
         {% bootstrap_form docform %}
       </div>
+=======
+
+      <div class="col-md-4">
+        {% bootstrap_field form.subject %}
+      </div>
+            <div class="col-md-4">
+        {% bootstrap_field form.recipient %}
+      </div>
+       <div class="col-md-4">
+        {% bootstrap_field form.cohort %}
+      </div>
+<!--       <div class="col-md-4">
+        {% bootstrap_form docform %}
+      </div> -->
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 
     </div>

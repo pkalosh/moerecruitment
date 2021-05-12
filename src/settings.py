@@ -10,18 +10,25 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/3.1/ref/settings/
 """
 import os
-from pathlib import Path
+#<<<<<<< HEAD
+#from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
 
+#BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
+
+# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
 
-ALLOWED_HOSTS = ['127.0.0.1','41.204.161.196','recruitment.education.go.ke','*']
+ALLOWED_HOSTS = ['127.0.0.1','41.204.161.196','recruitment.education.go.ke']
+
 
 SITE_ID =1
 # Application definition
@@ -45,11 +52,10 @@ INSTALLED_APPS = [
     'bootstrap4',
     'bootstrap3',
     'dal',
-    #'django_countries',
     'widget_tweaks',
     'django_bootstrap_dynamic_formsets',
     'django_summernote',
-    "post_office",
+    "mailer",
     'easyaudit',
 ]
 
@@ -130,29 +136,23 @@ STATIC_ROOT=os.path.join(BASE_DIR,'static_files')
 MEDIA_URL='/media/'
 MEDIA_ROOT=os.path.join(BASE_DIR,'media_files')
 
-ACCOUNT_SIGNUP_FORM_CLASS = 'users.forms.SignupForm'
+ACCOUNT_SIGNUP_FORM_CLASS = 'users.forms.RegisterForm'
 
 ACCOUNT_EMAIL_REQUIRED=True
-LOGIN_REDIRECT_URL='/check/'
+LOGIN_REDIRECT_URL='/accounts/check/'
+ACCOUNT_EMAIL_REQUIRED=True
 ACCOUNT_AUTHENTICATION_METHOD="email"
 
-ACCOUNT_CONFIRM_EMAIL_ON_GET =True
-#ACCOUNT_EMAIL_CONFIRMATION_ANONYMOUS_REDIRECT_URL=LOGIN_URL
-#ACCOUNT_EMAIL_CONFIRMATION_AUTHENTICATED_REDIRECT_URL='/'
-ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS=2
-#EMAIL_CONFIRMATION_SIGNUP = True
+ACCOUNT_CONFIRM_EMAIL_ON_GET =False
 ACCOUNT_LOGOUT_REDIRECT_URL='/'
 ACCOUNT_SIGNUP_PASSWORD_VERIFICATION=True
 ACCOUNT_UNIQUE_EMAIL=True
-#ACCOUNT_USERNAME_MIN_LENGTH=3
-ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_USERNAME_REQUIRED=False
-ACCOUNT_PASSWORD_MIN_LENGTH=4
+ACCOUNT_PASSWORD_MIN_LENGTH=8
 ACCOUNT_LOGOUT_ON_GET= True
-ACCOUNT_EMAIL_VERIFICATION ="none"
-ACCOUNT_USERNAME_REQUIRED = False
-#ACCOUNT_SIGNUP_FORM_CLASS = 'UserProfile.forms.SignupForm'
-#ACCOUNT_LOGOUT_ON_GET=True
+ACCOUNT_EMAIL_VERIFICATION ="mandatory"
+
+LOGOUT_REDIRECT_URL = '/'
 
 
 AUTHENTICATION_BACKENDS = (
@@ -164,6 +164,7 @@ AUTHENTICATION_BACKENDS = (
 
 SESSION_SERIALIZER = 'django.contrib.sessions.serializers.PickleSerializer'
 
+
 EMAIL_BACKEND = 'post_office.EmailBackend'
 EMAIL_HOST = 'smtp.google.com'
 EMAIL_PORT = 587 #TLS or 465 SSL
@@ -171,6 +172,10 @@ EMAIL_HOST_USER = 'recruitment@education.go.ke'
 EMAIL_HOST_PASSWORD = '@#RECRUITMOE'
 DEFAULT_FROM_EMAIL='recruitment@education.go.ke'
 EMAIL_USE_TLS = True #_USE_SSL
+
+SESSION_EXPIRE_SECONDS = 300
+SESSION_EXPIRE_AFTER_LAST_ACTIVITY = True
+
 
 SUMMERNOTE_THEME = 'bs4'
 SUMMERNOTE_CONFIG = {

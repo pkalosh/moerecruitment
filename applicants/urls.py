@@ -2,10 +2,22 @@ from django.urls import path
 from .views import *
 
 urlpatterns = [
+<<<<<<< HEAD
 	path('check/', check, name="check"),
     path('ajax/load-constituencies/', load_constituencies, name='ajax_load_constituencies'),
     path('profile/', personal_detail, name="profile"),
     path('ps_serving/', ps_serving, name="ps_serving"),
+=======
+
+    path('ajax/load-constituencies/', load_constituencies, name='ajax_load_constituencies'),
+    path('ajax/load-wards/', load_wards, name='ajax_load_wards'),
+    #apply
+    path('positions/', positions, name="positions"),
+   # path('declaration/', declaration, name="declaration"),
+
+    path('profile/', personal_detail, name="profile"),
+    path('current-employment-sector/', ps_serving, name="ps_serving"),
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     path('academic-details/', academic_details, name="academic_details"),
     path('update_academic/<int:pk>', update_academic, name='update_academic'),
     path('delete_academic/<int:pk>', delete_academic, name='delete_academic'),

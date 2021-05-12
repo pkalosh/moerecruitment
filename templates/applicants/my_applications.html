@@ -10,6 +10,10 @@
 <div class="row" style="padding-top: 40px;">
   <div class=" col-md-12 col-lg-12 ">
     <div class="bs-example">
+<<<<<<< HEAD
+=======
+      <h5>Submitted Application(s)</h5>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
       <div class="panel-group" id="accordion">
         {% for application in applications %}
         <div class="panel panel-default">
@@ -20,7 +24,11 @@
               <a data-toggle="collapse" data-parent="#accordion" class="accordion-toggle"
                 href="#app{{application.id}}">{{application.vacancy.position}}
               </a>
+<<<<<<< HEAD
               <!-- <a href="{% url 'cancel_application' application.id user.id %}" class="button btn btn-primary btn-sm" style="float: right;">Withdraw(Cancel) Application</a> -->
+=======
+              <a href="{% url 'applicants:cancel_application' application.id user.id %}" class="button  btn-info btn-sm" style="float: right;">Withdraw(Cancel) Application</a>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             </h4>
           </div>
           <div id="app{{application.id}}" class="panel-collapse collapse">

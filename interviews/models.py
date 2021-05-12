@@ -440,6 +440,10 @@ class InterviewsRemaining(models.Model):
 	applicant = models.ForeignKey(User, related_name="remaining_interviews_per_applicant",on_delete=models.CASCADE)
 	remaining = models.IntegerField(default=0)
 	vacancy = models.ForeignKey(Vacancy, on_delete=models.CASCADE, null=True,blank=True)
+<<<<<<< HEAD
+=======
+	date = models.DateTimeField(auto_now_add=True)
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 	def __str__(self):
 		return self.applicant.username
 
@@ -456,6 +460,10 @@ class InterviewsScore(models.Model):
 	leadership = models.IntegerField(default=0)
 	skill = models.IntegerField(default=0)
 	vacancy = models.ForeignKey(Vacancy, on_delete=models.CASCADE, null=True,blank=True)
+<<<<<<< HEAD
+=======
+	date = models.DateTimeField(auto_now_add=True)
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 	
 	def __str__(self):
 		return self.applicant.username

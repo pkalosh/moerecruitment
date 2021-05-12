@@ -5,9 +5,15 @@
   <td>{{employment.start_date}}</td>
   <td>{{employment.end_date}}</td>
   <td style="text-align: right"><a href="#" class="btn btn-sm btn-primary js-update-employment"
+<<<<<<< HEAD
       data-url="{% url 'update_employment' employment.id %}"><span class="glyphicon glyphicon-edit"></span></a> <a
       href="#" class="btn btn-sm btn-danger js-delete-employment"
       data-url="{% url 'delete_employment' employment.id %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+=======
+      data-url="{% url 'applicants:update_employment' employment.id %}"><span class="glyphicon glyphicon-edit"></span></a> <a
+      href="#" class="btn btn-sm btn-danger js-delete-employment"
+      data-url="{% url 'applicants:delete_employment' employment.id %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 </tr>
 {% endfor %}

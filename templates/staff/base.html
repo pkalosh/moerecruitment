@@ -92,7 +92,11 @@
     <header class="main-header">
 
       <!-- Logo -->
+<<<<<<< HEAD
       <a href="{% url 'check' %}" class="logo"><img src="{% static 'Coat_of_arms_of_Kenya.png' %}" style="width: 20%" />
+=======
+      <a href="{% url 'accounts:check' %}" class="logo"><img src="{% static 'Coat_of_arms_of_Kenya.png' %}" style="width: 20%" />
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
         <!-- mini logo for sidebar mini 50x50 pixels -->
                      <font color="white">M.O.E</font>
 
@@ -128,12 +132,20 @@
                   <div class="pull-left">
 
 
+<<<<<<< HEAD
                     <a href="/accounts/password/reset/"><i class="fa fa-unlock"></i> Change Password</a><br>
+=======
+                    <a href="/account/password_change/"><i class="fa fa-unlock"></i> Change Password</a><br>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
 
 
 
+<<<<<<< HEAD
                     <a href="{% url 'account_logout' %}" class="fa fa-sign-out"> Sign out</a><br>
+=======
+                    <a href="{% url 'logout' %}" class="fa fa-sign-out"> Sign out</a><br>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
                   </div>
                 </li>
@@ -159,7 +171,11 @@
           <li class="header">MAIN NAVIGATION</li>
 
           <li class="treeview">
+<<<<<<< HEAD
             <a href="{% url 'check' %}">
+=======
+            <a href="{% url 'accounts:check' %}">
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
               <i class="fa fa-pie-chart"></i>
               <span>DASHBOARD</span>
               <span class="pull-right-container">
@@ -235,7 +251,11 @@
 
           {% if user.is_staff %}
           {% if user.is_admin %}
+<<<<<<< HEAD
 <!--           <li class="treeview">
+=======
+          <li class="treeview">
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
             <a href="{% url 'broadcast_messages'  %}">
               <i class="fa fa-pie-chart"></i>
@@ -243,7 +263,11 @@
 
             </a>
 
+<<<<<<< HEAD
           </li> -->
+=======
+          </li>
+>>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 
           {% endif %}
           {% endif %}
