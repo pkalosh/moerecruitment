@@ -69,6 +69,7 @@ class EmployemntForm(forms.ModelForm):
             'start_date': forms.DateInput(attrs={'class':'start_date'}),
             'end_date': forms.DateInput(attrs={'class':'end_date'}),
             'duties': forms.Textarea(attrs={'rows':3, }),
+            'exit_reason': forms.Textarea(attrs={'rows':3, }),
         }
 
 class ProfessionalMembershipForm(forms.ModelForm):

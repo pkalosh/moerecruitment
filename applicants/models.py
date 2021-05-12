@@ -152,7 +152,7 @@ class Ward(models.Model):
 	def __str__(self):
 		return self.ward
 	class Meta:
-		verbose_name_plural='Wards'
+		verbose_name_plural='SubCounties'
 
 class Tribe(models.Model):
 	tribe=models.CharField(max_length=200)
@@ -172,8 +172,8 @@ class PersonalDetail(models.Model):
 	Nationality = models.CharField(max_length=300,null=True,blank=True)
 	tribe = models.ForeignKey(Tribe,on_delete=models.CASCADE, verbose_name="Ethnicity")
 	county = models.ForeignKey(County, verbose_name='Home County', on_delete=models.CASCADE)
-	constituency = models.ForeignKey(Constituency, verbose_name='SubCounty', on_delete=models.CASCADE)
-	ward = models.ForeignKey(Ward, verbose_name="Constituency",max_length=200, on_delete=models.CASCADE)
+	constituency = models.ForeignKey(Constituency, verbose_name='Constituency', on_delete=models.CASCADE)
+	ward = models.ForeignKey(Ward, verbose_name="SubCounty",max_length=200, on_delete=models.CASCADE)
 	mobile  = models.CharField(max_length=10, verbose_name="Mobile Number",validators=[RegexValidator(r'^\d{1,10}$'),RegexValidator(regex='^.{10}$' ,message='Format: 0718099959', code='nomatch')])
 	postal_address = models.CharField(max_length = 50, verbose_name='Current Postal Address') 
 	postal_code  = models.CharField(max_length = 7, verbose_name='Postal Code')
@@ -204,15 +204,9 @@ class AcademicQualification(models.Model):
 	academic_level = models.ForeignKey(AcademicLevel, on_delete=models.CASCADE)
 	vacancy = models.ForeignKey(Vacancy,null=True,blank=True, on_delete=models.CASCADE)
 	degree = models.ForeignKey(DegreeQualification, on_delete=models.CASCADE, null=True, blank=True, verbose_name='Award/Attainment')
-	speciality = models.ForeignKey(Specialization, on_delete=models.CASCADE,null=True,blank=True, verbose_name="Area of Specialization (e. g Econ, Maths, Sociology e.t.c)")
+	subject_1 = models.ForeignKey(Specialization, on_delete=models.CASCADE,null=True,blank=True, verbose_name="Specialization Subject 1")
+	subject_2 = models.ForeignKey(Specialization, on_delete=models.CASCADE,null=True,blank=True,related_name="subj", verbose_name="Specialization Subject 2")
 	honors = models.ForeignKey(ClassHonour, on_delete=models.CASCADE,null=True,blank=True, verbose_name="Honors(Optional)")
-	
-	course = models.CharField(max_length=500, verbose_name='Course')
-	institution = models.CharField(max_length=300,null=True,blank=True)
-	grade = models.CharField(max_length=300,null=True,blank=True)
-
-	start_date = models.DateField(verbose_name="Start Date")
-	end_date = models.DateField(verbose_name="End Date")
 	certificate_number = models.CharField(max_length=500, verbose_name="Certificate Serial Number")
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 
@@ -225,9 +219,9 @@ class ProfessionalQualification(models.Model):
 	institution = models.CharField(max_length=300,null=True,blank=True)
 	specialization = models.CharField(max_length=300, verbose_name="Specialization/Subject (e. g Counselling, Human Resource e.t.c)",null=True,blank=True)
 	grade = models.CharField(max_length=300)
-	certificate = models.FileField(upload_to="Professional Certificates",verbose_name="Certificate")
 	start_date = models.DateField(verbose_name="Start Date")
 	end_date = models.DateField(verbose_name="End Date")
+	certificate = models.FileField(upload_to="Professional Certificates",verbose_name="Certificate")
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 	def __str__(self):
 		return self.applicant.username
@@ -246,13 +240,13 @@ class ProfessionalMembership(models.Model):
 class Employemnt(models.Model):
     applicant = models.ForeignKey(User, on_delete=models.CASCADE)
     start_date = models.DateField(verbose_name="Start Date")
-    duties = models.CharField(max_length=500,verbose_name="Duties/Activities")
     end_date = models.DateField(verbose_name="End Date")
     job_title = models.CharField(max_length=200, verbose_name="Job Title")
     job_group = models.CharField(max_length=200, verbose_name="Job Group")
     gross_monthly_salary = models.CharField(max_length=200, null=True, blank=True,verbose_name="Gross Monthly Salary (Ksh)")
     company = models.CharField(max_length=200, verbose_name="Institution/ Organization")
-    exit_reason = models.CharField(max_length=300, verbose_name='Exit Reason')
+    duties = models.CharField(max_length=500,verbose_name="Duties/Activities")
+    exit_reason = models.CharField(max_length=500, verbose_name='Exit Reason')
     date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 
     def __str__(self):
