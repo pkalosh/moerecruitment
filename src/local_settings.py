@@ -12,4 +12,4 @@ DATABASES = {
 }
 
 SECRET_KEY = 'd6sc!2(77urzfm4e2hpny*vjkhrxu^sf^9vx&52fy)*b3zt*4%'
-DEBUG = True
+DEBUG = False
