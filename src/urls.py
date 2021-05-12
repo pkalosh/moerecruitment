@@ -19,19 +19,6 @@ from allauth.account import views as allauthviews
 from django.conf import settings
 from django.conf.urls.static import static
 from applicants.views import index
-<<<<<<< HEAD
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('accounts/', include('allauth.urls')),
-    path('', index),
-    path('', include('applicants.urls')),
-    path('', include('interviews.urls')),
-    path('', include('adminspanel.urls')),
-    path('summernote/', include('django_summernote.urls')),
-    
-] +static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
-=======
 from users.views import *
 from django.contrib.auth.views import LogoutView
 
@@ -49,4 +36,3 @@ urlpatterns = [
 ]
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

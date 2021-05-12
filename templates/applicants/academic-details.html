@@ -10,14 +10,6 @@
 <div class="row">
     <div class="col-md-12">
         <div class="form-element-list">
-<<<<<<< HEAD
-            <h5 style="color:seagreen">Step 2 of 8</h5>
-            <h3> Academic Qualifications</h3>
-            <p>Capture your academic qualifications starting from the highest(most recent)</p>
-            <p><strong style="color:red">Once you have captured all your qualifications, click on proceed to the next
-                    level button to
-                    proceed to the next stage</strong></p>
-=======
                         <h5 style="color:seagreen">Step 3 of 7</h5>
 
                        <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_membership' %}">Professional Bodies</a></button>
@@ -26,8 +18,6 @@
             <h3> Academic Qualifications</h3>
 
 
-
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
             <form role="form" action="." method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <div class="row">
@@ -44,18 +34,10 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12" style="text-align: right;">
-<<<<<<< HEAD
-                        <a href="{% url 'profile' %}" class="btn btn-info nextBtn btn-lg ">Previous</a>
-                        <button class="btn btn-success nextBtn btn-lg" type="submit" name="added" ">Save
-                            and
-                            add another qualification</button>
-                        <a href=" {% url 'employment_history' %}" class=" btn btn-info nextBtn btn-lg ">Proceed to the
-=======
                         <a href="{% url 'applicants:ps_serving' %}" class="btn btn-info nextBtn btn-lg ">Previous</a>
                         <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save and add another qualification
 </button>
                         <a href=" {% url 'applicants:professional_membership' %}" class=" btn btn-info nextBtn btn-lg ">Proceed to the
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                             next level</a>
                     </div>
                 </div>
@@ -63,12 +45,6 @@
             <hr />
             <div class=" row">
                 <div class="col-md-12 table-responsive">
-<<<<<<< HEAD
-                    <!-- <a href="#" class="js-create-academic" data-url="{% url 'add_academic' %}"><span
-                            class="btn btn-primary btn-sm">Add
-                            Another Employment History</span></a> -->
-=======
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                     <table class="table" id="academic-table">
                         <thead>
                             <tr>
@@ -105,8 +81,6 @@
 {% endblock %}
 {% block js_script %}
 <script src="{% static 'academic.js' %}"></script>
-
-<<<<<<< HEAD
 <script>
     $("#id_county").change(function () {
         var url = $("#personForm").attr("data-constituencies-url");  // get the url of the `load_cities` view
@@ -124,9 +98,7 @@
 
     });
 </script>
-=======
 
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 <script type="text/javascript">
     $(document).ready(function () {
         $('.datepicker').datepicker({

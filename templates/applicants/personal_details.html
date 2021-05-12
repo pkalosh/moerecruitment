@@ -10,17 +10,10 @@
 <div class="row">
     <div class="col-md-12">
         <div class="form-element-list">
-<<<<<<< HEAD
-            <h5 style="color:seagreen">Step 1 of 8</h5>
-            <h3>Personal Details</h3>
-            <form role="form" action="." method="post" enctype="multipart/form-data" id="personForm"
-                data-constituencies-url="{% url 'ajax_load_constituencies' %}">
-=======
             <h5 style="color:seagreen">Step 1 of 7</h5>
             <h3>Personal Details</h3>
             <form role="form" action="." method="post" enctype="multipart/form-data" id="personForm"
                 data-constituencies-url="{% url 'applicants:ajax_load_constituencies' %}" data-ward-url="{% url 'applicants:ajax_load_wards' %}">
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
                 {% csrf_token %}
                 <div class="row">
                     <div class="col-md-6">
@@ -84,8 +77,6 @@
         });
 
     });
-<<<<<<< HEAD
-=======
     $("#id_county").change(function () {
         var url = $("#personForm").attr("data-ward-url");  // get the url of the `load_cities` view
         var countyId = $(this).val();  // get the selected country ID from the HTML input
@@ -102,6 +93,5 @@
 
     });
 
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 </script>
 {% endblock %}

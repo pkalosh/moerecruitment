@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-from django.shortcuts import render
-
-# Create your views here.
-=======
 
 from django.shortcuts import render, get_object_or_404
 from django.contrib import messages
@@ -163,5 +158,3 @@ class RegisterView(SuccessMessageMixin,CreateView):
 	template_name = 'account/signup.html'
 	success_url = '/users/login/'
 	success_message = "You have successfully Registered on M.O.E Recruitment Portal. Kindly check your email for email confirmation"
-
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

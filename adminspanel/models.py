@@ -81,11 +81,8 @@ class Broadcast(models.Model):
     message = models.TextField()
     timestamp = models.DateTimeField(auto_now_add=True)
     recipient = models.CharField(max_length=200, choices=RECIPIENT)
-<<<<<<< HEAD
-    cohort = models.ForeignKey(Vacancy, on_delete=models.CASCADE, null=True, blank=True)
-=======
+
     cohort = models.ForeignKey(Vacancy, on_delete=models.CASCADE, verbose_name="Vacancy", null=True, blank=True)
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
     class Meta:
         ordering = ('-timestamp',)
     def __str__(self):

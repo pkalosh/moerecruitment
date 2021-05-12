@@ -1,14 +1,4 @@
-<<<<<<< HEAD
-{% load account %}{% user_display user as user_display %}{% load i18n %}{% autoescape off %}{% blocktrans with site_name=current_site.name site_domain=current_site.domain %}Hello from {{ site_name }}!
 
-You're receiving this e-mail because user {{ user_display }} has given yours as an e-mail address to connect their account.
-
-To confirm this is correct, go to {{ activate_url }}
-{% endblocktrans %}
-{% blocktrans with site_name=current_site.name site_domain=current_site.domain %}Thank you from {{ site_name }}!
-{{ site_domain }}{% endblocktrans %}
-{% endautoescape %}
-=======
 {% extends "account/base.html" %}
 
 {% load i18n %}
@@ -40,4 +30,3 @@ To confirm this is correct, go to {{ activate_url }}
 {% endif %}
 
 {% endblock %}
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a

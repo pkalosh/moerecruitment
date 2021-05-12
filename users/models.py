@@ -1,10 +1,4 @@
-<<<<<<< HEAD
-from django.db import models
-from django.db import models
-from src.validators import validate_file_extension
-import uuid
 
-=======
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
@@ -16,15 +10,10 @@ from datetime import datetime, timedelta
 from django.urls import reverse
 from src.utils import  random_string_generator,unique_key_generator
 DEFAUL_ACTIVATION_DAYS = getattr(settings, 'DEFAUL_ACTIVATION_DAYS', 7)
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 # Create your models here.
 
 from django.contrib.auth.models import ( AbstractBaseUser, BaseUserManager,
 PermissionsMixin )
-<<<<<<< HEAD
-from django.contrib.auth.models import Group
-
-=======
 from django.db.models.signals import pre_save, post_save
 
 from django.core.mail import send_mail
@@ -35,8 +24,6 @@ from src.validators import validate_image_extension
 from django.contrib.auth.models import Group
 
 
-
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
 INDETIFICATION=[
     ('ID',"ID"),
     ('PASSPORT',"PASSPORT")]
@@ -95,9 +82,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_screening_officer = models.BooleanField(default=False)
     is_shortlisting_officer = models.BooleanField(default=False)
     is_interviewer = models.BooleanField(default=False)
-<<<<<<< HEAD
-    objects = CustomUserManager()
-=======
     objects = CustomUserManager()
 
 
@@ -214,4 +198,3 @@ def post_save_user_create_receiver(sender, instance, created, *args, **kwargs):
         obj = EmailActivation.objects.create(user=instance, email=instance.email)
         obj.send_activation()
 post_save.connect(post_save_user_create_receiver, sender=User)
->>>>>>> a9ebe480f45537042441546e64827d894eb9fa0a
