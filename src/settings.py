@@ -160,14 +160,6 @@ SESSION_SERIALIZER = 'django.contrib.sessions.serializers.PickleSerializer'
 SESSION_EXPIRE_SECONDS = 300
 SESSION_EXPIRE_AFTER_LAST_ACTIVITY = True
 
-EMAIL_BACKEND = 'mailer.backend.DbBackend'
-EMAIL_HOST = 'smtp.google.com'
-EMAIL_PORT = 587 #TLS or 465 SSL
-EMAIL_HOST_USER = 'recruitment@education.go.ke'
-EMAIL_HOST_PASSWORD = 'Welcome2021!'
-DEFAULT_FROM_EMAIL='recruitment@education.go.ke'
-EMAIL_USE_TLS = True #_USE_SSL
-
 SUMMERNOTE_THEME = 'bs4'
 SUMMERNOTE_CONFIG = {
     'iframe': True,
