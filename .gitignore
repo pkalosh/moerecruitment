@@ -1,0 +1,5 @@
+static_files/
+logs/
+local_settings.py
+*.pyc
+media_files/

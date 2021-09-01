@@ -19,7 +19,7 @@ import random
 import string
 from django.contrib.auth import get_user_model
 User = get_user_model()
-from .forms import RejectForm, PendingForm,BroadcastForm,DocumentForm
+from .forms import RejectForm, PendingForm,BroadcastForm,DocumentForm,RejectForm,PendingForm
 import datetime
 today = datetime.datetime.today()
 from .models import *
@@ -244,11 +244,11 @@ def conduct_shortlisting(request, slug,id):
 	groups = list(group)
 	context_dict['vacancy']= vacancy
 
-	ids=[]
-	screened = ShortlistingTracking.objects.filter(shortlisted_by=user,vacancy=vacancy)
-	for screen in screened:
-		ids.append(screen.applicant.id)
-	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,screened_recommended=True,shortlisted=False).exclude(applicant__id__in=ids).order_by('applicant__email')
+	# ids=[]
+	# screened = ShortlistingTracking.objects.filter(shortlisted_by=user,vacancy=vacancy)
+	# for screen in screened:
+	# 	ids.append(screen.applicant.id)
+	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,applicant__personaldetail__county__county__in=groups,shortlisted=False).exclude(shortlisted=True).order_by('applicant__email')
 	context_dict['applicants']=applicants
 	return render(request,'staff/shortlists/short_list.html',context_dict)
 from dateutil.relativedelta import *
@@ -259,6 +259,8 @@ def do_shortlisting(request, slug,id):
 	if not user.is_staff:
 		raise Http404
 	context_dict ={}
+	group = user.groups.all()
+	groups = list(group)
 	form = RejectForm()
 	form2 = PendingForm()
 
@@ -266,17 +268,17 @@ def do_shortlisting(request, slug,id):
 	context_dict['form2'] =form2
 	vacancy = Vacancy.objects.get(slug=slug,id=id)
 	context_dict['vacancy']= vacancy
-	ids = []
-	screened = ScreeningTracking.objects.filter(shortlisted_by=user,vacancy=vacancy)
+	# ids = []
+	# screened = ScreeningTracking.objects.filter(shortlisted_by=user,vacancy=vacancy)
 	
-	for screen in screened:
-		ids.append(screen.applicant.id)
+	# for screen in screened:
+	# 	ids.append(screen.applicant.id)
 	if request.method == "POST" and "searchdata" in request.POST:
 		serial= request.POST['serial']
 		# users = User.objects.filter(is_applicant=True).filter()
 		# return render(request,'staff/all_applicants.html',{'users':users})
-		applicants = ApplicationTrack.objects.filter(vacancy=vacancy,screened_recommended=False,
-		rejected=False,pending=False).filter(Q(applicant__email__icontains=serial)|Q(applicant__first_name__icontains=serial)| Q(applicant__last_name__icontains=serial)).exclude(applicant__id__in=ids).order_by('date_submitted')
+		applicants = ApplicationTrack.objects.filter(vacancy=vacancy,
+		rejected=False,pending=False,applicant__personaldetail__county__county__in=groups).filter(Q(applicant__email__icontains=serial)|Q(applicant__first_name__icontains=serial)| Q(applicant__last_name__icontains=serial)).order_by('date_submitted')
 		# context_dict['applicants']= applicants
 		paginator =Paginator(applicants,80)
 		page =request.GET.get('page')
@@ -294,46 +296,45 @@ def do_shortlisting(request, slug,id):
 		
 		return render(request,'staff/shortlists/do_short_list.html',context_dict)
 	elif request.method == "POST" and "all" in request.POST:
-		selected_applicants_list = request.POST.getlist('selected_applicants')
-		for app in selected_applicants_list:
-			applicant2 = User.objects.get(id=app)
-			if ScreeningTracking.objects.filter(applicant=applicant2,shortlisted_by=user,vacancy=vacancy).exists():
-				pass
-			else:
-				ScreeningTracking.objects.create(applicant =applicant2,shortlisted=False,rejected=True,pending=False,
-					shortlisted_by=request.user, vacancy=vacancy)
-				if ScreeningRemaining.objects.filter(applicant=applicant2, vacancy=vacancy).exists():
-					app=ScreeningRemaining.objects.filter(applicant=applicant2, vacancy=vacancy).first()
-					app.remaining += 1
-					app.save()
-				else:
-					app=ScreeningRemaining.objects.create(applicant=applicant2,remaining=1,vacancy=vacancy)
-				acc=ApplicationTrack.objects.get(applicant=applicant2, vacancy=vacancy)
+		# selected_applicants_list = request.POST.getlist('selected_applicants')
+		# for app in selected_applicants_list:
+		# 	applicant2 = User.objects.get(id=app)
+		# 	if ScreeningTracking.objects.filter(applicant=applicant2,shortlisted_by=user,vacancy=vacancy).exists():
+		# 		pass
+		# 	else:
+		# 		ScreeningTracking.objects.create(applicant =applicant2,shortlisted=False,rejected=True,pending=False,
+		# 			shortlisted_by=request.user, vacancy=vacancy)
+		# 		if ScreeningRemaining.objects.filter(applicant=applicant2, vacancy=vacancy).exists():
+		# 			app=ScreeningRemaining.objects.filter(applicant=applicant2, vacancy=vacancy).first()
+		# 			app.remaining += 1
+		# 			app.save()
+		# 		else:
+		# 			app=ScreeningRemaining.objects.create(applicant=applicant2,remaining=1,vacancy=vacancy)
+		# 		acc=ApplicationTrack.objects.get(applicant=applicant2, vacancy=vacancy)
 
-				apps=ScreeningRemaining.objects.get(applicant=applicant2,vacancy=vacancy)
-				if apps.remaining == vacancy.screening_panelists:
-					total_shortlist_panelists = ScreeningTracking.objects.filter(applicant=applicant2, vacancy=vacancy, shortlisted=True).count()
-					# total_pending_panelists = ScreeningTracking.objects.filter(applicant=applicant, vacancy=vacancy, shortlisted=True).count()
-					total_reject_panelists = ScreeningTracking.objects.filter(applicant=applicant2, vacancy=vacancy, rejected=True).count()
-					if total_shortlist_panelists >= vacancy.to_shortlist:
-						acc.screened_recommended = True
-						acc.rejected = False
-						acc.pending = False
-					# elif total_pending_panelists == vacancy.to_pend:
-					# 	acc.pending = True
-					# 	acc.screened_recommended = False
-					# 	acc.rejected = False
-					elif total_reject_panelists >= vacancy.to_reject:
-						acc.rejected = True
-						acc.pending = False
-						acc.screened_recommended = False
-					acc.save()
+		# 		apps=ScreeningRemaining.objects.get(applicant=applicant2,vacancy=vacancy)
+		# 		if apps.remaining == vacancy.screening_panelists:
+		# 			total_shortlist_panelists = ScreeningTracking.objects.filter(applicant=applicant2, vacancy=vacancy, shortlisted=True).count()
+		# 			# total_pending_panelists = ScreeningTracking.objects.filter(applicant=applicant, vacancy=vacancy, shortlisted=True).count()
+		# 			total_reject_panelists = ScreeningTracking.objects.filter(applicant=applicant2, vacancy=vacancy, rejected=True).count()
+		# 			if total_shortlist_panelists >= vacancy.to_shortlist:
+		# 				acc.screened_recommended = True
+		# 				acc.rejected = False
+		# 				acc.pending = False
+		# 			# elif total_pending_panelists == vacancy.to_pend:
+		# 			# 	acc.pending = True
+		# 			# 	acc.screened_recommended = False
+		# 			# 	acc.rejected = False
+		# 			elif total_reject_panelists >= vacancy.to_reject:
+		# 				acc.rejected = True
+		# 				acc.pending = False
+		# 				acc.screened_recommended = False
+		# 			acc.save()
 		messages.add_message(request, messages.SUCCESS, 'Submitted succssfully')
 		url = reverse('do_shortlist', kwargs={'slug': slug,'id':id})
 		return HttpResponseRedirect(url)
 	else:
-		applicants = ApplicationTrack.objects.filter(vacancy=vacancy,screened_recommended=False,
-			rejected=False,pending=False).exclude(applicant__id__in=ids).order_by('date_submitted')
+		applicants = ApplicationTrack.objects.filter(vacancy=vacancy,applicant__personaldetail__county__county__in=groups,rejected=False,pending=False).exclude(applicant__id__in=ids).order_by('date_submitted')
 		# context_dict['applicants']= applicants
 		paginator =Paginator(applicants,80)
 		page =request.GET.get('page')
@@ -363,57 +364,144 @@ def shortlist_applicant(request, slug,pk, id):
 	context_dict['vacancy']= vacancy
 	
 	applicant = User.objects.get(id=id)
+	b = ApplicationTrack.objects.filter(applicant=applicant,vacancy=vacancy).first()
+
+	form = RejectForm(instance=b)
+	form2 = PendingForm(instance=b)
+	context_dict['form'] =form
+	context_dict['form2'] =form2
 	context_dict['applicant'] =applicant
 	if ShortlistingTracking.objects.filter(shortlisted_by=request.user,applicant=applicant,vacancy=vacancy).exists():
 			url = reverse('shortlist', kwargs={'slug': slug,'id':pk})
 			messages.add_message(request, messages.INFO, 'You have evaluated this candidate for this job')
 			return HttpResponseRedirect(url)
-	b = ApplicationTrack.objects.filter(applicant=applicant,vacancy=vacancy,screened_recommended=True).first()
-	if request.method == "POST":
-		qualification = request.POST['qualification']
-		experience = request.POST['experience']
-		professional = request.POST['professional']
-		ict = request.POST['ict']
-		communication = request.POST['communication']
-		statutory = request.POST['statutory']
-		general_comment = request.POST['general_comment']
-		total = int(qualification) + int(experience) + int(professional) + int(ict) + int(communication) + int(statutory)
+	b = ApplicationTrack.objects.filter(applicant=applicant,vacancy=vacancy).first()
+	if request.method == "POST" and "btn1" in request.POST:
+		form = RejectForm(request.POST, instance=b)
+		if form.is_valid():
+			f =form.save(commit=False)
+			f.shortlisted_by =request.user
+			f.date_shortlisted = today
+			f.rejected = True
+			f.shortlisted = False 
+			f.pending = False
+			f.save()
+			ApplicationTrack.objects.filter(applicant__id =id).update(shortlisted=False,rejected=True,pending=False,date_shortlisted=today,
+			shortlisted_by=request.user)
+
+		messages.add_message(request, messages.INFO, 'Submitted succssfully')
+		url = reverse('shortlist', kwargs={'slug': slug,'id':pk})
+		return HttpResponseRedirect(url)
+
+	elif request.method == "POST" and "btn2" in request.POST:
+		form2 = PendingForm(request.POST, instance=b)
+
+		if form2.is_valid():
+			f =form2.save(commit=False)
+			f.shortlisted_by =request.user
+			f.date_shortlisted = today
+			f.pending = True
+			f.rejected = False
+			f.shortlisted = False 
+			f.save()
+			ApplicationTrack.objects.filter(applicant__id =id).update(shortlisted=False,rejected=False,pending=True,date_shortlisted=today,
+			shortlisted_by=request.user)
+
+		messages.add_message(request, messages.INFO, 'Submitted succssfully')
+		url = reverse('shortlist', kwargs={'slug': slug,'id':pk})
+		return HttpResponseRedirect(url)
+	# elif request.method == "POST" and "verifyrecommend" in request.POST:
+	# 	docs = request.POST.getlist('docs')
+	# 	comment= request.POST['verycomment']
+	# 	for doc in docs:
+	# 		DocumentVerified.objects.create(document=doc,applicant=applicant,verified_by=request.user)
+	# 	docss =DocumentVerified.objects.filter(applicant=applicant).count()
+	# 	acc=ApplicationTrack.objects.get(pdtp=applicant, cohort=cohort)
+	# 	acc.verified =True
+	# 	acc.verified_by = request.user
+	# 	acc.verification_comment =comment
+	# 	acc.verification =docss
+	# 	acc.save()
+	# 	messages.add_message(request, messages.INFO, 'Submitted succssfully')
+	# 	url = reverse('verify', kwargs={'slug': slug})
+	# 	return HttpResponseRedirect(url)
+	# elif request.method == "POST" and "verifyreject" in request.POST:
+	# 	docs = request.POST.getlist('docs')
+	# 	comment= request.POST['verycomment']
+	# 	for doc in docs:
+	# 		DocumentVerified.objects.create(document=doc,applicant=applicant,verified_by=request.user)
+	# 	docss =DocumentVerified.objects.filter(applicant=applicant).count()
+	# 	acc=ApplicationTrack.objects.get(pdtp=applicant)
+	# 	acc.notrecommended =True
+	# 	acc.verified_by = request.user
+	# 	acc.verification_comment =comment
+	# 	acc.verification =docss
+	# 	acc.save()
+	# 	messages.add_message(request, messages.INFO, 'Submitted succssfully')
+	# 	url = reverse('verify', kwargs={'slug': slug})
+	# 	return HttpResponseRedirect(url)
+	elif request.method == "POST" and "confirm" in request.POST:
+		vacancy = Vacancy.objects.get(slug=slug,id=pk)
+		context_dict={}
+		group = user.groups.first()
+		applicant = User.objects.get(id=id)
+		context_dict['applicant'] =applicant
+		ApplicationTrack.objects.filter(applicant__id =id).update(shortlisted=True,rejected=False,pending=False,date_shortlisted=today,
+			shortlisted_by=request.user)
+		messages.add_message(request, messages.SUCCESS, 'Candidates shortlisted succssfully')
+		url = reverse('shortlist', kwargs={'slug': slug,'id':pk})
+		return HttpResponseRedirect(url)
+	else:
+		return render(request,'staff/shortlists/app_short_list.html',context_dict)
+
+
+
+
+
+
+	# if request.method == "POST":
+	# 	# qualification = request.POST['qualification']
+	# 	# experience = request.POST['experience']
+	# 	# professional = request.POST['professional']
+	# 	# ict = request.POST['ict']
+	# 	# communication = request.POST['communication']
+	# 	# statutory = request.POST['statutory']
+	# 	#general_comment = request.POST['general_comment']
+	# 	#total = int(qualification) + int(experience) + int(professional) + int(ict) + int(communication) + int(statutory)
 		
 
 
 
 
-		if ShortlistingRemaining.objects.filter(applicant=applicant, vacancy=vacancy).exists():
-			app=ShortlistingRemaining.objects.filter(applicant=applicant, vacancy=vacancy).first()
-			app.remaining += 1
-			app.save()
-		else:
-			app=ShortlistingRemaining.objects.create(applicant=applicant,remaining=1,vacancy=vacancy)
-		acc=ApplicationTrack.objects.get(applicant=applicant, vacancy=vacancy,screened_recommended=True)
-		acc.qualification_shortlist +=int(qualification)
-		acc.qualification_shortlist_divider +=1
-		acc.experience_shortlist +=int(experience)
-		acc.experience_shortlist_divider +=1
-		acc.professional_shortlist +=int(professional)
-		acc.professional_shortlist_divider +=1
-		acc.ict_shortlist +=int(ict)
-		acc.ict_shortlist_divider +=1
-		acc.communication_shortlist +=int(communication)
-		acc.statutory_shortlist +=int(statutory)
-		acc.communication_shortlist_divider +=1
-		acc.statutory_shortlist_divider +=1
-		if app.remaining == vacancy.short_listing_panelists:
-			acc.shortlistingcompleted = True
-		acc.save()
-		ShortlistingEvaluation.objects.create(applicant=applicant,shortlisted_by=user,vacancy=vacancy,
-			qualification=qualification,experience=experience,professional=professional,
-			ict=ict,communication=communication,statutory=statutory,general_comment=general_comment, total=total)
-		ShortlistingTracking.objects.create(applicant=applicant, shortlisted_by=user,vacancy=vacancy)
-		url = reverse('shortlist', kwargs={'slug': slug,'id':pk})
-		messages.add_message(request, messages.SUCCESS, 'Evaluation submitted successfully')
-		return HttpResponseRedirect(url)
-	else:
-		return render(request,'staff/shortlists/app_short_list.html',context_dict)
+	# 	if ShortlistingRemaining.objects.filter(applicant=applicant, vacancy=vacancy).exists():
+	# 		app=ShortlistingRemaining.objects.filter(applicant=applicant, vacancy=vacancy).first()
+	# 		app.remaining += 1
+	# 		app.save()
+	# 	else:
+	# 		app=ShortlistingRemaining.objects.create(applicant=applicant,remaining=1,vacancy=vacancy)
+	# 	acc=ApplicationTrack.objects.get(applicant=applicant, vacancy=vacancy)
+	# 	# acc.qualification_shortlist +=int(qualification)
+	# 	# acc.qualification_shortlist_divider +=1
+	# 	# acc.experience_shortlist +=int(experience)
+	# 	# acc.experience_shortlist_divider +=1
+	# 	# acc.professional_shortlist +=int(professional)
+	# 	# acc.professional_shortlist_divider +=1
+	# 	# acc.ict_shortlist +=int(ict)
+	# 	# acc.ict_shortlist_divider +=1
+	# 	# acc.communication_shortlist +=int(communication)
+	# 	# acc.statutory_shortlist +=int(statutory)
+	# 	# acc.communication_shortlist_divider +=1
+	# 	# acc.statutory_shortlist_divider +=1
+	# 	if app.remaining == vacancy.short_listing_panelists:
+	# 		acc.shortlistingcompleted = True
+	# 	acc.save()
+	# 	ShortlistingEvaluation.objects.create(applicant=applicant,shortlisted_by=user,vacancy=vacancy)
+	# 	ShortlistingTracking.objects.create(applicant=applicant, shortlisted_by=user,vacancy=vacancy)
+	# 	url = reverse('shortlist', kwargs={'slug': slug,'id':pk})
+	# 	messages.add_message(request, messages.SUCCESS, 'Evaluation submitted successfully')
+	# 	return HttpResponseRedirect(url)
+	# else:
+	# 	return render(request,'staff/shortlists/app_short_list.html',context_dict)
 
 
 
@@ -430,14 +518,14 @@ def applicantshortlist(request, slug, pk, id):
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
 	# b = ScreeningTracking.objects.filter(applicant=applicant,vacancy=vacancy).first()
-	try:
-		apps=ScreeningRemaining.objects.get(applicant=applicant,vacancy=vacancy)
-		if apps.remaining ==vacancy.screening_panelists:
-			messages.add_message(request, messages.WARNING, 'Applicant has been evaluated by the maximum number of panelists allowed')
-			url = reverse('do_shortlist', kwargs={'slug': slug,'id':pk})
-			return HttpResponseRedirect(url)
-	except:
-		pass
+	# try:
+	# 	apps=ScreeningRemaining.objects.get(applicant=applicant,vacancy=vacancy)
+	# 	if apps.remaining ==vacancy.screening_panelists:
+	# 		messages.add_message(request, messages.WARNING, 'Applicant has been evaluated by the maximum number of panelists allowed')
+	# 		url = reverse('do_shortlist', kwargs={'slug': slug,'id':pk})
+	# 		return HttpResponseRedirect(url)
+	# except:
+	# 	pass
 	form = RejectForm()
 	form2 = PendingForm()
 

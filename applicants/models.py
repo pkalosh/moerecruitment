@@ -370,7 +370,12 @@ class ApplicationTrack(models.Model):
 	shortlisted_by = models.ForeignKey(User,null=True,blank=True, related_name ="pdtp_shortlisted_by", on_delete=models.CASCADE)
 	date_shortlisted = models.DateTimeField(null=True,blank=True)
 	rejected = models.BooleanField(default=False)
+	reason = models.CharField(max_length=200, null=True,blank=True, verbose_name="Give Reason(Max 200 Char)")
+
 	pending = models.BooleanField(default=False)
+
+	reason_pending = models.CharField(max_length=200, null=True,blank=True, verbose_name="Give Reason(Max 200 Char)")
+
 	solved = models.BooleanField(default=False)
 	#Interview Fields
 	interviewed = models.BooleanField(default=False)

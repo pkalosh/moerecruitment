@@ -10,18 +10,102 @@
 {% block content %}
 
 <div class="row">
-  <div class="col-md-3">
+  <div class="col-md-4">
     <a class="button btn btn-sm btn-primary" href="#" onclick="history.go(-1)">Go Back</a>
+    {%  if user.is_staff %}
+       <a class="button btn btn-sm btn-success" href="#" data-toggle="modal"
+      data-target="#confirm{{applicant.id}}">Shortlist</a>
+    <a class="button btn btn-sm btn-danger" href="#" data-toggle="modal"
+      data-target="#myModal{{applicant.id}}">Reject</a>
 
+    <a class="button btn btn-sm btn-warning" href="#" data-toggle="modal"
+      data-target="#pending{{applicant.id}}">Pending</a>
+    {% endif %}
+    <div id="myModal{{applicant.id}}" class="modal fade" role="dialog">
+      <div class="modal-dialog">
 
+        <!-- Modal content-->
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+            <h4 class="modal-title">Reason for not Shortlisting</h4>
+          </div>
+          <div class="modal-body">
+            <form method="post" action=".">
+              {% csrf_token %}
+                            {% bootstrap_form form %}
+          </div>
+          <div class="modal-footer">
+            <button type="submit" name="btn1" value="btn1" class="btn btn-success">Submit</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="confirm{{applicant.id}}" class="modal fade" role="dialog">
+      <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Shortlisting of Applicants</h4>
+            <h4 class="modal-title"></h4>
+          </div>
+          <div class="modal-body">
+            <form method="post" action=".">
+              {% csrf_token %}
+                            <input type="hidden" name="confirm" value="confirm">
+
+              <span>Click <strong>" Confirm Button" </strong> To shortlist the candidate or click cancel to terminate the process</span>
+              
+          </div>
+          <div class="modal-footer">
+            <button type="submit" name="confirm" value="confirm" class="btn btn-success">Confirm</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+          </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="pending{{applicant.id}}" class="modal fade" role="dialog">
+      <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+            <h4 class="modal-title">Reason for not Pending</h4>
+          </div>
+          <div class="modal-body">
+            <form method="post" action=".">
+              {% csrf_token %}
+                            {% bootstrap_form form2 %}
+
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" name="btn2" value="btn2" class="btn btn-success">Submit</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
   </div>
-  <div class="col-md-9">
+
+  <div class="col-md-8">
 
     <ul class="nav nav-tabs">
       <li class="active"><a data-toggle="tab" href="#home">Profile</a></li>
       <li><a data-toggle="tab" href="#menu1">Academic </a></li>
       <li><a data-toggle="tab" href="#menu2">Work History</a></li>
-      <li><a data-toggle="tab" href="#menu5">Professional Bodies</a></li>
       <li><a data-toggle="tab" href="#menu4">Professional Qualifications</a></li>
       <li><a data-toggle="tab" href="#menu6">Referees</a></li>
       <li><a data-toggle="tab" href="#menu7">Documents</a></li>
@@ -30,31 +114,13 @@
   </div>
 </div>
 <div class="row">
-  <div class="col-md-3 col-lg-3 ">
-    {%  if user.is_shortlisting_officer %}
-    <h3>Shortlisting Evaluation </h3>
-    <form accept="" method="POST">
-      {% csrf_token %}
-      <label for="qualification">Relevant Qualifications(Max 30)</label>
-      <input type="number" name="qualification" class="form-control" max="30" /><br />
-      <label for="experience">Relevant Experience(Max 30)</label>
-      <input type="number" name="experience" class="form-control" max="30" /><br />
-      <label for="professional">Professional Qualifications, Licenses & Membership(Max 10)</label>
-      <input type="number" name="professional" class="form-control" max="10" /><br />
-      <label for="ict">ICT Skills(Max 10)</label>
-      <input type="number" name="ict" class="form-control" max="10" /><br />
-      <label for="communication">Communication Skills(Max 10)</label>
-      <input type="number" name="communication" class="form-control" max="10" /><br />
-      <label for="statutory">Statutory Requirements(Max 10)</label>
-      <input type="number" name="statutory" class="form-control" max="10" /><br />
-      <label>Comment</label>
-      <textarea required name="general_comment" class="form-control">
-
-      </textarea>
-      <input type="submit" class="btn btn-block btn-primary" />
-
-    </form>
-    {% endif %}
+  <div class="col-md-3 col-lg-3 " align="center">
+    {% if applicant.personalattachment.passport %}
+    <img alt="User Pic" src="{{ MEDIA_URL }}{{applicant.personalattachment.passport.url}}" height=300px width="300px"
+      class="img-rounded img-responsive">
+    {% else %} <img alt="User Pic" src="{% static 'images/user.png' %}" height=300px width="300px"
+      class="img-rounded img-responsive">
+    {% endif %} <br>
 
   </div>
   <div class="col-md-9">
@@ -312,33 +378,7 @@
           </div>
         </div>
       </div>
-      <div id="menu5" class="tab-pane fade">
-        <div class="well">
-          <h3 class="panel-title" style="color: red">
-            Professional bodies memberships
-          </h3>
-          <div class="row">
-            <div class="col-md-12">
-              <table class="table">
-                <thead>
-                  <th>Professional body</th>
-                  <th>Member Number</th>
 
-                </thead>
-                <tbody>
-                  {% for app in applicant.professionalmembership_set.all %}
-                  <tr>
-                    <td>{{app.body}}</td>
-                    <td>{{app.member_number}}</td>
-                  </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-
-          </div>
-        </div>
-      </div>
       <div id="menu4" class="tab-pane fade">
         <div class="well">
           <h3 class="panel-title" style="color: red">

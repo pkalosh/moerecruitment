@@ -126,3 +126,20 @@ class StatutoryAttachmentForm(forms.ModelForm):
     class Meta:
         model = StatutoryAttachment
         exclude = ('applicant',)
+
+class RejectForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+            super(RejectForm, self).__init__(*args, **kwargs)
+            self.fields['reason'].required = True
+    class Meta:
+        model = ApplicationTrack
+        fields =('reason',)
+
+
+class PendingForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+            super(PendingForm, self).__init__(*args, **kwargs)
+            self.fields['reason_pending'].required = True
+    class Meta:
+        model = ApplicationTrack
+        fields =('reason_pending',)
