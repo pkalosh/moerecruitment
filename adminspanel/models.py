@@ -15,27 +15,27 @@ class ShortlistingEvaluation(models.Model):
     statutory = models.IntegerField(default=0, verbose_name="Statutory Requirements", null=True,blank=True)
     # parameter = models.Foreig,Key(ShortlistingParameter, on_delete=models.CASCADE)
     total = models.IntegerField(default=0, null=True,blank=True)
-    applicant = models.ForeignKey(User,on_delete=models.CASCADE)
-    shortlisted_by = models.ForeignKey(User,on_delete=models.CASCADE,related_name="scored_by")
-    general_comment = models.TextField(verbose_name="General Comment(Also comment on the candidates mastery of the skill area)")
+    applicant = models.ForeignKey(User,on_delete=models.CASCADE,null=True,blank=True)
+    shortlisted_by = models.ForeignKey(User,on_delete=models.CASCADE,related_name="scored_by",null=True,blank=True)
+    general_comment = models.TextField(null=True,blank=True,verbose_name="General Comment(Also comment on the candidates mastery of the skill area)")
     vacancy = models.ForeignKey(Vacancy, on_delete=models.CASCADE, null=True,blank=True)
     date = models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return self.applicant.email
 
 class ShortlistingRemaining(models.Model):
-    total = models.IntegerField(default=2)
-    applicant = models.ForeignKey(User,on_delete=models.CASCADE)
-    remaining = models.IntegerField(default=0)
+    total = models.IntegerField(default=2,null=True,blank=True)
+    applicant = models.ForeignKey(User,on_delete=models.CASCADE,null=True,blank=True)
+    remaining = models.IntegerField(default=0,null=True,blank=True)
     vacancy = models.ForeignKey(Vacancy, on_delete=models.CASCADE, null=True,blank=True)
     date = models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return self.applicant.email
 
 class ShortlistingTracking(models.Model):
-    applicant = models.ForeignKey(User,on_delete=models.CASCADE)
-    shortlisted_by = models.ForeignKey(User, related_name='intern_interviewd_by',on_delete=models.CASCADE)
-    date = models.DateTimeField(auto_now_add=True)
+    applicant = models.ForeignKey(User,on_delete=models.CASCADE,null=True,blank=True)
+    shortlisted_by = models.ForeignKey(User, related_name='intern_interviewd_by',on_delete=models.CASCADE,null=True,blank=True)
+    date = models.DateTimeField(auto_now_add=True,null=True,blank=True)
     vacancy = models.ForeignKey(Vacancy, on_delete=models.CASCADE, null=True,blank=True)
     def __str__(self):
         return self.applicant.email
@@ -43,17 +43,17 @@ class ShortlistingTracking(models.Model):
 
 
 class ScreeningRemaining(models.Model):
-    applicant = models.ForeignKey(User,on_delete=models.CASCADE)
-    remaining = models.IntegerField(default=0)
+    applicant = models.ForeignKey(User,on_delete=models.CASCADE,null=True,blank=True)
+    remaining = models.IntegerField(default=0,null=True,blank=True)
     vacancy = models.ForeignKey(Vacancy, on_delete=models.CASCADE, null=True,blank=True)
     date = models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return self.applicant.email
 
 class ScreeningTracking(models.Model):
-    applicant = models.ForeignKey(User,on_delete=models.CASCADE)
-    shortlisted_by = models.ForeignKey(User, related_name='applicant_screened_by',on_delete=models.CASCADE)
-    date = models.DateTimeField(auto_now_add=True)
+    applicant = models.ForeignKey(User,on_delete=models.CASCADE,null=True,blank=True)
+    shortlisted_by = models.ForeignKey(User,null=True,blank=True, related_name='applicant_screened_by',on_delete=models.CASCADE)
+    date = models.DateTimeField(auto_now_add=True,null=True,blank=True)
     vacancy = models.ForeignKey(Vacancy, on_delete=models.CASCADE, null=True,blank=True)
     rejected = models.BooleanField(default=False)
     reason = models.CharField(max_length=200, null=True,blank=True, verbose_name="Give Reason(Max 200 Char)")
@@ -76,11 +76,11 @@ RECIPIENT = (
 	
 )
 class Broadcast(models.Model):
-    subject = models.CharField(max_length=500)
-    sent_by = models.ForeignKey(User, on_delete=models.CASCADE)
-    message = models.TextField()
+    subject = models.CharField(max_length=500, null=True,blank=True)
+    sent_by = models.ForeignKey(User, on_delete=models.CASCADE, null=True,blank=True)
+    message = models.TextField(null=True,blank=True)
     timestamp = models.DateTimeField(auto_now_add=True)
-    recipient = models.CharField(max_length=200, choices=RECIPIENT)
+    recipient = models.CharField(max_length=200, choices=RECIPIENT, null=True,blank=True)
 
     cohort = models.ForeignKey(Vacancy, on_delete=models.CASCADE, verbose_name="Vacancy", null=True, blank=True)
     class Meta:
@@ -90,7 +90,7 @@ class Broadcast(models.Model):
 
 
 class Document(models.Model):
-    message = models.ForeignKey(Broadcast,on_delete=models.CASCADE)
+    message = models.ForeignKey(Broadcast,on_delete=models.CASCADE, null=True,blank=True)
     doc = models.FileField('Document', upload_to='mydocs/', null=True, blank=True)
     @property
     def filename(self):
