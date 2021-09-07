@@ -5,22 +5,25 @@
             {% if  application.vacancy == job %}{{application.reference}} {% endif %} {% endfor %}</td>
       <td>{{applicant.first_name|title}} {{applicant.last_name|title}}</td>
       <td>{{applicant.email}}</td>
+      <td>{{applicant.personaldetail.id_number}}</td>
+      <td>{{applicant.personaldetail.kra_pin}}</td>
       <td>{{applicant.personaldetail.mobile}}</td>
       <td>{{applicant.personaldetail.birth_date}}</td>
       <td>{{applicant.age.years}}</td>
       <td>{{applicant.personaldetail.gender}}</td>
       <td>{{applicant.personaldetail.disability}}</td>
       <td>{{applicant.personaldetail.county}}</td>
+<td>{% for application in applicant.applicationtrack_set.all %}
+{% if  application.vacancy == job %}{{application.vacancy.job_reference}} {% endif %} {% endfor %}</td>
+<td>{{applicant.publicservant.job_group }}</td>
+<td>{{applicant.publicservant.date_of_current_appointment}}</td>
       <td>{% for academic in applicant.academicqualification_set.all %}{{forloop.counter}}).
-            {{academic.academic_level}}<br>{% endfor %}</td>
+            {{academic.degree}}<br>{% endfor %}</td>
       <td>{% for academic in applicant.professionalqualification_set.all %}{{forloop.counter}}).
             {{academic.course}}<br>{% endfor %}</td>
 
       <td>{% for academic in applicant.employemnt_set.all %}<strong>{{academic.job_title}} </strong>-
             {{forloop.counter}}). {{academic.start_date}}-{{academic.end_date}}<br>{% endfor %}</td>
-      <td>{% for academic in applicant.professionalmembership_set.all %}{{forloop.counter}}).
-            <strong>{{academic.body}}</strong>
-            -{{academic.member_number}}<br>{% endfor %}</td>
       <td>
             <a href="#" class="label  label-primary js-media-twitter"
                   data-url="{% url 'applicant_profile' applicant.id %}">Full Details</a>

@@ -2,10 +2,10 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
 
-        'NAME': 'MOE',
+        'NAME': 'MOE_db',
         #'NAME': 'makueni_db',
         'USER':'root',
-        'PASSWORD':'test@123',
+        'PASSWORD':'@#2018.GURUZ',
         # 'PASSWORD':'dorcas88',
         'HOST':'localhost',
     }
@@ -13,4 +13,4 @@ DATABASES = {
 
 SECRET_KEY = 'd6sc!2(77urzfm4e2hpny*vjkhrxu^sf^9vx&52fy)*b3zt*4%'
 
-DEBUG = True
+DEBUG = False

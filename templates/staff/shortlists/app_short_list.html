@@ -248,12 +248,20 @@
           </div>
           <div class="row">
             <div class="col-md-4">
-              Current Salary:
+              Job Group:
             </div>
             <div class="col-md-4">
-              {{applicant.personaldetail.current_salary}}
+              {{applicant.publicservant.job_group}}{{applicant.publicservant.job_group1}}{{applicant.publicservant.gross_salary}}i
             </div>
           </div>
+		<div class="row">
+		<div class="col-md-4">
+		Date of Appointment(Current position)
+		</div>
+	<div class="col-md-4">
+	{{applicant.publicservant.date_of_current_appointment}}
+	</div>
+	</div>
           <div class="row">
             <div class="col-md-4">
               Expected Salary:
@@ -319,6 +327,7 @@
                   <th>Course</th>
                   <th>Institution</th>
                   <th>Grade</th>
+		<th>Subject Specialization</th>
                   <th>From</th>
                   <th>To</th>
                   <th>Cert Number</th>
@@ -330,7 +339,7 @@
                     <td>{{app.degree}}</td>
                     <td>{{app.date_submitted}}</td>
                     <td>{{app.honors}}</td>
- 
+		<td> {{app.subject_1}}, {{app.subject_2}}</td>
                     <td>{{app.start_date}}</td>
                     <td>{{app.end_date}}</td>
                     <td>{{app.certificate_number}}</td>

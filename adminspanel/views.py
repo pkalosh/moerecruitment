@@ -44,9 +44,9 @@ def jobdashboard(request,id,slug):
 	complete = ApplicationTrack.objects.filter(vacancy=job).count()
 	female = ApplicationTrack.objects.filter(vacancy=job,applicant__personaldetail__gender="FEMALE").count()
 	male = ApplicationTrack.objects.filter(vacancy=job,applicant__personaldetail__gender="MALE").count()
-	disabled = ApplicationTrack.objects.filter(vacancy=job,applicant__applicantquestion__disability="YES").count()
+	disabled = ApplicationTrack.objects.filter(vacancy=job,applicant__personaldetail__disability="YES").count()
 	
-	shortlisted = ApplicationTrack.objects.filter(vacancy=job,shortlistingcompleted=True).count()
+	shortlisted = ApplicationTrack.objects.filter(vacancy=job,shortlisted=True).count()
 	confirmed = ApplicationTrack.objects.filter(vacancy=job,confirmed=True).count()
 	rejected = ApplicationTrack.objects.filter(vacancy=job,rejected=True).count()
 	pending = ApplicationTrack.objects.filter(vacancy=job,pending=True).count()
@@ -96,7 +96,7 @@ def shortlisted(request, slug,id):
 		return HttpResponseRedirect(url)
 	context_dict['shortlisted']= "shortlisted"
 
-	applicants = PersonalDetail.objects.filter(applicant__applicationtrack__vacancy=job,applicant__applicationtrack__shortlistingcompleted=True)
+	applicants = PersonalDetail.objects.filter(applicant__applicationtrack__vacancy=job,applicant__applicationtrack__shortlisted=True)
 	for obj in applicants:
 			birth = obj.applicant.personaldetail.birth_date
 			obj.age = relativedelta(today, birth)
@@ -138,7 +138,7 @@ def to_shortlist(request, slug,id):
 	context_dict={}
 	context_dict['shortlisted']= "shortlisted"
 
-	applicants = PersonalDetail.objects.filter(applicant__applicationtrack__vacancy=job,applicant__applicationtrack__screened_recommended=True).order_by('-id')
+	applicants = PersonalDetail.objects.filter(applicant__applicationtrack__vacancy=job).order_by('-id')
 	paginator =Paginator(applicants,400)
 	page =request.GET.get('page')
 	try:
@@ -248,7 +248,7 @@ def conduct_shortlisting(request, slug,id):
 	# screened = ShortlistingTracking.objects.filter(shortlisted_by=user,vacancy=vacancy)
 	# for screen in screened:
 	# 	ids.append(screen.applicant.id)
-	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,applicant__personaldetail__county__county__in=groups,shortlisted=False).exclude(shortlisted=True).order_by('applicant__email')
+	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,applicant__personaldetail__county__county__in=groups,shortlisted=False,rejected=False, pending =False).exclude(shortlisted=True,rejected=True, pending=True).order_by('applicant__email')
 	context_dict['applicants']=applicants
 	return render(request,'staff/shortlists/short_list.html',context_dict)
 from dateutil.relativedelta import *
