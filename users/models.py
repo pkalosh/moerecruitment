@@ -159,7 +159,7 @@ class EmailActivation(models.Model):
         if not self.activated and not self.forced_expired:
 
             if self.key:
-                base_url = getattr(settings, 'BASE_URL', 'http://127.0.0.1:8000')
+                base_url = getattr(settings, 'BASE_URL', 'http://recruitment.education.go.ke')
                 key_path = reverse("account:email-activate", kwargs={'key':self.key})
                 path = "{base}{path}".format(base=base_url,path=key_path)
                 print(path)

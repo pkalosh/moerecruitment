@@ -638,9 +638,9 @@ def referees(request):
                 messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
                 messages.add_message(request, messages.SUCCESS, 'Add another Referee before proceeding to the next level')
                 return HttpResponseRedirect(url)
-    elif len(referees) == 2:
+    else:
         url = reverse('applicants:documents')
-        messages.add_message(request, messages.WARNING, 'You have already submitted 2 referees, delete or update one of the records or proceed to the next step')
+        messages.add_message(request, messages.WARNING, 'You have already submitted 2 referees, click "proceed to the next" button')
         return render(request,'applicants/referee/referee.html',{'referees':referees,'form':form,'url':url})
     return render(request,'applicants/referee/referee.html',{'referees':referees,'form':form})
 

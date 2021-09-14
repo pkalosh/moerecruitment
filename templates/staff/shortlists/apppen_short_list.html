@@ -14,10 +14,9 @@
     <a class="button btn btn-sm btn-primary" href="#" onclick="history.go(-1)">Go Back</a>
     {%  if user.is_staff %}
     <a class="button btn btn-sm btn-success"
-      href="{% url 'conduct_shortlisted_solved4_shortlisting' vacancy.slug vacancy.id applicant.id %}">Move to
-      screened/shortlist</a>
+      href="{% url 'conduct_shortlisted_solved4_shortlisting' vacancy.slug vacancy.id applicant.id %}">shortlist</a>
     <a class="button btn btn-sm btn-danger"
-      href="{% url 'conduct_pending_solved_shortlisting' vacancy.slug vacancy.id applicant.id %}">Move to rejected
+      href="{% url 'conduct_pending_solved_shortlisting' vacancy.slug vacancy.id applicant.id %}">reject
     </a>
     <!-- <a class="button btn btn-sm btn-warning" href="#" data-toggle="modal" data-target="#pending{{applicant.id}}">Pending</a> -->
     {% endif %}
@@ -44,9 +43,9 @@
       </div>
       <div class="panel-body">
         <ol>
-          <li>To move the candidate to the list of those selected for shortlisting, Click on "Move to shortlist"
+          <li>To move the candidate to the list of those selected for Interview, Click on "shortlist"
           </li>
-          <li>To move the candidate to rejected list, Click on "Move to rejected"</li>
+          <li>To move the candidate to rejected list, Click on "reject"</li>
 
         </ol>
         </ol>

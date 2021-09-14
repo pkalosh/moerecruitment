@@ -21,6 +21,7 @@ urlpatterns = [
     path('basic-results/<slug:slug>/<int:id>/', basic_results, name="basic_results"),
     path('shortlisting-rankings/<slug:slug>/<int:id>/', shortlisting_rankings, name="shortlisting_rankings"),
     path('applicant-shortlist/<slug:slug>/<int:pk>/<slug:id>/', applicantshortlist, name='applicantshortlist'),
+    path('disable-applicants/<slug:slug>/<int:id>/', disabled_applicants, name="disabled_applicants"),
 
 
     path('conduct-pending-shortlisting/<slug:slug>/<int:id>/', conduct_pending_shortlisting, name='conduct_pending_shortlisting'),

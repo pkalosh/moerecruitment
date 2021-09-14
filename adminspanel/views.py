@@ -163,16 +163,16 @@ def rejected(request, slug,id):
 	context_dict['job']= job
 	context_dict['rejected']= "rejected"
 	applicants = ApplicationTrack.objects.filter(vacancy=job,rejected=True).order_by('-id')
-	# paginator =Paginator(applicants,50)
-	# page =request.GET.get('page')
-	# try:
-	#     applicants =paginator.page(page)
-	#     context_dict['applicants']=applicants
-	# except PageNotAnInteger:
-	#     applicants=paginator.page(1)
-	#     context_dict['applicants']=applicants
-	# except EmptyPage:
-	#     applicants=paginator.page(paginator.num_pages)
+	paginator =Paginator(applicants,500)
+	page =request.GET.get('page')
+	try:
+	    applicants =paginator.page(page)
+	    context_dict['applicants']=applicants
+	except PageNotAnInteger:
+	    applicants=paginator.page(1)
+	    context_dict['applicants']=applicants
+	except EmptyPage:
+	    applicants=paginator.page(paginator.num_pages)
 	context_dict['applicants']=applicants
 	return render(request,'staff/shortlists/shortlisted.html',context_dict)
 
@@ -219,6 +219,18 @@ def male_applicants(request,id, slug):
 	context_dict['applicants']=applicants
 	return render(request,'staff/applicants/applicants_list.html',context_dict)
 
+
+@login_required
+def disabled_applicants(request,id, slug):
+	user = request.user
+	if not user.is_staff:
+		raise Http404
+	job = Vacancy.objects.get(id=id)
+	context_dict={}
+	context_dict['job']= job
+	applicants = User.objects.filter(personaldetail__disability="YES" ,applicationtrack__vacancy=job,is_staff=False).order_by('-id')
+	context_dict['applicants']=applicants
+	return render(request,'staff/applicants/applicants_list.html',context_dict)
 
 @login_required
 def applicant_profile(request, pk):
@@ -866,7 +878,7 @@ def conduct_pending_shortlisting(request, slug,id):
 	# 		return HttpResponseRedirect(next)
 	# else:
 	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,pending=True,
-		rejected=False,screened_recommended=False).order_by('date_submitted')
+		rejected=False,shortlisted=False,solved=False).order_by('date_submitted')
 	# paginator =Paginator(applicants,100)
 	# page =request.GET.get('page')
 	# try:
@@ -901,8 +913,8 @@ def conduct_rejected_shortlisting(request, slug,id):
 	# 	if next:
 	# 		return HttpResponseRedirect(next)
 	# else:
-	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,screened_recommended=False,
-		rejected=True,pending=False).order_by('date_submitted')
+	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,
+		rejected=True,pending=False,shortlisted=False,solved=False).order_by('date_submitted')
 	# paginator =Paginator(applicants,100)
 	# page =request.GET.get('page')
 	# try:
@@ -936,8 +948,8 @@ def conduct_shortlisted_shortlisting(request, slug,id):
 	# 	if next:
 	# 		return HttpResponseRedirect(next)
 	# else:
-	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,screened_recommended=True,
-		rejected=False,pending=False).order_by('date_submitted')
+	applicants = ApplicationTrack.objects.filter(vacancy=vacancy,shortlisted=True,
+		rejected=False,pending=False,solved=False).order_by('date_submitted')
 	# paginator =Paginator(applicants,100)
 	# page =request.GET.get('page')
 	# try:
@@ -965,7 +977,7 @@ def short_shortlist_applicant(request, slug, pk,id):
 
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
-	b = ApplicationTrack.objects.filter(applicant=applicant,vacancy=vacancy).first()
+	b = ApplicationTrack.objects.filter(applicant=applicant,vacancy=vacancy,solved=False,shortlisted=True, pending=False).first()
 	form = RejectForm(instance=b)
 	form2 = PendingForm(instance=b)
 
@@ -1209,7 +1221,7 @@ def conduct_shortlisted_solved_shortlisting(request, slug,pk, id):
 	context_dict['vacancy']= vacancy
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
-	ApplicationTrack.objects.filter(applicant__id =id).update(screened_recommended=False, pending=False,rejected=True)
+	ApplicationTrack.objects.filter(applicant__id =id).update(shortlisted=False,solved=True, pending=False,rejected=True)
 	messages.add_message(request, messages.SUCCESS, 'Candidate successfully moved to rejected')
 	url = reverse('conduct_shortlisted_shortlisting', kwargs={'slug': slug,'id':pk})
 	return HttpResponseRedirect(url)
@@ -1225,7 +1237,7 @@ def conduct_rejected_solved_shortlisting(request, slug,pk, id):
 	context_dict['vacancy']= vacancy
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
-	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, rejected=True)
+	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, shortlisted=False, pending=False,rejected=True)
 	messages.add_message(request, messages.SUCCESS, 'Candidates rejection successfully confirmed')
 	url = reverse('conduct_rejected_shortlisting', kwargs={'slug': slug,'id':pk})
 	return HttpResponseRedirect(url)
@@ -1243,11 +1255,11 @@ def conduct_pending_solved_shortlisting(request, slug,pk, id):
 	context_dict['vacancy']= vacancy
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
-	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, screened_recommended=False, rejected=True, pending=False)
+	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, shortlisted=False, rejected=True, pending=False)
 	messages.add_message(request, messages.SUCCESS, 'Candidate  successfully moved to rejected list')
 	url = reverse('conduct_pending_shortlisting', kwargs={'slug': slug,'id':pk})
 	return HttpResponseRedirect(url)
-@login_required
+	
 @login_required
 def conduct_shortlisted_solved2_shortlisting(request, slug,pk, id):
 	user = request.user
@@ -1259,7 +1271,7 @@ def conduct_shortlisted_solved2_shortlisting(request, slug,pk, id):
 	context_dict['vacancy']= vacancy
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
-	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, shortlistingcompleted=True)
+	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, shortlisted=True,pending=False, rejected=False)
 	messages.add_message(request, messages.SUCCESS, 'Candidates shortlisted succssfully')
 	url = reverse('conduct_shortlisted_shortlisting', kwargs={'slug': slug})
 	return HttpResponseRedirect(url)
@@ -1275,8 +1287,8 @@ def conduct_shortlisted_solved3_shortlisting(request, slug,pk, id):
 	context_dict['vacancy']= vacancy
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
-	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, screened_recommended=True, rejected=False, pending=False)
-	messages.add_message(request, messages.SUCCESS, 'Candidate succssfully  moved to list selected for shortlisting')
+	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, shortlisted=True, rejected=False, pending=False)
+	messages.add_message(request, messages.SUCCESS, 'Candidate succssfully  moved to list selected for Interview')
 	url = reverse('conduct_rejected_shortlisting', kwargs={'slug': slug,'id':pk})
 	return HttpResponseRedirect(url)
 
@@ -1291,7 +1303,7 @@ def conduct_shortlisted_solved4_shortlisting(request, slug,pk, id):
 	context_dict['vacancy']= vacancy
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
-	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, screened_recommended=True, rejected=False, pending=False)
+	ApplicationTrack.objects.filter(applicant__id =id).update(solved=True, shortlisted=True, rejected=False, pending=False)
 	messages.add_message(request, messages.SUCCESS, 'Candidates  successfully screened list')
 	url = reverse('conduct_pending_shortlisting', kwargs={'slug': slug,'id':pk})
 	return HttpResponseRedirect(url)
@@ -1306,7 +1318,7 @@ def move_to_shortlisted(request, slug,pk, id):
 	context_dict['vacancy']= vacancy
 	applicant = User.objects.get(id=id)
 	context_dict['applicant'] =applicant
-	ApplicationTrack.objects.filter(applicant__id =id,vacancy=vacancy).update(shortlistingcompleted=True, rejected=False, pending=False)
+	ApplicationTrack.objects.filter(applicant__id =id,vacancy=vacancy).update(solved=True,shortlisted=True, rejected=False, pending=False)
 	messages.add_message(request, messages.SUCCESS, 'Candidate shortlisted successfully')
 	url = reverse('shortlisting_rankings', kwargs={'slug': slug,'id':pk})
 	return HttpResponseRedirect(url)
@@ -1746,7 +1758,7 @@ def shortlists_female_county(request, slug,id):
 
 	# context_dict['vacancy']= vacancy
 	
-	data=PersonalDetail.objects.values('county','county__county').filter(gender="FEMALE",applicant__applicationtrack__vacancy=vacancy,applicant__applicationtrack__shortlistingcompleted=True).annotate(total=Count('county')).order_by('-total')
+	data=PersonalDetail.objects.values('county','county__county').filter(gender="FEMALE",applicant__applicationtrack__vacancy=vacancy,applicant__applicationtrack__shortlisted=True).annotate(total=Count('county')).order_by('-total')
 	items =[
 	    {'data': g['county__county'], 'value': g['total'] } for g in data
 	    ]
@@ -1765,7 +1777,7 @@ def shortlists_with_disability(request, slug,id):
 	context_dict={}
 	# context_dict['vacancy']= vacancy
 	
-	data=PersonalDetail.objects.values('county','county__county').filter(applicant__applicantquestion__disability="YES",applicant__applicationtrack__vacancy=vacancy,applicant__applicationtrack__shortlistingcompleted=True).annotate(total=Count('county')).order_by('-total')
+	data=PersonalDetail.objects.values('county','county__county').filter(applicant__applicantquestion__disability="YES",applicant__applicationtrack__vacancy=vacancy,applicant__applicationtrack__shortlisted=True).annotate(total=Count('county')).order_by('-total')
 	items =[
 	    {'data': g['county__county'], 'value': g['total'] } for g in data
 	    ]
@@ -1800,7 +1812,7 @@ def shortlists_per_county(request, slug,id):
 	context_dict={}
 	# context_dict['vacancy']= vacancy
 	
-	data=PersonalDetail.objects.values('county','county__county').filter(applicant__applicationtrack__vacancy=vacancy,applicant__applicationtrack__shortlistingcompleted=True).annotate(total=Count('county'))
+	data=PersonalDetail.objects.values('county','county__county').filter(applicant__applicationtrack__vacancy=vacancy,applicant__applicationtrack__shortlisted=True).annotate(total=Count('county'))
 	items =[
 	    {'data': g['county__county'], 'value': g['total'] } for g in data
 	    ]
@@ -1819,7 +1831,7 @@ def shortlisted_per_county(request, slug,id):
 	
 	counties = County.objects.order_by('code')
 	context_dict['counties'] =counties
-	data=PersonalDetail.objects.values('gender').filter(applicant__applicationtrack__vacancy=vacancy,applicant__applicationtrack__shortlistingcompleted=True).annotate(total=Count('gender'))
+	data=PersonalDetail.objects.values('gender').filter(applicant__applicationtrack__vacancy=vacancy,applicant__applicationtrack__shortlisted=True).annotate(total=Count('gender'))
 	items =[
 	    {'gender': g['gender'], 'value': g['total'] } for g in data
 	    ]
@@ -1891,7 +1903,7 @@ def interviewed_with_disability(request, slug,id):
 	applicants = PersonalDetail.objects.filter(
 												applicant__applicationtrack__vacancy=job,
 												applicant__applicantquestion__disability="YES",
-												applicant__applicationtrack__shortlistingcompleted=True,
+												applicant__applicationtrack__shortlisted=True,
 												applicant__applicationtrack__interviewed=True
 												# applicant__applicationtrack__interviewcompleted=True
 												).order_by('-applicant__applicationtrack__total')
