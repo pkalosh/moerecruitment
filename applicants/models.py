@@ -165,10 +165,10 @@ class Tribe(models.Model):
 class PersonalDetail(models.Model):
 	applicant = models.OneToOneField(User, on_delete=models.CASCADE,blank=True,null=True)
 
-	title = models.CharField(max_length=200, verbose_name="Title( Prof/Dr/Mr/Mrs/Miss/Ms/Rev )", null=True, blank=True)
+	title = models.CharField(max_length=200, verbose_name="Title(Mr/Mrs/Ms )", null=True, blank=True)
 	birth_date = models.DateField(verbose_name="Date of Birth")
 	id_number  = models.CharField(max_length = 200 ,verbose_name='National ID/Passport Number')
-	kra_pin = models.CharField(max_length=200, verbose_name="KRA PIN")
+	kra_pin = models.CharField(max_length=200, verbose_name="KRA PIN", null=True, blank=True)
 	gender= models.CharField(max_length=200, choices=GENDER_CHOICES)
 	Nationality = models.CharField(max_length=300,null=True,blank=True)
 	tribe = models.ForeignKey(Tribe,null=True,blank=True,on_delete=models.CASCADE, verbose_name="Ethnicity")

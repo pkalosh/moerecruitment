@@ -86,7 +86,7 @@ def personal_detail(request):
             form=PersonalDetailForm(request.POST ,instance=details )
             if form.is_valid():
                 form.save()
-                url = reverse('applicants:ps_serving')
+                url = reverse('applicants:referees')
                 messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
                 return HttpResponseRedirect(url)
    
@@ -108,7 +108,7 @@ def personal_detail(request):
                 f=form.save(commit=False)
                 f.applicant=user
                 f.save()
-                url = reverse('applicants:ps_serving')
+                url = reverse('applicants:referees')
                 messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
                 return HttpResponseRedirect(url)
 
@@ -788,12 +788,12 @@ def positions(request):
                 if not PersonalDetail.objects.filter(applicant=user).exists():
                     messages.add_message(request, messages.WARNING, 'You must update your personal details before proceeding')
                     return HttpResponseRedirect('/applicants/profile/')
-                if not AcademicQualification.objects.filter(applicant=user).exists():
-                    messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
-                    return HttpResponseRedirect('/applicants/academic-details/')
-                if not Employemnt.objects.filter(applicant=user).exists():
-                    messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
-                    return HttpResponseRedirect('/applicants/employment-history/')
+                # if not AcademicQualification.objects.filter(applicant=user).exists():
+                #     messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
+                #     return HttpResponseRedirect('/applicants/academic-details/')
+                # if not Employemnt.objects.filter(applicant=user).exists():
+                #     messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
+                #     return HttpResponseRedirect('/applicants/employment-history/')
                 if not Referee.objects.filter(applicant=user).count() == 2:
                     messages.add_message(request, messages.WARNING, 'You must have minimum of  two referee details uploaded before proceeding')
                     return HttpResponseRedirect('/applicants/referees/')
@@ -832,12 +832,12 @@ def complete(request, slug,id):
     if not PersonalDetail.objects.filter(applicant=user).exists():
         messages.add_message(request, messages.WARNING, 'You must update your personal details before proceeding')
         return HttpResponseRedirect('/applicants/profile/')
-    if not AcademicQualification.objects.filter(applicant=user).exists():
-        messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
-        return HttpResponseRedirect('/applicants/academic-details/')
-    if not Employemnt.objects.filter(applicant=user).exists():
-        messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
-        return HttpResponseRedirect('/applicants/employment-history/')
+    # if not AcademicQualification.objects.filter(applicant=user).exists():
+    #     messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
+    #     return HttpResponseRedirect('/applicants/academic-details/')
+    # if not Employemnt.objects.filter(applicant=user).exists():
+    #     messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
+    #     return HttpResponseRedirect('/applicants/employment-history/')
     if not Referee.objects.filter(applicant=user).exists():
         messages.add_message(request, messages.WARNING, 'You must update your referees details before proceeding')
         return HttpResponseRedirect('/applicants/referees/')
