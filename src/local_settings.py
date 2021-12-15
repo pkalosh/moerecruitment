@@ -5,7 +5,7 @@ DATABASES = {
         'NAME': 'moerecruitment_db',
         #'NAME': 'makueni_db',
         'USER':'root',
-        'PASSWORD':'test@123',
+        'PASSWORD':'Password123!',
         # 'PASSWORD':'dorcas88',
         'HOST':'localhost',
     }

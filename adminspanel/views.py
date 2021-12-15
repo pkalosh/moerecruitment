@@ -280,11 +280,11 @@ def do_shortlisting(request, slug,id):
 	context_dict['form2'] =form2
 	vacancy = Vacancy.objects.get(slug=slug,id=id)
 	context_dict['vacancy']= vacancy
-	# ids = []
-	# screened = ScreeningTracking.objects.filter(shortlisted_by=user,vacancy=vacancy)
+	ids = []
+	screened = ScreeningTracking.objects.filter(shortlisted_by=user,vacancy=vacancy)
 	
-	# for screen in screened:
-	# 	ids.append(screen.applicant.id)
+	for screen in screened:
+		ids.append(screen.applicant.id)
 	if request.method == "POST" and "searchdata" in request.POST:
 		serial= request.POST['serial']
 		# users = User.objects.filter(is_applicant=True).filter()
