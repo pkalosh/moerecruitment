@@ -61,7 +61,7 @@ class PersonalDetailForm(forms.ModelForm):
 class AcademicQualificationForm(forms.ModelForm):
     class Meta:
         model = AcademicQualification
-        exclude = ('applicant','vacancy')
+        exclude = ('applicant','vacancy','subject_1','subject_2')
 
 class EmployemntForm(forms.ModelForm):
     start_date = forms.DateField(widget=DateInput())
@@ -98,6 +98,19 @@ class ProfessionalQualificationForm(forms.ModelForm):
             'start_date': forms.DateInput(attrs={'class':'start_date'}),
             'end_date': forms.DateInput(attrs={'class':'end_date'}),
         }
+
+class RelevantQualificationForm(forms.ModelForm):
+    start_date = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
+    end_date = forms.DateField(widget=DateInput(),help_text="MM/DD/YYYY")
+    
+    class Meta:
+        model = RelevantQualification
+        exclude = ('applicant',)
+        widgets = {
+            'start_date': forms.DateInput(attrs={'class':'start_date'}),
+            'end_date': forms.DateInput(attrs={'class':'end_date'}),
+        }
+
 
 class RefereeForm(forms.ModelForm):
     class Meta:

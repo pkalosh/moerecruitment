@@ -15,10 +15,14 @@ urlpatterns = [
 
     path('profile/', personal_detail, name="profile"),
     path('current-employment-sector/', ps_serving, name="ps_serving"),
+
+    #Academic Details
     path('academic-details/', academic_details, name="academic_details"),
     path('update_academic/<int:pk>', update_academic, name='update_academic'),
     path('delete_academic/<int:pk>', delete_academic, name='delete_academic'),
     path('add_academic/', add_academic, name='add_academic'),
+
+    #Work History
     path('work-experience/', employment_history, name="employment_history"),
     path('add_employment/', add_employment, name='add_employment'),
     path('update_employment/<int:pk>', update_employment, name='update_employment'),
@@ -40,6 +44,12 @@ urlpatterns = [
     path('add_professional/', add_professional, name='add_professional'),
     path('update_professional/<int:pk>', update_professional, name='update_professional'),
     path('delete_professional/<int:pk>', delete_professional, name='delete_professional'),
+
+
+    path('relevant-qualifications/', relevant_qualifications, name="relevant_qualifications"),
+    path('add_relevant/', add_relevant, name='add_relevant'),
+    path('update_relevant/<int:pk>', update_relevant, name='update_relevant'),
+    path('delete_relevant/<int:pk>', delete_relevant, name='delete_relevant'),
 
     path('referees/', referees, name="referees"),
     path('add_referee/', add_referee, name='add_referee'),

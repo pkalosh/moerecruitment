@@ -206,6 +206,7 @@ class AcademicQualification(models.Model):
 	academic_level = models.ForeignKey(AcademicLevel, on_delete=models.CASCADE,null=True,blank=True)
 	vacancy = models.ForeignKey(Vacancy,null=True,blank=True, on_delete=models.CASCADE)
 	degree = models.ForeignKey(DegreeQualification, on_delete=models.CASCADE, null=True, blank=True, verbose_name='Award/Attainment')
+	specialization = models.CharField(max_length=400, verbose_name="Specialization (e.g. Economics, Finance)",  null=True,blank=True)
 	subject_1 = models.ForeignKey(Specialization, on_delete=models.CASCADE,null=True,blank=True, verbose_name="Specialization Subject 1")
 	subject_2 = models.ForeignKey(Specialization, on_delete=models.CASCADE,null=True,blank=True,related_name="subj", verbose_name="Specialization Subject 2")
 	honors = models.ForeignKey(ClassHonour, on_delete=models.CASCADE,null=True,blank=True, verbose_name="Honors(Optional)")
@@ -220,6 +221,18 @@ class ProfessionalQualification(models.Model):
 	course = models.CharField(max_length=500, verbose_name='Course', null=True,blank=True)
 	institution = models.CharField(max_length=300,null=True,blank=True)
 	specialization = models.CharField(max_length=300, null=True,blank=True, verbose_name="Specialization/Subject (e. g Counselling, Human Resource e.t.c)")
+	grade = models.CharField(max_length=300)
+	start_date = models.DateField(verbose_name="Start Date")
+	end_date = models.DateField(verbose_name="End Date")
+	certificate = models.FileField(upload_to="Professional Certificates",verbose_name="Certificate", null=True,blank=True)
+	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
+	def __str__(self):
+		return self.applicant.username
+
+class RelevantQualification(models.Model):
+	applicant = models.ForeignKey(User, on_delete=models.CASCADE, null=True,blank=True)
+	course = models.CharField(max_length=500, verbose_name='Course', null=True,blank=True)
+	institution = models.CharField(max_length=300,null=True,blank=True)
 	grade = models.CharField(max_length=300)
 	start_date = models.DateField(verbose_name="Start Date")
 	end_date = models.DateField(verbose_name="End Date")

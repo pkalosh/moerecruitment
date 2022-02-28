@@ -15,8 +15,7 @@ from django.contrib.auth import get_user_model
 from users.models import User
 from src.token_generator import account_activation_token
 
-from .forms import (PersonalDetailForm,AcademicQualificationForm,EmployemntForm, 
-                    ProfessionalMembershipForm,DeclarationForm,PublicServantForm,ProfessionalQualificationForm,RefereeForm,SkillsAndResponsbilitiesForm,StatutoryAttachmentForm)
+from .forms import *
 from django.http import JsonResponse
 from django.template.loader import render_to_string
 from .models import *
@@ -86,7 +85,7 @@ def personal_detail(request):
             form=PersonalDetailForm(request.POST ,instance=details )
             if form.is_valid():
                 form.save()
-                url = reverse('applicants:referees')
+                url = reverse('applicants:academic_details')
                 messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
                 return HttpResponseRedirect(url)
    
@@ -108,7 +107,7 @@ def personal_detail(request):
                 f=form.save(commit=False)
                 f.applicant=user
                 f.save()
-                url = reverse('applicants:referees')
+                url = reverse('applicants:academic_details')
                 messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
                 return HttpResponseRedirect(url)
 
@@ -445,6 +444,84 @@ def save_employment_form(request, form, template_name):
     data['html_form'] = render_to_string(template_name, context, request=request)
     return JsonResponse(data)
 
+
+@login_required
+def relevant_qualifications(request):
+    user=request.user
+    if user.is_staff:
+        return HttpResponseRedirect('/staffdashboard/') 	
+    professionals = RelevantQualification.objects.filter(applicant=user)
+    if request.method == 'POST' and 'added' in request.POST:
+        form=RelevantQualificationForm(request.POST, request.FILES)
+        if form.is_valid():
+            em=form.save(commit=False)
+            em.applicant =user
+            em.save() 
+            url = reverse('applicants:relevant_qualifications')
+            messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+            return HttpResponseRedirect(url)
+    else:
+        form = ProfessionalQualificationForm()
+    return render(request,'applicants/relevant/relevant.html',{'professionals':professionals,'form':form})
+
+
+
+@login_required
+def add_relevant(request):
+    if request.method == 'POST':
+        form = RelevantQualificationForm(request.POST, request.FILES)
+    else:
+        form = RelevantQualificationForm()
+    return save_relevant_form(request, form, 'applicants/relevant/partial_relevant_create.html')
+
+
+@login_required
+def update_relevant(request, pk):
+    professional = get_object_or_404(RelevantQualification, pk=pk)
+    if request.method == 'POST':
+        form = RelevantQualificationForm(request.POST, request.FILES,instance=professional)
+    else:
+        form = RelevantQualificationForm(instance=professional)
+    return save_relevant_form(request, form,  'applicants/relevant/partial_relevant_update.html')
+
+@login_required
+def delete_relevant(request, pk):
+	user =request.user
+	professional = get_object_or_404(RelevantQualification, pk=pk)
+	data = dict()
+	if request.method == 'POST':
+		professional.delete()
+		data['form_is_valid'] = True  # This is just to play along with the existing code
+		professionals = RelevantQualification.objects.filter(applicant=user)
+		data['html_book_list'] = render_to_string('applicants/relevant/partial_relevant_list.html', {
+		    'professionals': professionals
+		})
+	else:
+		context = {'professional': professional,}
+		data['html_form'] = render_to_string('applicants/relevant/partial_relevant_delete.html',
+		    context,
+		    request=request,
+		)
+	return JsonResponse(data)
+def save_relevant_form(request, form, template_name):
+    data = dict()
+    user = request.user
+    if request.method == 'POST':
+        if form.is_valid():
+            f=form.save(commit=False)
+            f.applicant = user
+            
+            f.save()
+            data['form_is_valid'] = True
+            professionals = RelevantQualification.objects.filter(applicant=user)
+            data['html_book_list'] = render_to_string('applicants/relevant/partial_relevant_list.html', {
+                'professionals': professionals
+            })
+        else:
+            data['form_is_valid'] = False
+    context = {'form': form}
+    data['html_form'] = render_to_string(template_name, context, request=request)
+    return JsonResponse(data)
 
 
 

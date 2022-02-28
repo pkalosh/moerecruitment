@@ -1,0 +1,110 @@
+{% extends 'applicants/base.html' %}
+{% load static %}
+{% load bootstrap3 %}
+{% block profile %}
+{% include 'applicants/links.html' %}
+
+{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-element-list">
+                        <h5 style="color:seagreen">Step 4 of 9</h5>
+                        <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_qualifications' %}">Professional Certifications</a></button>
+                        <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:relevant_qualifications' %}">Relevant Training</a></button>
+
+                       <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_membership' %}">Professional Bodies</a></button>
+
+            <h3>  Relevant Courses and Training Attended lasting not less than One (1) week </h3>
+                      <form role="form" action="." method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row">
+                    {% for field in form %}
+                    <div class="col-md-6">
+                        <label for="{{ field.label }}">{{ field.label_tag }}
+                            {% if field.field.required %}<span class="special_class"
+                                style="color: red">*</span>{% endif %}</label>
+
+                        {% bootstrap_field  field show_label=False %}
+                    </div>
+
+                    {% endfor %}
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="text-align: right;">
+                        <a href="{% url 'applicants:professional_qualifications' %}" class="btn btn-info nextBtn btn-lg " t>Previous
+                        </a>
+                        <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save</button>
+                        <a href="{% url 'applicants:professional_membership' %}" class="btn btn-info nextBtn btn-lg ">Proceed
+                            to the
+                            next level</a>
+                    </div>
+                </div>
+            </form>
+            <hr />
+            <div class="row">
+                <div class="col-md-12 table-responsive">
+                    <table class="table" id="relevant-table">
+                        <thead>
+                            <tr>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Course/Name</th>
+                                <th>Grade</th>
+                                <th>Institution</th>
+
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% include 'applicants/relevant/partial_relevant_list.html' %}
+
+                        </tbody>
+                    </table>
+                    <div class="modal fade" id="modal-relevant">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}
+{% block js_script %}
+<script src="{% static 'relevant.js' %}"></script>
+
+<script>
+    $("#id_county").change(function () {
+        var url = $("#personForm").attr("data-constituencies-url");  // get the url of the `load_cities` view
+        var countyId = $(this).val();  // get the selected country ID from the HTML input
+
+        $.ajax({                       // initialize an AJAX request
+            url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+            data: {
+                'county': countyId       // add the country id to the GET parameters
+            },
+            success: function (data) {   // `data` is the return of the `load_cities` view function
+                $("#id_constituency").html(data);  // replace the contents of the city input with the data that came from the server
+            }
+        });
+
+    });
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "1970:2022",
+        });
+    });
+</script>
+{% endblock %}

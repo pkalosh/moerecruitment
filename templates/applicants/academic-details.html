@@ -10,11 +10,11 @@
 <div class="row">
     <div class="col-md-12">
         <div class="form-element-list">
-                        <h5 style="color:seagreen">Step 3 of 7</h5>
+                        <h5 style="color:seagreen">Step 2 of 9</h5>
 
-                       <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_membership' %}">Professional Bodies</a></button>
-                       <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_qualifications' %}">Professional Certifications</a></button>
-
+                        <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_qualifications' %}">Professional Certifications</a></button>
+                        <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:relevant_qualifications' %}">Relevant  Courses and Training</a></button>
+                        <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_membership' %}">Professional Bodies</a></button>
             <h3> Academic Qualifications</h3>
 
 
@@ -34,10 +34,10 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12" style="text-align: right;">
-                        <a href="{% url 'applicants:ps_serving' %}" class="btn btn-info nextBtn btn-lg ">Previous</a>
+                        <a href="{% url 'applicants:profile' %}" class="btn btn-info nextBtn btn-lg ">Previous</a>
                         <button class="btn btn-success nextBtn btn-lg" type="submit" name="added">Save and add another qualification
 </button>
-                        <a href=" {% url 'applicants:professional_membership' %}" class=" btn btn-info nextBtn btn-lg ">Proceed to the
+                        <a href=" {% url 'applicants:professional_qualifications' %}" class=" btn btn-info nextBtn btn-lg ">Proceed to the
                             next level</a>
                     </div>
                 </div>
