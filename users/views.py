@@ -61,17 +61,17 @@ def register(request):
             except User.DoesNotExist:
                 user=User.objects.create(email=email,is_active=False,is_applicant=True,first_name=first_name, username=email,last_name=surname,
                     password=password)
-                current_site = get_current_site(request)
-                email_subject = 'Account Creation'
-                message = render_to_string('account/verified_email_required.html', {
-                    'user': user,
-                    'domain': current_site.domain,
-                    'uid': urlsafe_base64_encode(force_bytes(user.pk)),
-                    'token': account_activation_token.make_token(user),
-                })
+                # current_site = get_current_site(request)
+                # email_subject = 'Account Creation'
+                # message = render_to_string('account/verify.html', {
+                #     'user': user,                 
+				# 	'domain': current_site.domain,
+                #     'uid': urlsafe_base64_encode(force_bytes(user.pk)),
+                #     'token': account_activation_token.make_token(user),
+                # })
                 to_email = form.cleaned_data.get('email')
                 from django.core.mail import send_mail
-                email = send_mail(email_subject, message,[settings.EMAIL_HOST_USER],[to_email], fail_silently=False)
+                # email = send_mail(email_subject, message,[settings.EMAIL_HOST_USER],[to_email], fail_silently=False)
                 messages.add_message(request, messages.SUCCESS, 'You have successfully registered an account with M.O.E recruitment portal. In order to login kindly confirm your account via a link shared through the email provided in the form')
                 # messages.add_message(request, messages.SUCCESS, 'You have successfully registered an account with M.O.E recruitment portal.')
                 return HttpResponseRedirect('/accounts/login/')

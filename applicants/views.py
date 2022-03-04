@@ -866,12 +866,12 @@ def positions(request):
                 if not PersonalDetail.objects.filter(applicant=user).exists():
                     messages.add_message(request, messages.WARNING, 'You must update your personal details before proceeding')
                     return HttpResponseRedirect('/applicants/profile/')
-                # if not AcademicQualification.objects.filter(applicant=user).exists():
-                #     messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
-                #     return HttpResponseRedirect('/applicants/academic-details/')
-                # if not Employemnt.objects.filter(applicant=user).exists():
-                #     messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
-                #     return HttpResponseRedirect('/applicants/employment-history/')
+                if not AcademicQualification.objects.filter(applicant=user).exists():
+                    messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
+                    return HttpResponseRedirect('/applicants/academic-details/')
+                if not Employemnt.objects.filter(applicant=user).exists():
+                    messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
+                    return HttpResponseRedirect('/applicants/employment-history/')
                 if not Referee.objects.filter(applicant=user).count() == 2:
                     messages.add_message(request, messages.WARNING, 'You must have minimum of  two referee details uploaded before proceeding')
                     return HttpResponseRedirect('/applicants/referees/')
@@ -883,6 +883,20 @@ def positions(request):
                 x =uuid.uuid4().hex[:6].upper()
                 xx =s+x
                 ApplicationTrack.objects.create(applicant=user, vacancy=vacancy, reference=xx)
+                name= user.first_name
+                subject= "Application successfully"
+                email=user.email
+                from_email = settings.DEFAULT_FROM_EMAIL
+                from django.template.loader import render_to_string
+                from django.core.mail import send_mail
+                template_html = 'registration/emails/complete.html'
+                template_text = 'registration/emails/complete.txt'
+                c = {'subject': subject,'email':email, 'name':name}  
+                text_content = render_to_string(template_text, c)
+                html_content = render_to_string(template_html, c)
+                msg = EmailMultiAlternatives(subject, text_content, from_email, [email])
+                msg.attach_alternative(html_content, "text/html")
+                msg.send()
                 messages.add_message(request, messages.SUCCESS, "You have Successfully submitted Your application(s) for selected position(s)")
             return HttpResponseRedirect('/applicants/my-applications/')
         else:
