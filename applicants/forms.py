@@ -93,7 +93,7 @@ class ProfessionalQualificationForm(forms.ModelForm):
     
     class Meta:
         model = ProfessionalQualification
-        exclude = ('applicant',)
+        exclude = ('applicant','specialization')
         widgets = {
             'start_date': forms.DateInput(attrs={'class':'start_date'}),
             'end_date': forms.DateInput(attrs={'class':'end_date'}),

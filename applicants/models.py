@@ -84,6 +84,7 @@ QUESTION=(
 TERMS=(
 	('Permanent & Pensionable', 'Permanent & Pensionable'),
 	('Contract', 'Contract'),
+	('Five year contract renewable once', 'Five year contract renewable once'),
 	)
 
 class StateDepartment(models.Model):
@@ -96,7 +97,7 @@ class Vacancy(models.Model):
 	position = models.CharField(max_length=500, null=True,blank=True)
 	state_department = models.ForeignKey(StateDepartment, on_delete=models.CASCADE,null=True, blank=True)
 	job_reference= models.CharField(max_length=500, null=True,blank=True)
-	minimum_qualification = models.ForeignKey(AcademicLevel, on_delete=models.CASCADE, verbose_name="Minimum Qualification(e.g Bachelors Degree)")
+	minimum_qualification = models.ForeignKey(AcademicLevel,null=True, blank=True, on_delete=models.CASCADE, verbose_name="Minimum Qualification(e.g Bachelors Degree)")
 	expected_level  = models.CharField(max_length=500, verbose_name="Expected Level(e.g Entry Level)")
 	experience_required  = models.CharField(max_length=500, verbose_name="Experience Required(e.g 5 Years)")
 	job_terms  = models.ForeignKey(JobTerm,on_delete=models.CASCADE,null=True,blank=True, verbose_name="Job Terms(e.g Contract)")
@@ -231,7 +232,7 @@ class ProfessionalQualification(models.Model):
 
 class RelevantQualification(models.Model):
 	applicant = models.ForeignKey(User, on_delete=models.CASCADE, null=True,blank=True)
-	course = models.CharField(max_length=500, verbose_name='Course', null=True,blank=True)
+	course = models.CharField(max_length=500, verbose_name='Course/Training', null=True,blank=True)
 	institution = models.CharField(max_length=300,null=True,blank=True)
 	grade = models.CharField(max_length=300)
 	start_date = models.DateField(verbose_name="Start Date")
@@ -257,7 +258,7 @@ class Employemnt(models.Model):
     start_date = models.DateField(verbose_name="Start Date", null=True,blank=True)
     end_date = models.DateField(verbose_name="End Date", null=True,blank=True)
     job_title = models.CharField(max_length=200, verbose_name="Job Title", null=True,blank=True)
-    job_group = models.CharField(max_length=200, verbose_name="Job Group", null=True,blank=True)
+    job_group = models.CharField(max_length=200, verbose_name="Job Group/Grade/Scale", null=True,blank=True)
     gross_monthly_salary = models.CharField(max_length=200, null=True, blank=True,verbose_name="Gross Monthly Salary (Ksh)")
     company = models.CharField(max_length=200, verbose_name="Institution/ Organization", null=True,blank=True)
     duties = models.CharField(max_length=500,verbose_name="Duties/Activities", null=True,blank=True)
