@@ -166,13 +166,13 @@ def rejected(request, slug,id):
 	paginator =Paginator(applicants,500)
 	page =request.GET.get('page')
 	try:
-	    applicants =paginator.page(page)
-	    context_dict['applicants']=applicants
+		applicants =paginator.page(page)
+		context_dict['applicants']=applicants
 	except PageNotAnInteger:
-	    applicants=paginator.page(1)
-	    context_dict['applicants']=applicants
+		applicants=paginator.page(1)
+		context_dict['applicants']=applicants
 	except EmptyPage:
-	    applicants=paginator.page(paginator.num_pages)
+		applicants=paginator.page(paginator.num_pages)
 	context_dict['applicants']=applicants
 	return render(request,'staff/shortlists/shortlisted.html',context_dict)
 
@@ -189,6 +189,17 @@ def applicants(request,id, slug):
 	for obj in applicants:
 		birth = obj.personaldetail.birth_date
 		obj.age = relativedelta(today, birth)
+	context_dict['applicants']=applicants
+	paginator =Paginator(applicants,1)
+	page =request.GET.get('page')
+	try:
+		applicants =paginator.page(page)
+		context_dict['applicants']=applicants
+	except PageNotAnInteger:
+		applicants=paginator.page(1)
+		context_dict['applicants']=applicants
+	except EmptyPage:
+		applicants=paginator.page(paginator.num_pages)
 	context_dict['applicants']=applicants
 	return render(request,'staff/applicants/applicants_list.html',context_dict)
 
