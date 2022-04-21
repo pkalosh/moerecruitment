@@ -20,6 +20,10 @@
 <td>{{applicant.publicservant.date_of_current_appointment}}</td>
       <td>{% for academic in applicant.academicqualification_set.all %}{{forloop.counter}}).
             {{academic.degree}}<br>{% endfor %}</td>
+      <td>{% for academic in applicant.academicqualification_set.all %}{{forloop.counter}}).
+            {{academic.subject_1}} <br>{% endfor %}</td>
+      <td>{% for academic in applicant.academicqualification_set.all %}{{forloop.counter}}).
+                  {{academic.subject_2}} <br>{% endfor %}</td>
       <td>{% for academic in applicant.professionalqualification_set.all %}{{forloop.counter}}).
             {{academic.course}}<br>{% endfor %}</td>
 
@@ -28,13 +32,6 @@
       <td>
             <a href="#" class="label  label-primary js-media-twitter"
                   data-url="{% url 'applicant_profile' applicant.id %}">Full Details</a>
-            <!-- <a href="#full{{applicant.id}}" class="label  label-primary" data-toggle="modal">Full Details  <i class="icon-play3 position-right"></i></a></td> -->
 
-
-            <!--   <button type="button" class="btn bg-teal-300 btn-sm" data-toggle="modal" data-target="#modal_theme_bg_custom">Launch <i class="icon-play3 position-right"></i></button> -->
-
-            <!-- Custom background color -->
-
-            <!-- /custom background color -->
 </tr>
 {% endfor %}
