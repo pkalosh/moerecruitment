@@ -343,17 +343,17 @@ class Migration(migrations.Migration):
                 ('name', models.CharField(max_length=300)),
             ],
         ),
-        migrations.CreateModel(
-            name='StationCounty',
-            fields=[
-                ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('code', models.CharField(blank=True, max_length=10, null=True)),
-                ('county', models.CharField(max_length=200)),
-            ],
-            options={
-                'verbose_name_plural': 'Station Counties',
-            },
-        ),
+        # migrations.CreateModel(
+        #     name='StationCounty',
+        #     fields=[
+        #         ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+        #         ('code', models.CharField(blank=True, max_length=10, null=True)),
+        #         ('county', models.CharField(max_length=200)),
+        #     ],
+        #     options={
+        #         'verbose_name_plural': 'Station Counties',
+        #     },
+        # ),
         migrations.CreateModel(
             name='StatutoryAttachment',
             fields=[
@@ -419,15 +419,15 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Vacancies',
             },
         ),
-        migrations.CreateModel(
-            name='SubCounty',
-            fields=[
-                ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('sub_county', models.CharField(max_length=200)),
-                ('county', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='applicants.county')),
-            ],
-            options={
-                'verbose_name_plural': 'Station Subcounties',
-            },
-        ),
+        # migrations.CreateModel(
+        #     name='SubCounty',
+        #     fields=[
+        #         ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+        #         ('sub_county', models.CharField(max_length=200)),
+        #         ('county', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='applicants.county')),
+        #     ],
+        #     options={
+        #         'verbose_name_plural': 'Station Subcounties',
+        #     },
+        # ),
     ]

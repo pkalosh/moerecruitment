@@ -144,7 +144,7 @@ class StationCounty(models.Model):
 		verbose_name_plural='Station Counties'
 
 class SubCounty(models.Model):
-	county = models.ForeignKey(County,on_delete= models.CASCADE)
+	county = models.ForeignKey(StationCounty,on_delete= models.CASCADE)
 	sub_county=models.CharField(max_length=200)
 
 	class Meta:

@@ -77,16 +77,6 @@ class Migration(migrations.Migration):
         ),
         migrations.AddField(
             model_name='personaldetail',
-            name='placement_county',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='placement_county', to='applicants.stationcounty', verbose_name='palcement County'),
-        ),
-        migrations.AddField(
-            model_name='personaldetail',
-            name='station_sub_county',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='sub_counties', to='applicants.subcounty', verbose_name='Station Sub counties'),
-        ),
-        migrations.AddField(
-            model_name='personaldetail',
             name='tribe',
             field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='applicants.tribe', verbose_name='Ethnicity'),
         ),
