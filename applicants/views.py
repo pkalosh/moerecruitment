@@ -47,6 +47,17 @@ def load_constituencies(request):
     constituencies = Constituency.objects.filter(county_id=county_id)
     return render(request, 'applicants/constituency_dropdown_list_options.html', {'constituencies': constituencies})
 
+def load_sub_counties(request):
+    county_id = request.GET.get('placement_county')
+    sub_counties = SubCounty.objects.filter(county_id=county_id)
+    return render(request, 'applicants/sub_counties_dropdown_list_options.html', {'sub_counties': sub_counties})
+
+def load_station_counties(request):
+    county_id = request.GET.get('placement_county')
+    station_counties = StationCounty.objects.filter(county_id=county_id)
+    return render(request, 'applicants/station_counties_dropdown_list_options.html', {'station_counties': station_counties})
+
+
 def cancel_application(request,id, pk):
     ApplicationTrack.objects.get(id=id,applicant__id=pk).delete()
     messages.add_message(request, messages.SUCCESS, 'You have successfully withdrwan your application. you can submit a new one')

@@ -30,7 +30,8 @@ admin.site.register(University)
 admin.site.register(DegreeQualification)
 admin.site.register(Specialization)
 admin.site.register(StatutoryAttachment)
-
+admin.site.register(SubCounty)
+admin.site.register(StationCounty)
 class ApplicationTrackRemainingAdmin(admin.ModelAdmin):
     search_fields=['applicant__email',]
     list_filter =['vacancy',]

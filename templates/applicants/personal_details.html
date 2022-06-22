@@ -13,7 +13,8 @@
             <h5 style="color:seagreen">Step 1 of 9</h5>
             <h3>Personal Details</h3>
             <form role="form" action="." method="post" enctype="multipart/form-data" id="personForm"
-                data-constituencies-url="{% url 'applicants:ajax_load_constituencies' %}" data-ward-url="{% url 'applicants:ajax_load_wards' %}">
+                data-constituencies-url="{% url 'applicants:ajax_load_constituencies' %}"  data-sub-county-url="{% url 'applicants:ajax_load_sub_counties' %}" 
+                data-ward-url="{% url 'applicants:ajax_load_wards' %}">
                 {% csrf_token %}
                 <div class="row">
                     <div class="col-md-6">
@@ -92,6 +93,21 @@
         });
 
     });
+    
+    $("#id_placement_county").change(function () {
+        var url = $("#personForm").attr("data-sub-county-url");  // get the url of the `load_cities` view
+        var countyId = $(this).val();  // get the selected country ID from the HTML input
 
+        $.ajax({                       // initialize an AJAX request
+            url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+            data: {
+                'placement_county': countyId       // add the country id to the GET parameters
+            },
+            success: function (data) {   // `data` is the return of the `load_cities` view function
+                $("#id_station_sub_county").html(data);  // replace the contents of the city input with the data that came from the server
+            }
+        });
+
+    });
 </script>
 {% endblock %}

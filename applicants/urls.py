@@ -8,6 +8,8 @@ urlpatterns = [
     path('ps_serving/', ps_serving, name="ps_serving"),
 
     path('ajax/load-constituencies/', load_constituencies, name='ajax_load_constituencies'),
+    path('ajax/load-station-counties/', load_station_counties, name='ajax_load_station_counties'),
+    path('ajax/load-sub-counties/', load_sub_counties, name='ajax_load_sub_counties'),
     path('ajax/load-wards/', load_wards, name='ajax_load_wards'),
     #apply
     path('positions/', positions, name="positions"),

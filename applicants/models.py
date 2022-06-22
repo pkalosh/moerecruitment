@@ -134,8 +134,24 @@ class County(models.Model):
 		return self.county
 	class Meta:
 		verbose_name_plural='Counties'
+class StationCounty(models.Model):
+	code = models.CharField(max_length=10,null=True,blank=True)
+	county=models.CharField(max_length=200)
 
+	def __str__(self):
+		return self.county
+	class Meta:
+		verbose_name_plural='Station Counties'
 
+class SubCounty(models.Model):
+	county = models.ForeignKey(County,on_delete= models.CASCADE)
+	sub_county=models.CharField(max_length=200)
+
+	class Meta:
+		verbose_name_plural="Station Subcounties"
+
+	def __str__(self):
+		return self.sub_county
 
 class Constituency(models.Model):
 	county = models.ForeignKey(County,null=True,blank=True,on_delete= models.CASCADE)
@@ -191,7 +207,8 @@ class PersonalDetail(models.Model):
 	dismissed_from_position  =models.CharField(max_length=20, verbose_name="if Yes,state",null=True,blank=True)
 	dismissmisal_reason  =models.CharField(max_length=20, verbose_name="If Yes, State reason (s) for dismissal/removal",null=True,blank=True)
 	effective_date = models.DateField(null=True, blank=True)
-
+	placement_county = models.ForeignKey(StationCounty,null=True,blank=True, related_name="placement_county", verbose_name='Preferred placement/Station County', on_delete=models.CASCADE)
+	station_sub_county = models.ForeignKey(SubCounty,null=True,blank=True, related_name="sub_counties", verbose_name='Preferred placement/Station Sub counties', on_delete=models.CASCADE)
 	#serving = models.CharField(max_length=300)
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 

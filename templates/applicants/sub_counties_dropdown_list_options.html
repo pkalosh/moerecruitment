@@ -1,0 +1,5 @@
+<option value="">---------</option>
+{% for sub_county in sub_counties %}
+{{ sub_county.sub_county }}
+<option value="{{ sub_county.pk }}">{{ sub_county.sub_county }}</option>
+{% endfor %}

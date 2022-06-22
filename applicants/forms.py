@@ -30,17 +30,16 @@ class PersonalDetailForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['constituency'].queryset = Constituency.objects.none()
-
         self.fields['ward'].queryset = Ward.objects.none()
         self.fields['birth_date'].label = 'Date of Birth'
         self.fields['tribe'].required = True
+        self.fields['station_sub_county'].queryset = SubCounty.objects.none()
 
 
         if 'county' in self.data:
             try:
                 county_id = int(self.data.get('county'))
                 self.fields['constituency'].queryset = Constituency.objects.filter(county_id=county_id).order_by('constituent')
-
                 self.fields['ward'].queryset = Ward.objects.filter(county_id=county_id).order_by('ward')
             except (ValueError, TypeError):
                 pass  # invalid input from the client; ignore and fallback to empty City queryset
@@ -48,15 +47,14 @@ class PersonalDetailForm(forms.ModelForm):
             self.fields['constituency'].queryset = self.instance.county.constituency_set.order_by('constituent')
 
             self.fields['ward'].queryset = self.instance.county.ward_set.order_by('ward')
-        # widgets = {
-        #     'constituency': autocomplete.ModelSelect2(url='constituency-autocomplete', 
-        #         attrs={'data-placeholder': 'Constituency ...',},
-        #         ),
-        #     'county_birth': autocomplete.ModelSelect2(url='county-autocomplete', 
-        #         attrs={'data-placeholder': 'County ...',},
-        #         ),
-
-        # }
+        if 'placement_county' in self.data:
+            try:
+                county_id = int(self.data.get('placement_county'))
+                self.fields['station_sub_county'].queryset = SubCounty.objects.filter(county_id=county_id)
+            except (ValueError, TypeError):
+                pass  # invalid input from the client; ignore and fallback to empty City queryset
+        elif self.instance.pk:
+            self.fields['station_sub_county'].queryset = self.instance.county.subcounty_set.order_by('sub_county')
 
 class AcademicQualificationForm(forms.ModelForm):
     class Meta:
