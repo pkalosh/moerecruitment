@@ -234,6 +234,18 @@ class AcademicQualification(models.Model):
 	def __str__(self):
 		return self.applicant.username
 
+class SecondaryQualification(models.Model):
+	applicant = models.ForeignKey(User, on_delete=models.CASCADE, null=True,blank=True)
+	year = models.CharField(max_length=200,verbose_name="Completion Year, eg. 2019,2020",null=True,blank=True)
+	secondary_school = models.CharField(max_length=300, null=True,blank=True,verbose_name="Secondary/High school?")
+	vacancy = models.ForeignKey(Vacancy,null=True,blank=True, on_delete=models.CASCADE)
+	grade = models.CharField(max_length=200, null=True,blank=True, verbose_name="Grade: eg, A, A+, or GPA")
+	certificate_number = models.CharField(max_length=500, verbose_name="Certificate Serial Number")
+	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
+
+	def __str__(self):
+		return self.applicant.username
+
 class ProfessionalQualification(models.Model):
 	applicant = models.ForeignKey(User, on_delete=models.CASCADE, null=True,blank=True)
 	course = models.CharField(max_length=500, verbose_name='Course', null=True,blank=True)

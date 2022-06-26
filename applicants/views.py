@@ -189,7 +189,9 @@ def academic_details(request):
     if user.is_staff:
         return HttpResponseRedirect('/staffdashboard/')
     qualifications = AcademicQualification.objects.filter(applicant=user)
+    sec_qualifications = SecondaryQualification.objects.filter(applicant=user)
     form=AcademicQualificationForm()
+    form2=SecQualificationForm()
     if request.method == 'POST' and "added" in request.POST:
         form=AcademicQualificationForm(request.POST)
         if form.is_valid():# and appquestionform.is_valid():
@@ -199,10 +201,26 @@ def academic_details(request):
             url = reverse('applicants:academic_details')
             messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
             return HttpResponseRedirect(url)
+    elif request.method == 'POST' and "add_sec" in request.POST:
+        form=SecQualificationForm(request.POST)
+        if form.is_valid():# and appquestionform.is_valid():
+            f=form.save(commit=False)
+            f.applicant=user
+            f.save()
+            url = reverse('applicants:academic_details')
+            messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
+            return HttpResponseRedirect(url)
     else:
         form=AcademicQualificationForm()
+        form2=SecQualificationForm()
+
         
-    return render(request,'applicants/academic-details.html',{'form':form,'qualifications':qualifications})
+    return render(request,'applicants/academic-details.html',{
+                        'form':form,
+                        'form2':form2,
+                        'qualifications':qualifications,
+                        'sec_qualifications':sec_qualifications
+                        })
    
 
 @login_required
@@ -877,6 +895,9 @@ def positions(request):
                 if not PersonalDetail.objects.filter(applicant=user).exists():
                     messages.add_message(request, messages.WARNING, 'You must update your personal details before proceeding')
                     return HttpResponseRedirect('/applicants/profile/')
+                if not SecondaryQualification.objects.filter(applicant=user).exists():
+                    messages.add_message(request, messages.WARNING, 'You must update your KCSE qualifications before proceeding')
+                    return HttpResponseRedirect('/applicants/academic-details/')
                 if not AcademicQualification.objects.filter(applicant=user).exists():
                     messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
                     return HttpResponseRedirect('/applicants/academic-details/')
@@ -935,6 +956,9 @@ def complete(request, slug,id):
     if not PersonalDetail.objects.filter(applicant=user).exists():
         messages.add_message(request, messages.WARNING, 'You must update your personal details before proceeding')
         return HttpResponseRedirect('/applicants/profile/')
+    if not SecondaryQualification.objects.filter(applicant=user).exists():
+        messages.add_message(request, messages.WARNING, 'You must update your KCSE qualifications before proceeding')
+        return HttpResponseRedirect('/applicants/academic-details/')
     if not AcademicQualification.objects.filter(applicant=user).exists():
         messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
         return HttpResponseRedirect('/applicants/academic-details/')

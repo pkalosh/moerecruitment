@@ -1,0 +1,12 @@
+{% for qualification in sec_qualifications %}
+<tr>
+  <td>{{qualification.year}}</td>
+  <td>{{qualification.secondary_school}}</td>
+  <td>{{qualification.grade}}</td>
+  <td>{{qualification.certificate_number}}</td>
+  <td><a href="#" class="btn btn-sm btn-primary js-update-academic"
+      data-url="{% url 'applicants:update_academic' qualification.id %}"><span class="glyphicon glyphicon-edit"></span></a> 
+  </td>
+
+</tr>
+{% endfor %}

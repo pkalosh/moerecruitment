@@ -11,6 +11,56 @@
     <div class="col-md-12">
         <div class="form-element-list">
                         <h5 style="color:seagreen">Step 2 of 9</h5>
+        <h3>Secondary/High School Qualification</h3>
+        <form role="form" action="." method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row">
+                {% for field in form2 %}
+                <div class="col-md-4">
+                    <label for="{{ field.label }}">{{ field.label_tag }}
+                        {% if field.field.required %}<span class="special_class"
+                            style="color: red">*</span>{% endif %}</label>
+
+                    {% bootstrap_field  field show_label=False %}
+                </div>
+
+                {% endfor %}
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="text-align: right;">
+                    <button class="btn btn-success nextBtn btn-lg" type="submit" name="add_sec">Save
+</button>
+                   
+                </div>
+            </div>
+        </form>
+        <hr />
+        <div class=" row">
+            <div class="col-md-12 table-responsive">
+                <table class="table" id="academic-table1">
+                    <thead>
+                        <tr>
+                            <th>Year of Completion</th>
+                            <th>School Name</th>
+                            <th>Grade</th>
+                            <th>Cert Number</th>
+                            <th>Action</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% include 'applicants/partial1_academic_list.html' %}
+
+                    </tbody>
+                </table>
+                <div class="modal fade" id="modal-academic1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
                         <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:professional_qualifications' %}">Professional Certifications</a></button>
                         <button class="btn btn-primary" style="background-color: #FFF">  <a href="{% url 'applicants:relevant_qualifications' %}">Relevant  Courses and Training</a></button>

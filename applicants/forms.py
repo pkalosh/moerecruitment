@@ -61,6 +61,11 @@ class AcademicQualificationForm(forms.ModelForm):
         model = AcademicQualification
         exclude = ('applicant','vacancy','subject_1','subject_2')
 
+class SecQualificationForm(forms.ModelForm):
+    class Meta:
+        model = SecondaryQualification
+        exclude = ('applicant','vacancy')
+
 class EmployemntForm(forms.ModelForm):
     start_date = forms.DateField(widget=DateInput())
     end_date = forms.DateField(widget=DateInput())
