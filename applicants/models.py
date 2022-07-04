@@ -208,11 +208,11 @@ class PersonalDetail(models.Model):
 	dismissmisal_reason  =models.CharField(max_length=20, verbose_name="If Yes, State reason (s) for dismissal/removal",null=True,blank=True)
 	effective_date = models.DateField(null=True, blank=True)
 	placement_county = models.ForeignKey(StationCounty,null=True,blank=True, related_name="placement_county", verbose_name='First Preferred placement/Station County', on_delete=models.CASCADE)
-	station_sub_county = models.ForeignKey(SubCounty,null=True,blank=True, related_name="sub_counties", verbose_name='First Preferred placement/Station Sub counties', on_delete=models.CASCADE)
+	station_sub_county = models.ForeignKey(SubCounty,null=True,blank=True, related_name="sub_counties", verbose_name='First Preferred placement/Station Sub county', on_delete=models.CASCADE)
 	placement_county1 = models.ForeignKey(StationCounty,null=True,blank=True, related_name="placement_county1", verbose_name='Second Preferred placement/Station County', on_delete=models.CASCADE)
-	station_sub_county1 = models.ForeignKey(SubCounty,null=True,blank=True, related_name="sub_counties1", verbose_name='Second Preferred placement/Station Sub counties', on_delete=models.CASCADE)
+	station_sub_county1 = models.ForeignKey(SubCounty,null=True,blank=True, related_name="sub_counties1", verbose_name='Second Preferred placement/Station Sub county', on_delete=models.CASCADE)
 	placement_county2 = models.ForeignKey(StationCounty,null=True,blank=True, related_name="placement_county2", verbose_name='Third Preferred placement/Station County', on_delete=models.CASCADE)
-	station_sub_county2 = models.ForeignKey(SubCounty,null=True,blank=True, related_name="sub_counties2", verbose_name='Third Preferred placement/Station Sub counties', on_delete=models.CASCADE)
+	station_sub_county2 = models.ForeignKey(SubCounty,null=True,blank=True, related_name="sub_counties2", verbose_name='Third Preferred placement/Station Sub county', on_delete=models.CASCADE)
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 
 
