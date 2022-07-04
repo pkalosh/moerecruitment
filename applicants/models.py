@@ -141,14 +141,14 @@ class StationCounty(models.Model):
 	def __str__(self):
 		return self.county
 	class Meta:
-		verbose_name_plural='Station Counties'
+		verbose_name_plural='Station County'
 
 class SubCounty(models.Model):
 	county = models.ForeignKey(StationCounty,on_delete= models.CASCADE)
 	sub_county=models.CharField(max_length=200)
 
 	class Meta:
-		verbose_name_plural="Station Subcounties"
+		verbose_name_plural="Station Subcounty"
 
 	def __str__(self):
 		return self.sub_county
@@ -239,8 +239,8 @@ class SecondaryQualification(models.Model):
 	year = models.CharField(max_length=200,verbose_name="Completion Year, eg. 2019,2020",null=True,blank=True)
 	secondary_school = models.CharField(max_length=300, null=True,blank=True,verbose_name="Secondary/High school?")
 	vacancy = models.ForeignKey(Vacancy,null=True,blank=True, on_delete=models.CASCADE)
-	grade = models.CharField(max_length=200, null=True,blank=True, verbose_name="Grade: eg, A, A+, or GPA")
-	certificate_number = models.CharField(max_length=500, verbose_name="Certificate Serial Number")
+	grade = models.CharField(max_length=200, null=True,blank=True, verbose_name="KCSE Grade: eg, A, A+, or GPA")
+	certificate_number = models.CharField(max_length=500, verbose_name="KCSE Certificate Serial Number")
 	date_submitted = models.DateTimeField(auto_now_add=True,null=True,blank=True)
 
 	def __str__(self):

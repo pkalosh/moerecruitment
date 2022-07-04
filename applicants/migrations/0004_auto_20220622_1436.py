@@ -7,7 +7,7 @@ import django.db.models.deletion
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('applicants', '0003_auto_20220622_1416'),
+        ('applicants', '0002_auto_20220621_1731'),
     ]
 
     operations = [

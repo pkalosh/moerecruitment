@@ -4,3 +4,4 @@ local_settings.py
 *.pyc
 media_files/
 sendgrid.env
+local_settings.py

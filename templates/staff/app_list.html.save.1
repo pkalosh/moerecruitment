@@ -1,0 +1,58 @@
+{% load bootstrap3 %}
+{% for applicant in applicants %}
+
+<tr>
+
+  <td>{% for application in applicant.applicant.applicationtrack_set.all %}
+    {% if  application.vacancy == job %}{{application.reference}} {% endif %} {% endfor %}</td>
+  <td>{{applicant.applicant.first_name|title}} {{applicant.applicant.last_name|title}}</td>
+  <td>{{applicant.applicant.personaldetail.id_number}}</td>
+ <td>{{applicant.applicant.personaldetail.kra_pin}}</td>
+  <td>{{applicant.age.years}}</td>
+  <!-- <td></td>
+                                                                            <td></td>
+                                                                            <td></td> -->
+  <td>{{applicant.applicant.email}}</td>
+  <td>{{applicant.applicant.personaldetail.gender}}</td>
+
+  <td>{{applicant.applicant.personaldetail.county}}</td>
+	<td>
+</td>
+            <td>{{applicant.applicant.personaldetail.tribe}}</td>
+ <td>{{applicant.applicant.personaldetail.disability}} {{ applicant.applicant.personaldetail.disability_reason}}</td>
+  <td>{% for application in applicant.applicant.applicationtrack_set.all %}
+
+    {% if  application.vacancy == job %}{{application.vacancy.job_reference}} {% endif %} {% endfor %}</td>
+<td>{{applicant.applicant.publicservant.job_group}}</td>
+<td>{{applicant.applicant.publicservant.date_of_current_appointment}}</td>
+<td>{% for x in applicant.applicant.professionalqualification_set.all %}
+  {{x.course}}
+  {% endfor %}
+</td>
+<td>{% for x in applicant.applicant.academicqualification_set.all %}Degree:
+{{x.degree }}, Honors:{{x.honors}},subject:{{x.subject_1 }},subject:{{x.subject_2}},University: {{x.university_name}}{% endfor %}
+</td>
+<td>{% for x in applicant.applicant.employemnt_set.all %}
+{{x.job_title }}, {{x.company}},{{x.duties }}{% endfor %}
+</td>
+
+<td>
+  {% for application in applicant.applicant.applicationtrack_set.all %}
+  {% if application.pending == True %}
+  {{application.reason_pending}}
+  {% endif %}
+  {% if application.rejected == True %}
+  {{application.reason}}
+  {% endif %}
+  {% endfor %}
+ <td>
+
+    <a href="{% url 'conduct_pending_shortlisting' job.slug job.id  %} " class="button  btn btn-sm btn-primary js-media-twitter"
+       >Amend pending list</a>
+
+    <a href=" {% url 'conduct_rejected_shortlisting' job.slug job.id %}" class="button  btn btn-sm btn-success js-media-twitter">Amend Rejected</a>
+        <a href=" {% url 'conduct_shortlisted_shortlisting' job.slug job.id %}" class="button  btn btn-sm btn-success js-media-twitter">Amend Shirtlisted</a>
+  </td>
+
+</tr>
+{% endfor %}
