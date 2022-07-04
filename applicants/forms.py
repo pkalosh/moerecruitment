@@ -34,6 +34,8 @@ class PersonalDetailForm(forms.ModelForm):
         self.fields['birth_date'].label = 'Date of Birth'
         self.fields['tribe'].required = True
         self.fields['station_sub_county'].queryset = SubCounty.objects.none()
+        self.fields['station_sub_county1'].queryset = SubCounty.objects.none()
+        self.fields['station_sub_county2'].queryset = SubCounty.objects.none()
 
 
         if 'county' in self.data:
@@ -55,6 +57,22 @@ class PersonalDetailForm(forms.ModelForm):
                 pass  # invalid input from the client; ignore and fallback to empty City queryset
         elif self.instance.pk:
             self.fields['station_sub_county'].queryset = self.instance.county.subcounty_set.order_by('sub_county')
+        if 'placement_county1' in self.data:
+            try:
+                county_id = int(self.data.get('placement_county1'))
+                self.fields['station_sub_county1'].queryset = SubCounty.objects.filter(county_id=county_id)
+            except (ValueError, TypeError):
+                pass  # invalid input from the client; ignore and fallback to empty City queryset
+        elif self.instance.pk:
+            self.fields['station_sub_county1'].queryset = self.instance.county.subcounty_set.order_by('sub_county')
+        if 'placement_county2' in self.data:
+            try:
+                county_id = int(self.data.get('placement_county2'))
+                self.fields['station_sub_county2'].queryset = SubCounty.objects.filter(county_id=county_id)
+            except (ValueError, TypeError):
+                pass  # invalid input from the client; ignore and fallback to empty City queryset
+        elif self.instance.pk:
+            self.fields['station_sub_county2'].queryset = self.instance.county.subcounty_set.order_by('sub_county')
 
 class AcademicQualificationForm(forms.ModelForm):
     class Meta:

@@ -52,6 +52,28 @@ def load_sub_counties(request):
     sub_counties = SubCounty.objects.filter(county_id=county_id)
     return render(request, 'applicants/sub_counties_dropdown_list_options.html', {'sub_counties': sub_counties})
 
+def load_sub_counties1(request):
+    county_id = request.GET.get('placement_county1')
+    sub_counties1 = SubCounty.objects.filter(county_id=county_id)
+    return render(request, 'applicants/sub_counties_dropdown_list_options1.html', {'sub_counties1': sub_counties1})
+
+
+def load_sub_counties2(request):
+    county_id = request.GET.get('placement_county2')
+    sub_counties2 = SubCounty.objects.filter(county_id=county_id)
+    return render(request, 'applicants/sub_counties_dropdown_list_options2.html', {'sub_counties2': sub_counties2})
+
+
+
+
+
+
+
+
+
+
+
+
 def load_station_counties(request):
     county_id = request.GET.get('placement_county')
     station_counties = StationCounty.objects.filter(county_id=county_id)

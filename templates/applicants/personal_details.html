@@ -13,7 +13,10 @@
             <h5 style="color:seagreen">Step 1 of 9</h5>
             <h3>Personal Details</h3>
             <form role="form" action="." method="post" enctype="multipart/form-data" id="personForm"
-                data-constituencies-url="{% url 'applicants:ajax_load_constituencies' %}"  data-sub-county-url="{% url 'applicants:ajax_load_sub_counties' %}" 
+                data-constituencies-url="{% url 'applicants:ajax_load_constituencies' %}"  
+                data-sub-county-url="{% url 'applicants:ajax_load_sub_counties' %}" 
+                data-sub-county-url1="{% url 'applicants:ajax_load_sub_counties1' %}" 
+                data-sub-county-url2="{% url 'applicants:ajax_load_sub_counties2' %}" 
                 data-ward-url="{% url 'applicants:ajax_load_wards' %}">
                 {% csrf_token %}
                 <div class="row">
@@ -26,16 +29,50 @@
                     </div>
                 </div>
                 <div class="row">
-                    {% for field in form %}
                     <div class="col-md-4">
-                        <label for="{{ field.label }}">{{ field.label_tag }}
-                            {% if field.field.required %}<span class="special_class"
-                                style="color: red">*</span>{% endif %}</label>
+                        {% bootstrap_field form.title %}
+                        {% bootstrap_field form.kra_pin %}
+                        {% bootstrap_field form.tribe %}
+                        {% bootstrap_field form.ward %}
+                        {% bootstrap_field form.postal_code %}
+                        {% bootstrap_field form.alternative_contact_person %}
+                        {% bootstrap_field form.disability_reason %}
+                        {% bootstrap_field form.arrested_reason %}
+                        {% bootstrap_field form.effective_date %}
+                    </div>
+                    <div class="col-md-4">
+                        {% bootstrap_field form.birth_date %}
+                        {% bootstrap_field form.gender %}
+                        {% bootstrap_field form.county %}
+                        {% bootstrap_field form.mobile %}
+                        {% bootstrap_field form.town %}
+                        {% bootstrap_field form.alternative_contact_mobile %}
+                        {% bootstrap_field form.nc_registration_no %}
+                        {% bootstrap_field form.dismissed_from_position %}
+                    </div>
+                    <div class="col-md-4">
+                        {% bootstrap_field form.id_number %}
+                        {% bootstrap_field form.Nationality %}
+                        {% bootstrap_field form.constituency %}
+                        {% bootstrap_field form.postal_address %}
+                        {% bootstrap_field form.marital_status %}
+                        {% bootstrap_field form.disability %}
+                        {% bootstrap_field form.arrested %}
+                        {% bootstrap_field form.dismissmisal_reason %}
+                    </div>
+                    <div class="col-md-6">
+                        {% bootstrap_field form.placement_county %}
+                        {% bootstrap_field form.placement_county1 %}
+                        {% bootstrap_field form.placement_county2 %}
 
-                        {% bootstrap_field  field show_label=False %}
+                    </div>
+                    <div class="col-md-6">
+                        {% bootstrap_field form.station_sub_county %}
+                        {% bootstrap_field form.station_sub_county1 %}
+                        {% bootstrap_field form.station_sub_county2 %}
+
                     </div>
 
-                    {% endfor %}
                 </div>
                 <div class="row">
                     <div class="col-md-12" style="text-align: right;">
@@ -105,6 +142,36 @@
             },
             success: function (data) {   // `data` is the return of the `load_cities` view function
                 $("#id_station_sub_county").html(data);  // replace the contents of the city input with the data that came from the server
+            }
+        });
+
+    });
+    $("#id_placement_county1").change(function () {
+        var url = $("#personForm").attr("data-sub-county-url1");  // get the url of the `load_cities` view
+        var countyId = $(this).val();  // get the selected country ID from the HTML input
+
+        $.ajax({                       // initialize an AJAX request
+            url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+            data: {
+                'placement_county1': countyId       // add the country id to the GET parameters
+            },
+            success: function (data) {   // `data` is the return of the `load_cities` view function
+                $("#id_station_sub_county1").html(data);  // replace the contents of the city input with the data that came from the server
+            }
+        });
+
+    });
+    $("#id_placement_county2").change(function () {
+        var url = $("#personForm").attr("data-sub-county-url2");  // get the url of the `load_cities` view
+        var countyId = $(this).val();  // get the selected country ID from the HTML input
+
+        $.ajax({                       // initialize an AJAX request
+            url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+            data: {
+                'placement_county2': countyId       // add the country id to the GET parameters
+            },
+            success: function (data) {   // `data` is the return of the `load_cities` view function
+                $("#id_station_sub_county2").html(data);  // replace the contents of the city input with the data that came from the server
             }
         });
 

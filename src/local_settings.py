@@ -2,10 +2,10 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
 
-        'NAME': 'moerecruit2022_db',
+        'NAME': 'moe_lat',
         #'NAME': 'makueni_db',
         'USER':'root',
-        'PASSWORD':'@#2018.GURUZ',
+        'PASSWORD':'Password123!',
         # 'PASSWORD':'dorcas88',
         'HOST':'localhost',
     }
@@ -13,7 +13,7 @@ DATABASES = {
 
 SECRET_KEY = 'd6sc!2(77urzfm4e2hpny*vjkhrxu^sf^9vx&52fy)*b3zt*4%'
 
-DEBUG = False
+DEBUG = True
 
 MAILER_EMAIL_MAX_BATCH = None  # integer or None
 MAILER_EMAIL_MAX_DEFERRED = None  # integer or None
