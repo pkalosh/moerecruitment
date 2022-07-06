@@ -913,9 +913,9 @@ def positions(request):
                 if not SecondaryQualification.objects.filter(applicant=user).exists():
                     messages.add_message(request, messages.WARNING, 'You must update your KCSE qualifications before proceeding')
                     return HttpResponseRedirect('/applicants/academic-details/')
-                if not AcademicQualification.objects.filter(applicant=user).exists():
-                    messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
-                    return HttpResponseRedirect('/applicants/academic-details/')
+                # if not AcademicQualification.objects.filter(applicant=user).exists():
+                #     messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
+                #     return HttpResponseRedirect('/applicants/academic-details/')
                 if not Employemnt.objects.filter(applicant=user).exists():
                     messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
                     return HttpResponseRedirect('/applicants/employment-history/')
@@ -974,9 +974,9 @@ def complete(request, slug,id):
     if not SecondaryQualification.objects.filter(applicant=user).exists():
         messages.add_message(request, messages.WARNING, 'You must update your KCSE qualifications before proceeding')
         return HttpResponseRedirect('/applicants/academic-details/')
-    if not AcademicQualification.objects.filter(applicant=user).exists():
-        messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
-        return HttpResponseRedirect('/applicants/academic-details/')
+    # if not AcademicQualification.objects.filter(applicant=user).exists():
+    #     messages.add_message(request, messages.WARNING, 'You must update your academic qualifications before proceeding')
+    #     return HttpResponseRedirect('/applicants/academic-details/')
     if not Employemnt.objects.filter(applicant=user).exists():
         messages.add_message(request, messages.WARNING, 'You must update your employment history before proceeding')
         return HttpResponseRedirect('/applicants/employment-history/')
