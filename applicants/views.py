@@ -67,13 +67,6 @@ def load_sub_counties2(request):
 
 
 
-
-
-
-
-
-
-
 def load_station_counties(request):
     county_id = request.GET.get('placement_county')
     station_counties = StationCounty.objects.filter(county_id=county_id)
