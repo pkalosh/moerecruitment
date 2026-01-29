@@ -10,4 +10,5 @@ urlpatterns = [
     path('email/resend-activation/', AccountEmailActivateView.as_view(), name='resend-activation'),
     path('login/', LoginView.as_view(), name='login'),
     path('register/', register, name='register'),
+    path('logout/', CustomLogoutView.as_view(), name='logout'),
 ]

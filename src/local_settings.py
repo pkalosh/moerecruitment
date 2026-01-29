@@ -2,7 +2,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
 
-        'NAME': 'moe_lat',
+        'NAME': 'moe',
         #'NAME': 'makueni_db',
         'USER':'root',
         'PASSWORD':'Password123!',

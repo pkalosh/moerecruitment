@@ -30,8 +30,7 @@ urlpatterns = [
     path('', include('adminspanel.urls')),
     path('summernote/', include('django_summernote.urls')),
     path('accounts/', include(('users.urls','account'),namespace='accounts')),
-    path('account/', include('users.passwords.urls')),
-    path('logout/', LogoutView.as_view(), name='logout'),
+    path('account/', include('users.passwords.urls'))
     
 ]
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

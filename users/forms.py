@@ -1,23 +1,23 @@
 from django import forms
 from django.forms import ModelForm
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.forms import ReadOnlyPasswordHashField
 from django.core.exceptions import ValidationError
 from functools import partial
-DateInput = partial(forms.DateInput, {'class': 'datepicker'})
-from src.validators import *
-from django.core.validators import MaxValueValidator, MinValueValidator
-from django.core.validators import RegexValidator
-from .signals import user_logged_in
-from django.contrib.auth import authenticate, login
 from django.urls import reverse
-from users.models import *
+from django.contrib.auth import authenticate, login
 from django.utils.safestring import mark_safe
 
-INDETIFICATION=[
-    ('ID',"ID"),
-    ('PASSPORT',"PASSPORT"),
-    ('REFUGEE PASS',"REFUGEE PASS")]
+from users.models import User, EmailActivation
+from .signals import user_logged_in
+
+DateInput = partial(forms.DateInput, {'class': 'datepicker'})
+
+INDETIFICATION = [
+    ('ID', "ID"),
+    ('PASSPORT', "PASSPORT"),
+    ('REFUGEE PASS', "REFUGEE PASS")
+]
 
 
 class ReactivateEmailForm(forms.Form):
@@ -28,45 +28,43 @@ class ReactivateEmailForm(forms.Form):
         qs = EmailActivation.objects.email_exists(email)
         if not qs.exists():
             register_link = reverse('register')
-            msg = """This email does not exist, would you like to register?. click <a href="{link}"> Register</a>?
-                        """.format(link=register_link)
-            raise forms.ValidationError(mark_safe(msg))
+            msg = mark_safe(
+                f'This email does not exist. Would you like to register? '
+                f'Click <a href="{register_link}">Register</a>.'
+            )
+            raise ValidationError(msg)
         return email
 
+
 class UserAdminCreationForm(forms.ModelForm):
-    #form fro creating password, includes all fields plus repeated password field
-    password1   = forms.CharField(label="password", widget=forms.PasswordInput)
-    password2   = forms.CharField(label="Password Confirmation", widget=forms.PasswordInput)
+    password1 = forms.CharField(label="Password", widget=forms.PasswordInput)
+    password2 = forms.CharField(label="Password Confirmation", widget=forms.PasswordInput)
 
     class Meta:
         model = User
-        fields = ('email','first_name',)
-
+        fields = ('email', 'first_name',)
 
     def clean_password2(self):
         password1 = self.cleaned_data.get('password1')
         password2 = self.cleaned_data.get('password2')
         if password1 and password2 and password1 != password2:
-            raise forms.ValidationError("Password do not match")
+            raise ValidationError("Passwords do not match")
         return password2
 
     def save(self, commit=True):
-        user = super(UserAdminCreationForm, self).save(commit=False)
+        user = super().save(commit=False)
         user.set_password(self.cleaned_data['password1'])
         if commit:
             user.save()
         return user
 
 
-
 class UserAdminChangeForm(forms.ModelForm):
-
     password = ReadOnlyPasswordHashField()
 
     class Meta:
         model = User
-        fields = ('email','first_name', 'password', 'is_active')
-
+        fields = ('email', 'first_name', 'password', 'is_active')
 
     def clean_password(self):
         return self.initial['password']
@@ -78,61 +76,64 @@ class LoginForm(forms.Form):
 
     def __init__(self, request, *args, **kwargs):
         self.request = request
-        super(LoginForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
     def clean(self):
-        request = self.request
         data = self.cleaned_data
         email = data.get('email')
         password = data.get('password')
-        qs = User.objects.filter(email=email)
+        user = authenticate(self.request, username=email, password=password)
 
-
-
-        user = authenticate(request, username=email, password=password)
         if user is None:
-            raise  forms.ValidationError("Invalid Credentials")
-        if user.verified_by:
+            raise ValidationError("Invalid credentials")
 
-            login(request, user)
+        if getattr(user, 'verified_by', None):
+            # Log in the user
+            login(self.request, user)
             self.user = user
 
-            user_logged_in.send(user.__class__, instance=user, request=request)
-        
+            # Trigger custom signal
+            user_logged_in.send(sender=user.__class__, instance=user, request=self.request)
+
         return data
 
 
 class RegisterForm(forms.ModelForm):
-    #form fro creating password, includes all fields plus repeated password field
-    password1   = forms.CharField(label="password", widget=forms.PasswordInput)
-    password2   = forms.CharField(label="Password Confirmation", widget=forms.PasswordInput)
+    password1 = forms.CharField(label="Password", widget=forms.PasswordInput)
+    password2 = forms.CharField(label="Password Confirmation", widget=forms.PasswordInput)
 
     class Meta:
         model = User
-        fields = (
-                    'first_name',
-                    'last_name',
-                    'email',
-
-                    
-                )
-
+        fields = ('first_name', 'last_name', 'email')
 
     def clean_password2(self):
         password1 = self.cleaned_data.get('password1')
         password2 = self.cleaned_data.get('password2')
         if password1 and password2 and password1 != password2:
-            raise forms.ValidationError("Password do not match")
+            raise ValidationError("Passwords do not match")
         return password2
 
     def save(self, commit=True):
-        user = super(RegisterForm, self).save(commit=False)
+        user = super().save(commit=False)
         user.set_password(self.cleaned_data['password1'])
         user.is_active = True
         user.username = self.cleaned_data['email']
-        user.is_applicant = True # you can send confirmation email
-        # obj = EmailActivation.objects.create(user=user)
-        # obj.send_activation_email()
+        user.is_applicant = True
         if commit:
             user.save()
+        return user
+
+    # ⚡ REQUIRED FOR DJANGO ALLAUTH
+    def signup(self, request, user):
+        """
+        Called by Allauth after creating the user.
+        Sets additional fields and saves the user.
+        """
+        user.first_name = self.cleaned_data.get('first_name')
+        user.last_name = self.cleaned_data.get('last_name')
+        user.username = self.cleaned_data.get('email')
+        user.is_active = True
+        user.is_applicant = True
+        user.set_password(self.cleaned_data['password1'])
+        user.save()
         return user

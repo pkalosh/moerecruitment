@@ -178,11 +178,11 @@
 
               {% endif %}
               {% for num in scores.paginator.page_range %}
-              {% ifequal num scores.number %}
+              {% if num == scores.number %}
               <li><span class="current" style="background-color:#03a9f4; color: white;"><b>{{ num }}</b></span></li>
               {% else %}
               <li> <a href="?page={{ num }}"> {{ num }}</a></li>
-              {% endifequal %}
+              {% endif %}
               {% endfor %}
               {% if scores.has_next %}
               <li> <a href="?page={{ scores.next_page_number }}">Next </a></li>

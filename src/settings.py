@@ -9,40 +9,36 @@ https://docs.djangoproject.com/en/3.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/3.1/ref/settings/
 """
+
 import os
-#from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-
-#BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-# BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
+ALLOWED_HOSTS = ['127.0.0.1', '197.136.141.32', 'recruitment.education.go.ke']
 
-ALLOWED_HOSTS = ['127.0.0.1','41.204.161.196','recruitment.education.go.ke']
+SITE_ID = 1
 
-
-SITE_ID =1
 # Application definition
-
 INSTALLED_APPS = [
+
     'django.contrib.admin',
+    'users',
+
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.sites',
     'django.contrib.staticfiles',
+
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
-    'users',
+
     'applicants',
     'interviews',
     'adminspanel',
@@ -63,24 +59,23 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    "allauth.account.middleware.AccountMiddleware",  # Allauth middleware
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
-    
 ]
-
 
 ROOT_URLCONF = 'src.urls'
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR,'templates')],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
-                'django.template.context_processors.request',
+                'django.template.context_processors.request',  # required by allauth
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -90,81 +85,55 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'src.wsgi.application'
 
-
-
+# Password validation
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-
 # Internationalization
-# https://docs.djangoproject.com/en/3.1/topics/i18n/
-
 LANGUAGE_CODE = 'en-us'
-
 TIME_ZONE = 'Africa/Nairobi'
 USE_I18N = True
-
 USE_L10N = True
-
 USE_TZ = True
 
-
-
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/2.2/howto/static-files/
-
+# Static and media files
 AUTH_USER_MODEL = 'users.User'
 STATIC_URL = '/static/'
-STATICFILES_DIRS=[os.path.join(BASE_DIR,'static')]
-STATIC_ROOT=os.path.join(BASE_DIR,'static_files')
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+STATIC_ROOT = os.path.join(BASE_DIR, 'static_files')
 
-MEDIA_URL='/media/'
-MEDIA_ROOT=os.path.join(BASE_DIR,'media_files')
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media_files')
 
+# Allauth settings (updated to latest)
 ACCOUNT_SIGNUP_FORM_CLASS = 'users.forms.RegisterForm'
 
-ACCOUNT_EMAIL_REQUIRED=True
-LOGIN_REDIRECT_URL='/accounts/check/'
-ACCOUNT_AUTHENTICATION_METHOD="email"
+ACCOUNT_LOGIN_METHODS = {'email'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
 
-ACCOUNT_CONFIRM_EMAIL_ON_GET =False
-ACCOUNT_LOGOUT_REDIRECT_URL='/'
-ACCOUNT_SIGNUP_PASSWORD_VERIFICATION=True
-ACCOUNT_UNIQUE_EMAIL=True
-ACCOUNT_USERNAME_REQUIRED=False
-ACCOUNT_PASSWORD_MIN_LENGTH=8
-ACCOUNT_LOGOUT_ON_GET= True
-ACCOUNT_EMAIL_VERIFICATION ="none"
-
-LOGOUT_REDIRECT_URL = '/'
-
+ACCOUNT_CONFIRM_EMAIL_ON_GET = False
+ACCOUNT_LOGOUT_REDIRECT_URL = '/'
+ACCOUNT_SIGNUP_PASSWORD_VERIFICATION = True
+ACCOUNT_UNIQUE_EMAIL = True
+ACCOUNT_PASSWORD_MIN_LENGTH = 8
+# ACCOUNT_LOGOUT_ON_GET = True
+ACCOUNT_EMAIL_VERIFICATION = "none"
+LOGIN_REDIRECT_URL = '/accounts/check/'
 
 AUTHENTICATION_BACKENDS = (
-    # Needed to login by username in Django admin, regardless of `allauth`
-    "django.contrib.auth.backends.ModelBackend",
-    # `allauth` specific authentication methods, such as login by e-mail
-    "allauth.account.auth_backends.AuthenticationBackend"
+    "django.contrib.auth.backends.ModelBackend",  # Admin login by username
+    "allauth.account.auth_backends.AuthenticationBackend",  # Allauth
 )
 
-SESSION_SERIALIZER = 'django.contrib.sessions.serializers.PickleSerializer'
-
+SESSION_SERIALIZER = "django.contrib.sessions.serializers.JSONSerializer"
 SESSION_EXPIRE_SECONDS = 300
 SESSION_EXPIRE_AFTER_LAST_ACTIVITY = True
 
-
+# Summernote
 SUMMERNOTE_THEME = 'bs4'
 SUMMERNOTE_CONFIG = {
     'iframe': True,
@@ -173,16 +142,21 @@ SUMMERNOTE_CONFIG = {
         'height': '200px',
         'toolbar': [
             ['style', ['style']],
-            ['font', ['bold', 'italic', 'clear', ]],
-            ['color', ['forecolor', 'backcolor', ]],
+            ['font', ['bold', 'italic', 'clear']],
+            ['color', ['forecolor', 'backcolor']],
             ['para', ['ul', 'ol', 'paragraph']],
-            # ['misc', ['fullscreen', 'codeview', 'print', 'help', ]],
         ],
     },
-  
 }
+
 X_FRAME_OPTIONS = 'ALLOWALL'
+XS_SHARING_ALLOWED_METHODS = ['POST', 'GET', 'OPTIONS', 'PUT', 'DELETE']
 
-XS_SHARING_ALLOWED_METHODS = ['POST','GET','OPTIONS', 'PUT', 'DELETE']
+# ✅ Fix for auto-created primary key warnings
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-from src.local_settings import *   
+# Local settings (DB credentials, secret key, etc.)
+try:
+    from src.local_settings import *
+except ImportError:
+    pass
