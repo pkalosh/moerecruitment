@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404,redirect
 from django.contrib import messages
 from django.conf import settings
 from django.urls import reverse
@@ -14,7 +14,7 @@ from django.contrib.auth import logout
 from django.contrib.auth import get_user_model
 from users.models import User
 from src.token_generator import account_activation_token
-
+import logging
 from .forms import *
 from django.http import JsonResponse
 from django.template.loader import render_to_string
@@ -28,6 +28,7 @@ from users.forms import RegisterForm
 today = datetime.datetime.today()
 from django.core.mail import send_mail,send_mass_mail,get_connection, EmailMultiAlternatives
 
+logger = logging.getLogger(__name__)
 
 def index(request):
     vacancies = Vacancy.objects.filter(deadline__gt=today)
@@ -38,19 +39,71 @@ def index(request):
 #     return render(request,'applicants/personal_details.html')
 
 
-def load_wards(request):
-    county_id = request.GET.get('county')
-    wards = Ward.objects.filter(county_id=county_id)
-    return render(request, 'applicants/ward_dropdown_list_options.html', {'wards': wards})
+# def load_wards(request):
+#     county_id = request.GET.get('county')
+#     wards = Ward.objects.filter(county_id=county_id)
+#     return render(request, 'applicants/ward_dropdown_list_options.html', {'wards': wards})
+# def load_constituencies(request):
+#     county_id = request.GET.get('county')
+#     constituencies = Constituency.objects.filter(county_id=county_id)
+#     return render(request, 'applicants/constituency_dropdown_list_options.html', {'constituencies': constituencies})
+
+# def load_sub_counties(request):
+#     county_id = request.GET.get('placement_county')
+#     sub_counties = SubCounty.objects.filter(county_id=county_id)
+#     return render(request, 'applicants/sub_counties_dropdown_list_options.html', {'sub_counties': sub_counties})
+
 def load_constituencies(request):
     county_id = request.GET.get('county')
+    selected = request.GET.get('selected')
+
+    logger.debug(f"Load constituencies county={county_id}, selected={selected}")
+
     constituencies = Constituency.objects.filter(county_id=county_id)
-    return render(request, 'applicants/constituency_dropdown_list_options.html', {'constituencies': constituencies})
+    return render(
+        request,
+        'applicants/constituency_dropdown_list_options.html',
+        {
+            'constituencies': constituencies,
+            'selected': selected
+        }
+    )
+
+
+def load_wards(request):
+    county_id = request.GET.get('county')
+    selected = request.GET.get('selected')
+
+    logger.debug(f"Load wards county={county_id}, selected={selected}")
+
+    wards = Ward.objects.filter(county_id=county_id)
+    return render(
+        request,
+        'applicants/ward_dropdown_list_options.html',
+        {
+            'wards': wards,
+            'selected': selected
+        }
+    )
+
 
 def load_sub_counties(request):
     county_id = request.GET.get('placement_county')
+    selected = request.GET.get('selected')
+
+    logger.debug(f"Load sub counties county={county_id}, selected={selected}")
+
     sub_counties = SubCounty.objects.filter(county_id=county_id)
-    return render(request, 'applicants/sub_counties_dropdown_list_options.html', {'sub_counties': sub_counties})
+    return render(
+        request,
+        'applicants/sub_counties_dropdown_list_options.html',
+        {
+            'sub_counties': sub_counties,
+            'selected': selected
+        }
+    )
+
+
 
 def load_sub_counties1(request):
     county_id = request.GET.get('placement_county1')
@@ -93,55 +146,43 @@ def check(request):
     else:
         raise Http404
 
+@login_required
 def personal_detail(request):
-    user=request.user
+    user = request.user
+
     if user.is_staff:
-        return HttpResponseRedirect('/staffdashboard/') 	
-    try:
-        details = PersonalDetail.objects.get(applicant=user)        
-        if request.method == 'POST' and "saved" in request.POST:
-            form=PersonalDetailForm(request.POST ,instance=details )
+        return redirect('/staffdashboard/')
 
+    details = PersonalDetail.objects.filter(applicant=user).first()
 
-            if form.is_valid():
-                form.save()
-                url = reverse('applicants:profile')
-                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
-                return HttpResponseRedirect(url)
-        if request.method == 'POST' and "proceed" in request.POST:
-            form=PersonalDetailForm(request.POST ,instance=details )
-            if form.is_valid():
-                form.save()
-                url = reverse('applicants:academic_details')
-                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
-                return HttpResponseRedirect(url)
-   
-        else:
-            form = PersonalDetailForm(instance=details)
-    except:
-        if request.method == 'POST' and "saved" in request.POST:
-            form=PersonalDetailForm(request.POST)
-            if form.is_valid():
-                f=form.save(commit=False)
-                f.applicant=user
-                f.save()
-                url = reverse('applicants:profile')
-                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
-                return HttpResponseRedirect(url)
-        elif request.method == 'POST' and "proceed" in request.POST:
-            form=PersonalDetailForm(request.POST)
-            if form.is_valid():
-                f=form.save(commit=False)
-                f.applicant=user
-                f.save()
-                url = reverse('applicants:academic_details')
-                messages.add_message(request, messages.SUCCESS, 'Data saved successfully')
-                return HttpResponseRedirect(url)
+    form = PersonalDetailForm(
+        request.POST or None,
+        instance=details
+    )
+
+    if request.method == 'POST':
+        logger.debug("Personal details form submitted")
+
+        if form.is_valid():
+            obj = form.save(commit=False)
+            obj.applicant = user
+            obj.save()
+
+            messages.success(request, "Data saved successfully")
+
+            if "proceed" in request.POST:
+                return redirect('applicants:academic_details')
+
+            return redirect('applicants:profile')
 
         else:
-            form=PersonalDetailForm()
-    return render(request,'applicants/personal_details.html', {'form':form})
+            logger.error(f"Form errors: {form.errors}")
 
+    return render(
+        request,
+        'applicants/personal_details.html',
+        {'form': form}
+    )
 
 @login_required
 def ps_serving(request):

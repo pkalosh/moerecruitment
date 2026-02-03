@@ -3,8 +3,7 @@ from .views import *
 
 urlpatterns = [
 	path('check/', check, name="check"),
-    path('ajax/load-constituencies/', load_constituencies, name='ajax_load_constituencies'),
-    path('profile/', personal_detail, name="profile"),
+    # path('ajax/load-constituencies/', load_constituencies, name='ajax_load_constituencies'),
     path('ps_serving/', ps_serving, name="ps_serving"),
 
     path('ajax/load-constituencies/', load_constituencies, name='ajax_load_constituencies'),

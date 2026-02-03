@@ -8,71 +8,119 @@ from .models import *
 from dal import autocomplete
 from functools import partial
 DateInput = partial(forms.DateInput, {'class': 'datepicker'})
-
 class PersonalDetailForm(forms.ModelForm):
 
     birth_date = forms.DateField(widget=DateInput())
-    dismissed_from_position = forms.ChoiceField(choices=QUESTION,widget=forms.RadioSelect(),label="Have you ever been Dismissed ?")
-    disability = forms.ChoiceField(choices=QUESTION,widget=forms.RadioSelect(),label="Do you have any disability or special needs as defined under the Disability Act?")
-    arrested = forms.ChoiceField(choices=QUESTION,widget=forms.RadioSelect(),label="Have you ever been arrested, indicted, or summoned to appear in court as a defendant in a criminal proceeding, or convicted, fined, or imprisoned for the violation of any law?")
-    #serving = forms.ChoiceField(choices=QUESTION,widget=forms.RadioSelect(),label="Are you a Serving Officer(Working in Public Service?) ")
+    dismissed_from_position = forms.ChoiceField(
+        choices=QUESTION,
+        widget=forms.RadioSelect(),
+        label="Have you ever been Dismissed ?"
+    )
+    disability = forms.ChoiceField(
+        choices=QUESTION,
+        widget=forms.RadioSelect(),
+        label="Do you have any disability or special needs as defined under the Disability Act?"
+    )
+    arrested = forms.ChoiceField(
+        choices=QUESTION,
+        widget=forms.RadioSelect(),
+        label="Have you ever been arrested, indicted, or summoned to appear in court as a defendant in a criminal proceeding, or convicted, fined, or imprisoned for the violation of any law?"
+    )
 
-    
     class Meta:
         model = PersonalDetail
         exclude = ('applicant',)
         widgets = {
-            'birth_date': forms.DateInput(attrs={'class':'birth_date'}),
+            'birth_date': forms.DateInput(attrs={'class': 'birth_date'}),
         }
-
-    
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+        # 🔒 Default empty querysets
         self.fields['constituency'].queryset = Constituency.objects.none()
         self.fields['ward'].queryset = Ward.objects.none()
-        self.fields['birth_date'].label = 'Date of Birth'
-        self.fields['tribe'].required = True
+
         self.fields['station_sub_county'].queryset = SubCounty.objects.none()
         self.fields['station_sub_county1'].queryset = SubCounty.objects.none()
         self.fields['station_sub_county2'].queryset = SubCounty.objects.none()
 
-
+        # --------------------
+        # HOME COUNTY
+        # --------------------
         if 'county' in self.data:
             try:
                 county_id = int(self.data.get('county'))
-                self.fields['constituency'].queryset = Constituency.objects.filter(county_id=county_id).order_by('constituent')
-                self.fields['ward'].queryset = Ward.objects.filter(county_id=county_id).order_by('ward')
-            except (ValueError, TypeError):
-                pass  # invalid input from the client; ignore and fallback to empty City queryset
-        elif self.instance.pk:
-            self.fields['constituency'].queryset = self.instance.county.constituency_set.order_by('constituent')
+                self.fields['constituency'].queryset = Constituency.objects.filter(
+                    county_id=county_id
+                ).order_by('constituent')
 
-            self.fields['ward'].queryset = self.instance.county.ward_set.order_by('ward')
+                self.fields['ward'].queryset = Ward.objects.filter(
+                    county_id=county_id
+                ).order_by('ward')
+
+            except (ValueError, TypeError):
+                pass
+
+        elif self.instance.pk and self.instance.county:
+            self.fields['constituency'].queryset = Constituency.objects.filter(
+                county=self.instance.county
+            ).order_by('constituent')
+
+            self.fields['ward'].queryset = Ward.objects.filter(
+                county=self.instance.county
+            ).order_by('ward')
+
+        # --------------------
+        # PLACEMENT 1
+        # --------------------
         if 'placement_county' in self.data:
             try:
                 county_id = int(self.data.get('placement_county'))
-                self.fields['station_sub_county'].queryset = SubCounty.objects.filter(county_id=county_id)
+                self.fields['station_sub_county'].queryset = SubCounty.objects.filter(
+                    county_id=county_id
+                )
             except (ValueError, TypeError):
-                pass  # invalid input from the client; ignore and fallback to empty City queryset
-        elif self.instance.pk:
-            self.fields['station_sub_county'].queryset = self.instance.county.subcounty_set.order_by('sub_county')
+                pass
+
+        elif self.instance.pk and self.instance.placement_county:
+            self.fields['station_sub_county'].queryset = SubCounty.objects.filter(
+                county=self.instance.placement_county
+            )
+
+        # --------------------
+        # PLACEMENT 2
+        # --------------------
         if 'placement_county1' in self.data:
             try:
                 county_id = int(self.data.get('placement_county1'))
-                self.fields['station_sub_county1'].queryset = SubCounty.objects.filter(county_id=county_id)
+                self.fields['station_sub_county1'].queryset = SubCounty.objects.filter(
+                    county_id=county_id
+                )
             except (ValueError, TypeError):
-                pass  # invalid input from the client; ignore and fallback to empty City queryset
-        elif self.instance.pk:
-            self.fields['station_sub_county1'].queryset = self.instance.county.subcounty_set.order_by('sub_county')
+                pass
+
+        elif self.instance.pk and self.instance.placement_county1:
+            self.fields['station_sub_county1'].queryset = SubCounty.objects.filter(
+                county=self.instance.placement_county1
+            )
+
+        # --------------------
+        # PLACEMENT 3
+        # --------------------
         if 'placement_county2' in self.data:
             try:
                 county_id = int(self.data.get('placement_county2'))
-                self.fields['station_sub_county2'].queryset = SubCounty.objects.filter(county_id=county_id)
+                self.fields['station_sub_county2'].queryset = SubCounty.objects.filter(
+                    county_id=county_id
+                )
             except (ValueError, TypeError):
-                pass  # invalid input from the client; ignore and fallback to empty City queryset
-        elif self.instance.pk:
-            self.fields['station_sub_county2'].queryset = self.instance.county.subcounty_set.order_by('sub_county')
+                pass
+
+        elif self.instance.pk and self.instance.placement_county2:
+            self.fields['station_sub_county2'].queryset = SubCounty.objects.filter(
+                county=self.instance.placement_county2
+            )
 
 class AcademicQualificationForm(forms.ModelForm):
     class Meta:

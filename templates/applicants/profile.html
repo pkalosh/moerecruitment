@@ -1,204 +1,79 @@
 {% extends 'applicants/base.html' %}
-{% load static %}
 {% load bootstrap3 %}
-{% block profile %}
-{% include 'applicants/links.html' %}
-
-{% endblock %}
 {% block content %}
 
-<div class="row">
-    <div class="col-md-12">
-        <div class="form-element-list">
-            <h3>Personal Details <a href="{% url 'applicants:personal_detail' %}" class="button btn btn-sm btn-info"
-                    style="float: right;">Update
-                    Profile</a></h3>
-            <p>Ensure you completely update your profile before submitting an an application</p>
-            {% if user.personaldetail %}
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Name:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.first_name|title}} {{user.last_name|title}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Email:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.email}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Phone Number:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.mobile}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Postal Address:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.postal_address}} {{user.personaldetail.postal_code}},
-                    {{user.personaldetail.town}},
-                    {{user.personaldetail.country.name}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>County of birth:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.county|title}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Subcounty:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.constituency|title}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Ward:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.ward|title}}
-                </div>
-            </div>
+<form method="post" id="personForm"
+      data-constituencies-url="{% url 'applicants:ajax_load_constituencies' %}"
+      data-ward-url="{% url 'applicants:ajax_load_wards' %}"
+      data-sub-county-url="{% url 'applicants:ajax_load_sub_counties' %}"
+      data-sub-county-url1="{% url 'applicants:ajax_load_sub_counties1' %}"
+      data-sub-county-url2="{% url 'applicants:ajax_load_sub_counties2' %}">
+    {% csrf_token %}
 
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Date of Birth:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.birth_date}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Gender:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.gender}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Marital Status:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.marital_status|title}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Tribe:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.tribe|title}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>ID Number:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.id_number}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>KRA PIN:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.kra_pin}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Current Salary:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.current_salary}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Expected Salary:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.expected_salary}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Have your ever been arrested?:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.arrested}},
-                    {% if user.personaldetail.arrested %}{{user.personaldetail.arrested_reason}} {% endif %}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Do you have any disability?:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.disability}},
-                    {% if user.personaldetail.disability %}{{user.personaldetail.disability_reason}} {% endif %}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <strong>Are you a current serving public servant?:</strong>
-                </div>
-                <div class="col-md-6">
-                    {{user.personaldetail.serving|title}}
-                </div>
-            </div>
-
-            {% else %}
-            You have not updated your profile
-            {% endif %}
-
-        </div>
+    <div class="row">
+        <div class="col-md-4">{% bootstrap_field form.county %}</div>
+        <div class="col-md-4">{% bootstrap_field form.constituency %}</div>
+        <div class="col-md-4">{% bootstrap_field form.ward %}</div>
     </div>
 
-</div>
+    <div class="row">
+        <div class="col-md-6">{% bootstrap_field form.placement_county %}</div>
+        <div class="col-md-6">{% bootstrap_field form.station_sub_county %}</div>
+    </div>
 
-<script src="https://code.jquery.com/jquery-3.1.0.min.js"></script>
-<script type="text/javascript">
-    $(document).ready(function () {
-        $('.datepicker').datepicker({
-            changeMonth: true,
-            changeYear: true,
-            yearRange: "1970:2022",
-        });
-    });
-</script>
+    <div class="row">
+        <div class="col-md-6">{% bootstrap_field form.placement_county1 %}</div>
+        <div class="col-md-6">{% bootstrap_field form.station_sub_county1 %}</div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">{% bootstrap_field form.placement_county2 %}</div>
+        <div class="col-md-6">{% bootstrap_field form.station_sub_county2 %}</div>
+    </div>
+
+    <button type="submit" name="saved" class="btn btn-success">Save</button>
+    <button type="submit" name="proceed" class="btn btn-info">Proceed</button>
+</form>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <script>
-    $("#id_county").change(function () {
-        var url = $("#personForm").attr("data-constituencies-url");  // get the url of the `load_cities` view
-        var countyId = $(this).val();  // get the selected country ID from the HTML input
+function loadOptions(trigger, urlAttr, param, target) {
+    let url = $("#personForm").attr(urlAttr);
+    let val = trigger.val();
+    let selected = target.val();
 
-        $.ajax({                       // initialize an AJAX request
-            url: url,                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
-            data: {
-                'county': countyId       // add the country id to the GET parameters
-            },
-            success: function (data) {   // `data` is the return of the `load_cities` view function
-                $("#id_constituency").html(data);  // replace the contents of the city input with the data that came from the server
-            }
-        });
+    if (!val) return;
 
+    $.get(url, {[param]: val, selected: selected}, function (data) {
+        target.html(data);
     });
+}
+
+$("#id_county").change(function () {
+    loadOptions($(this), "data-constituencies-url", "county", $("#id_constituency"));
+    loadOptions($(this), "data-ward-url", "county", $("#id_ward"));
+});
+
+$("#id_placement_county").change(function () {
+    loadOptions($(this), "data-sub-county-url", "placement_county", $("#id_station_sub_county"));
+});
+
+$("#id_placement_county1").change(function () {
+    loadOptions($(this), "data-sub-county-url1", "placement_county1", $("#id_station_sub_county1"));
+});
+
+$("#id_placement_county2").change(function () {
+    loadOptions($(this), "data-sub-county-url2", "placement_county2", $("#id_station_sub_county2"));
+});
+
+/* 🔥 LOAD ON EDIT */
+$(document).ready(function () {
+    $("#id_county").trigger("change");
+    $("#id_placement_county").trigger("change");
+    $("#id_placement_county1").trigger("change");
+    $("#id_placement_county2").trigger("change");
+});
 </script>
+
 {% endblock %}
